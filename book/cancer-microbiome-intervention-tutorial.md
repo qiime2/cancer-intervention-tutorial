@@ -1,6 +1,17 @@
 (cancer-microbiome-intervention-tutorial)=
 # QIIME 2 Cancer Microbiome Intervention Tutorial
 
+::::{margin}
+:::{admonition} Videos and slides
+- [Introduction to the QIIME 2 Cancer Microbiome Intervention video tutorial](https://www.youtube.com/watch?v=iqz1c2QhUD8&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [An introduction to QIIME 2](https://www.youtube.com/watch?v=XIyZWpfcZ6U&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Semantic types and data formats in QIIME 2](https://www.youtube.com/watch?v=PUsvtJgpNtE&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Introduction to the Cancer Microbiome Intervention Tutorial data](https://www.youtube.com/watch?v=mvJH5a85tZ0&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Sharing your analysis results with collaborators using QIIME 2 View](https://www.youtube.com/watch?v=63c5ZevDrLs)
+- [Workshop slides](https://docs.google.com/presentation/d/1lg6nH-M-Myr5KoYRDYDYDTuhl4YMs8_6yQ0xLcx0Shc/edit?usp=sharing)
+:::
+::::
+
 This tutorial was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.
 It is now being publicly released with [corresponding video content](https://youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt) on the [QIIME 2 YouTube channel](https://youtube.com/qiime2).
 
@@ -73,6 +84,13 @@ These are presented in priority order.
 
 (cmi-metadata)=
 ## Exploring the tutorial metadata
+
+::::{margin}
+:::{admonition} Videos
+- [Sample Metadata](https://www.youtube.com/watch?v=hh6pqmzJWds&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Exploring the tutorial metadata](https://www.youtube.com/watch?v=4CIOUr9fNDs&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
 
 ### Access the study metadata
 
@@ -215,6 +233,14 @@ use.action(
 (cmi-importing)=
 ## Importing demultiplexed sequence data
 
+::::{margin}
+:::{admonition} Videos
+- [Importing and demultiplexing](https://www.youtube.com/watch?v=QMqKd7HGBbQ&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [16S Lab protocols](https://www.youtube.com/watch?v=Om8hzI9QZTQ&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Importing demultiplexed sequence data](https://www.youtube.com/watch?v=ZE4Ey-YmK2s&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
+
 In this section of the tutorial, we'll import raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 artifact.
 
 ### Importing
@@ -278,6 +304,13 @@ use.action(
 
 (cmi-denoising)=
 ## Denoising sequence data with DADA2
+
+::::{margin}
+:::{admonition} Videos
+- [Denoising](https://www.youtube.com/watch?v=PmtqSa4Z1TQ&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Denoising sequence data with DADA2](https://www.youtube.com/watch?v=181bMy9YB9I&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
 
 ### Performing sequence quality control (i.e., denoising)
 
@@ -362,6 +395,12 @@ The samples that we worked with in this tutorial are a small subset of what we'l
 
 (cmi-filtering)=
 ## Filtering feature tables
+
+::::{margin}
+:::{admonition} Video
+- [Filtering feature tables](https://www.youtube.com/watch?v=2eZ8_ThLTkw&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
 
 We'll next obtain a much larger feature table representing all of the samples included in the ({cite}`liao-data-2021`) dataset.
 These would take too much time to denoise in this course, so we'll start with the feature table, sequences, and metadata provided by the authors and filter to samples that we'll use for our analyses.
@@ -565,6 +604,13 @@ filtered_sequences_1, = use.action(
 (cmi-taxonomy)=
 ## Taxonomic annotation of observed sequences
 
+::::{margin}
+:::{admonition} Videos
+- [Taxonomic assignment](https://www.youtube.com/watch?v=Z9w2VZHJMZs&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Taxonomic annotation of observed sequences](https://www.youtube.com/watch?v=4atlTl1A4Kc&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
+
 In this chapter we'll perform annotation of the features that were observed in this study by performing taxonomic classification of the sequences.
 This allows us to assess what organisms are represented by the ASV sequences that we observed in this study.
 
@@ -761,6 +807,13 @@ use.action(
 (cmi-phylogeny)=
 ## Phylogenetic tree construction
 
+::::{margin}
+:::{admonition} Videos
+- [Phylogenetic reconstruction](https://www.youtube.com/watch?v=0nEabGxFxlY&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Phylogenetic tree construction](https://www.youtube.com/watch?v=_SlnhQRhpIE&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
+
 In this chapter we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
 This will provide information that we'll use later to approximately quantify the evolutionary relationships between the feature sequences that we observed.
 
@@ -793,6 +846,13 @@ _, _, _, rooted_tree = use.action(
 
 (cmi-even-sampling)=
 ## Identifying an even sampling depth for use in diversity metrics
+
+::::{margin}
+:::{admonition} Videos
+- [Rarefaction](https://www.youtube.com/watch?v=g5BdGP4V5YA&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Identifying an even sampling depth](https://www.youtube.com/watch?v=W1W9jcrMFHs&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
 
 As we begin performing more analyses of the samples in our feature table, an important parameter that needs to be define is the even sampling (i.e. rarefaction) depth that diversity metrics need to be computed at.
 Because most diversity metrics are sensitive to different sampling depths across different samples, it is common to randomly subsample the counts from each sample to a specific value.
@@ -843,6 +903,12 @@ use.action(
 (cmi-core-metrics)=
 ## Computing diversity metrics
 
+::::{margin}
+:::{admonition} Video
+- [Computing diversity metrics](https://www.youtube.com/watch?v=J5-70uyS-mw&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
+
 The next step that we'll work through is computing a series of common diversity metrics on our feature table.
 We'll do this using the `q2-diversity` plugin's `core-metrics-phylogenetic` action.
 This action is another QIIME 2 pipeline, this time combining over ten different actions into a single action.
@@ -886,6 +952,13 @@ Take a quick look, but we're next going to apply a few steps to make these plots
 
 (cmi-alpha-diversity)=
 ## Alpha diversity visualizations
+
+::::{margin}
+:::{admonition} Videos
+- [Alpha diversity metrics](https://www.youtube.com/watch?v=tucm8y5xi88&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Alpha diversity visualizations](https://www.youtube.com/watch?v=NIGbYdGErLw&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
 
 ### Alpha group significance
 
@@ -1059,6 +1132,13 @@ use.action(
 (cmi-beta-diversity)=
 ## Beta diversity visualizations
 
+::::{margin}
+:::{admonition} Videos
+- [Beta diversity metrics](https://www.youtube.com/watch?v=7H_LhmGafOc&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Beta diversity visualizations](https://www.youtube.com/watch?v=rdGSK51iaIM&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
+
 ### Generating and exploring ordination plots
 
 umap is an ordination method that can be used in place of PCoA and has been shown to better resolve differences between microbiome samples in ordination plots {cite:p}`armstrong-umap-2021`.
@@ -1173,6 +1253,14 @@ View these plots and consider what is similar and different about each.
 
 (cmi-longitudinal)=
 ## Longitudinal microbiome analysis
+
+::::{margin}
+:::{admonition} Videos
+- [Longitudinal analyses](https://www.youtube.com/watch?v=K3gzz5DGTc0&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Longitudinal microbiome analysis](https://www.youtube.com/watch?v=cMRc2KiZZdk&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+- [Sample classification](https://www.youtube.com/watch?v=VA1LWZmg12E&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)
+:::
+::::
 
 In this section of the tutorial we'll perform several analyses using QIIME 2's `q2-longitudinal` {cite:p}`bokulich-q2long-2018` plugin.
 These will allow us to track microbiome changes across time on a per-subject basis - something that was harder to do in the ordination plots that we viewed earlier in this tutorial.

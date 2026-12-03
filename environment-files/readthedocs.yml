@@ -1,0 +1,11 @@
+channels:
+- https://packages.qiime2.org/qiime2/2027.1/qiime2/passed
+- conda-forge
+- bioconda
+dependencies:
+  - rachis-qiime2
+  - nodejs
+  - pip
+  - pip:
+    - q2doc@git+https://github.com/qiime2/q2doc@dev
+    - jupyter-book

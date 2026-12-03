@@ -1,18 +1,34 @@
-default: serve_full
+# helpers
+_copy-env-file:
+	cp environment-files/readthedocs.yml book/_static/environment.yml
+
+_copy-data:
+	@if [ -d "book/data/" ]; then \
+		cp -r book/data/ book/_build/html/data/; \
+		echo "Copied data directory."; \
+	else \
+		echo "book/data/ not found, skipping copy."; \
+	fi
+
+_build-html:
+	cd book && Q2DOC_BASE_COMMAND='qiime' jupyter book build --html
+
+_build-fast-preview:
+	cd book && Q2DOC_FASTMODE= jupyter book build --html
+
+_build-preview:
+	cd book && Q2DOC_BASE_COMMAND='qiime' Q2DOC_PREVIEW= jupyter book build --html
+
+# main targets
+html: _copy-env-file _build-html _copy-data
+
+fast-preview: _copy-env-file _build-fast-preview _copy-data
+
+preview: _copy-env-file _build-preview _copy-data
+
+serve:
+	npx serve book/_build/html/ -p 4000
 
 clean:
-	jb clean book/ --all
-
-build_full: clean
-	jb build book/ --all
-
-serve_full: build_full
-	cd book/_build/html && python -m http.server && cd -
-
-preview: serve_preview
-
-build_preview: clean
-	Q2DOC_NO_EXEC=1 jb build book/ --all
-
-serve_preview: build_preview
-	cd book/_build/html && python -m http.server && cd -
+	rm -rf book/_build/html/
+	rm -rf book/data

@@ -1,61 +1,46 @@
-# QIIME 2 Cancer Microbiome Intervention Tutorial
+# QIIME 2 Cancer Microbiome Intervention Tutorial source
 
-This repository contains the source for the QIIME 2 Cancer Microbiome
-Intervention Tutorial. This content is presented as a [Jupyter Book](https://jupyterbook.org)
-[here](https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/).
+This repository holds the source of the [QIIME 2](https://qiime2.org) Cancer Microbiome Intervention Tutorial, a [Jupyter Book 2](https://jupyterbook.org) (mystmd) site.
+The built tutorial is published at https://cancer-microbiome-intervention-tutorial.readthedocs.io/en/latest/, and the [QIIME 2 documentation](https://docs.qiime2.org) embeds its tutorial page.
+You don't need this repository to follow the tutorial.
 
-You shouldn't need to access this source repository if you're interested in
-following the tutorial or reading other parts of the Jupyter Book.
+The tutorial was first a Jupyter Book 1 site that the old QIIME 2 documentation served at `https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/` until that site was retired in 2026.
+That version is in this repository's history (its last commit is 7445d86) and in the [archive of the old documentation](https://doi.org/10.5281/zenodo.24082639) (`jupyterbooks.zip`).
 
-## About QIIME 2 Usage API enabled Jupyter Books
+## How the book is organized
 
-QIIME 2 Usage API enabled Jupyter Books allow for the development of
-Jupyter Books that can illustrate QIIME 2 workflows as steps in different QIIME
-2 interfaces.
+- `book/cancer-microbiome-intervention-tutorial.md` is the tutorial.
+  It is one page because q2doc's usage examples share results only within a page (mystmd runs q2doc separately for each page), and every step of the tutorial uses results of earlier steps.
+- `book/myst.yml` holds the table of contents and the site settings.
+- `book/references.bib` holds the citations.
+- `book/q2doc-plug.py` connects [q2doc](https://github.com/qiime2/q2doc), which renders the usage examples for each interface and runs them during the build, to mystmd.
 
-## For developers and tutorial authors
+The build configuration (`Makefile`, `.readthedocs.yaml`, `environment-files/readthedocs.yml` and `.github/workflows/build-docs.yaml`) follows the [gut-to-soil tutorial](https://github.com/qiime2/gut-to-soil-tutorial)'s.
+The workflow builds the book on every pull request and push, and uploads it to Read the Docs (`main` as `latest`, release branches as their release, pull requests from branches of this repository as previews).
 
-### Building this Jupyter Book
+## Development instructions
 
-1. Install the most recent development version of QIIME 2.
-   1. macOS
-      ```{code-block}
-      wget https://raw.githubusercontent.com/qiime2/distributions/dev/latest/passed/qiime2-amplicon-macos-latest-conda.yml
-      conda env create -n q2-jb --file qiime2-amplicon-macos-latest-conda.yml
-      conda activate q2-jb
-      ```
-   1. Linux
-      ```{code-block}
-      wget https://raw.githubusercontent.com/qiime2/distributions/dev/latest/passed/qiime2-amplicon-ubuntu-latest-conda.yml
-      conda env create -n q2-jb --file qiime2-amplicon-ubuntu-latest-conda.yml
-      conda activate q2-jb
-      ```
+### Create the development environment
 
-1. Obtain Jupyter Book content by cloning this repository and changing into the
-   new directory that is created:
-   ```{code-block}
-   git clone git@github.com:qiime2/cancer-microbiome-intervention-tutorial.git
-   cd cancer-microbiome-intervention-tutorial
-   ```
+```shell
+cd cancer-microbiome-intervention-tutorial
+conda env create -n cancer-microbiome-intervention-tutorial --file environment-files/readthedocs.yml
+conda activate cancer-microbiome-intervention-tutorial
+q2doc refresh-cache
+```
 
-1. Install additional dependencies:
-   ```{code-block}
-   pip install -r book/requirements.txt
-   ```
+### Build the book
 
-1. Build the book and initiate http server to host the book content:
+```shell
+make html
+```
 
-    ```{code-block}
-    make
-    ```
+`make html` runs every command in the tutorial, which takes a while and needs network access to download the tutorial data and the reference data for the taxonomic classifier.
+`make preview` renders the usage examples without running them, and `make fast-preview` skips them entirely and is the quickest way to check the text.
+`make clean` removes the built site and the results of the usage examples.
 
-1. Open `http://localhost:8000` in your web browser.
+### Serve the book locally
 
-1. Read and enjoy. 📚 ☕
-
-### Local Linting
-
-```{code-block}
-docker pull github/super-linter:latest
-docker run -e RUN_LOCAL=true -e VALIDATE_JSCPD=false -v $PWD:/tmp/lint github/super-linter
+```shell
+make serve
 ```

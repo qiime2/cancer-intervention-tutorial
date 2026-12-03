@@ -1,0 +1,39 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: cancer-microbiome-intervention-tutorial
+  title: QIIME 2 Cancer Microbiome Intervention Tutorial
+  github: https://github.com/qiime2/cancer-microbiome-intervention-tutorial/
+
+  references:
+    rachis-glossary-target: https://news.rachis.org/en/latest/
+    rachis-library-target: https://library.rachis.org
+
+  bibliography:
+    - references.bib
+
+  plugins:
+    - type: executable
+      path: q2doc-plug.py
+
+  toc:
+    - file: index.md
+    - file: 010-intro/010-index.md
+    - file: cancer-microbiome-intervention-tutorial.md
+    - title: Appendices
+      children:
+        - file: 040-appendices/convert-and-import-artifacts.ipynb
+        - file: 040-appendices/sample-and-patient-metadata.ipynb
+        - file: 040-appendices/human-read-fastq-filter.ipynb
+
+  downloads:
+    - file: _static/environment.yml
+      title: Conda environment file
+
+site:
+  template: book-theme
+  options:
+      folders: true
+      favicon: _static/favicon.ico
+      logo: _static/logo.png
+      pretty_urls: false

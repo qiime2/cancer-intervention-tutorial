@@ -143,3 +143,8 @@ book/appendices/figshare_5271128/
 
 # VS Code
 .vscode/
+
+# Jupyter Book 2 (mystmd) and q2doc
+book/data/
+book/_static/environment.yml
+.locks/

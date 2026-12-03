@@ -16,12 +16,12 @@ or on the ideas presented in q2book, on the QIIME 2 Forum
 
 ## QIIME 2 View
 
-````{margin}
-```{admonition} Video
+::::{margin}
+:::{admonition} Video
 [This video](https://t.co/eJbm03cnSa) on the QIIME 2 YouTube channel
 illustrates how to use QIIME 2 View.
-```
-````
+:::
+::::
 
 QIIME 2 View is a web-based viewer for `.qza` and `.qzv` files. If you've never
 visited QIIME 2 View, take a minute to [go to the
@@ -39,9 +39,9 @@ doesn't have QIIME 2 installed, for example a collaborator. I can send them
 `.qzv` files by email (or use the Dropbox sharing option on QIIME 2 View), and
 they can load and interact with the results on their computer.
 
-```{note}
+:::{note}
 When you're using QIIME 2 View, your data isn't uploaded to a server. Rather
 the site acts as an application launcher that allows you to view local files.
 This means that you don't need to be concerned about data privacy issues with
 QIIME 2 View - the data never leaves your computer.
-```
+:::

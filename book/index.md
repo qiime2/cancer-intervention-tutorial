@@ -22,12 +22,12 @@ and our education and documentation ecosystem, including:
 * Our first [Jupyter Book](https://jupyterbook.org/intro.html)-based QIIME 2
   tutorial.
 
-```{admonition} Important!
+:::{admonition} Important!
 Please review the
 [QIIME 2 Community Code of Conduct](https://forum.qiime2.org/t/qiime-2-community-code-of-conduct/9057)
 . All workshop instructors agreed to abide by these community expectations and
 we hope you will too and you become involved in the QIIME 2 community.
-```
+:::
 
 ## Relevant links and protocols
 
@@ -76,7 +76,7 @@ these materials were developed.
 We thank the many instructors who were involved in preparing this content,
 including the data set and the written and video tutorials.
 
-```{list-table}
+:::{list-table}
 :header-rows: 1
 
 * - Name
@@ -151,7 +151,7 @@ including the data set and the written and video tutorials.
     Northern Arizona University, USA
 * - Yoshiki Vazquez-Baeza
   - BiomeSense, USA
-```
+:::
 
 ## Thank you to our funders
 

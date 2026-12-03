@@ -24,13 +24,13 @@ transplant_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468978/)
 
 ### Structure of the tutorial
 
-````{margin}
-```{admonition} Jargon: feature table, feature data
+::::{margin}
+:::{admonition} Jargon: feature table, feature data
 :class: jargon
 If terms like *feature table* and *feature data* aren't clear
 right now, don't worry! They will be clear by the end of the week.
-```
-````
+:::
+::::
 
 This tutorial is split into two parts:
 
@@ -73,7 +73,8 @@ that summary.
 
 First, download the metadata.
 
-```{usage}
+:::{describe-usage}
+:scope: cancer-microbiome-intervention
 def partial_metadata_factory():
     ## This function is identical to the filter.md metadata_factory function - should
     ## be able to call that once issue#1 is addressed.
@@ -187,7 +188,7 @@ def fmt_metadata_factory():
     return qiime2.Metadata(sample_metadata)
 
 sample_metadata = use.init_metadata('sample_metadata', fmt_metadata_factory)
-```
+:::
 
 ### View the metadata
 
@@ -196,13 +197,13 @@ will allow you to assess whether the metadata that QIIME 2 is using is as you
 expect. You can do this using the `tabulate` action in QIIME 2's `q2-metadata`
 plugin as follows.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='metadata', action_id='tabulate'),
     use.UsageInputs(input=sample_metadata),
     use.UsageOutputNames(visualization='metadata_summ_1')
 )
-```
+:::
 
 Spend a few minutes now exploring the Galaxy environment on your own, and
 exploring the metadata that we'll use in this tutorial. If you have questions
@@ -220,7 +221,7 @@ artifact.
 
 We'll begin with the data import.
 
-```{usage}
+:::{describe-usage}
 def casava_directory_factory():
     import tempfile
     import requests
@@ -242,9 +243,9 @@ def casava_directory_factory():
     return dir_fmt
 
 data_to_import = use.init_format('data_to_import', casava_directory_factory)
-```
+:::
 
-```{usage}
+:::{describe-usage}
 from q2_types.per_sample_sequences import \
     CasavaOneEightSingleLanePerSampleDirFmt
 
@@ -253,7 +254,7 @@ demultiplexed_sequences = use.import_from_format(
     semantic_type='SampleData[PairedEndSequencesWithQuality]',
     variable=data_to_import,
     view_type=CasavaOneEightSingleLanePerSampleDirFmt)
-```
+:::
 
 ### Generating and viewing a summary of the imported data
 
@@ -271,13 +272,13 @@ quality. This will give you an overview of the quality of your sequencing run,
 and you'll need to extract information from these plots to perform quality
 control on the data in the next step of the tutorial.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='demux', action_id='summarize'),
     use.UsageInputs(data=demultiplexed_sequences),
     use.UsageOutputNames(visualization='demultiplexed_sequences_summ'),
 )
-```
+:::
 
 (cmi-denoising)=
 ## Denoising sequence data with DADA2
@@ -306,8 +307,8 @@ Spend a couple of minutes reviewing the quality score plots and think about
 where you might want to truncate the forward and reverse reads, and if you'd
 like to trim any bases from the beginnings.
 
-````{margin}
-```{admonition} Greg's guidance on choosing these values
+::::{margin}
+:::{admonition} Greg's guidance on choosing these values
 
 I typically try to apply some objective criteria when selecting these values.
 For example, in reviewing the quality score plots, I noticed that the
@@ -319,10 +320,10 @@ Since the first base of the reverse reads is
 slightly lower than those that follow, I choose to trim that first base in the
 reverse reads, but apply no trimming to the forward reads. This trimming is
 probably unnecessary here, but is useful here for illustrating how this works.
-```
-````
+:::
+::::
 
-```{usage}
+:::{describe-usage}
 asv_sequences_0, feature_table_0, dada2_stats = use.action(
     use.UsageAction(plugin_id='dada2', action_id='denoise_paired'),
     use.UsageInputs(demultiplexed_seqs=demultiplexed_sequences,
@@ -332,7 +333,7 @@ asv_sequences_0, feature_table_0, dada2_stats = use.action(
                         table='feature_table_0',
                         denoising_stats='dada2_stats')
 )
-```
+:::
 
 ### Reviewing the DADA2 run statistics
 
@@ -340,7 +341,7 @@ The first output of DADA2 that we'll look at is the run statistics. You can
 generate a viewable summary using the following command. This file will tell
 you how many reads were filtered from each sample and why.
 
-```{usage}
+:::{describe-usage}
 stats_as_md = use.view_as_metadata('stats_dada2_md', dada2_stats)
 
 use.action(
@@ -348,7 +349,7 @@ use.action(
     use.UsageInputs(input=stats_as_md),
     use.UsageOutputNames(visualization='dada2_stats_summ')
 )
-```
+:::
 
 ### Generating and reviewing summaries of the feature table and feature data
 
@@ -360,7 +361,7 @@ times each ASV was observed in each sample. The feature data in this case is
 the sequence that defines each ASV. Generate and explore the summaries of
 each of these files.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=feature_table_0, sample_metadata=sample_metadata),
@@ -372,15 +373,15 @@ use.action(
     use.UsageInputs(data=asv_sequences_0),
     use.UsageOutputNames(visualization='asv_sequences_0_summ'),
 )
-```
+:::
 
-```{note}
+:::{note}
 We've now reached the end of the **upstream** tutorial. When we begin working
 on the **downstream** tutorial, we'll work with larger feature table and
 feature data artifacts representing many more samples. The samples that we
 worked with in this tutorial are a small subset of what we'll work with in the
 **downstream** tutorial.
-```
+:::
 
 (cmi-filtering)=
 ## Filtering feature tables
@@ -397,7 +398,7 @@ that you define by filtering.
 
 First, download the full feature table.
 
-```{usage}
+:::{describe-usage}
 feature_table_url = 'https://data.qiime2.org/2024.5/tutorials/liao/full-feature-table.qza'
 
 def artifact_from_url(url):
@@ -419,17 +420,17 @@ def artifact_from_url(url):
 feature_table = use.init_artifact(
         'feature-table',
         artifact_from_url(feature_table_url))
-```
+:::
 
 Next, download the ASV sequences.
 
-```{usage}
+:::{describe-usage}
 seqs_url = 'https://data.qiime2.org/2024.5/tutorials/liao/rep-seqs.qza'
 
 feature_sequences = use.init_artifact(
     'rep-seqs',
     artifact_from_url(seqs_url))
-```
+:::
 
 ### View the metadata
 
@@ -437,17 +438,17 @@ We'll take a quick look at the QIIME 2-formatted study metadata to refresh our
 memories. Either review the summary that you previously generated, or generate
 another one.
 
-````{admonition} Expand this box for help generating a metadata summary.
+::::{admonition} Expand this box for help generating a metadata summary.
 :class: dropdown
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='metadata', action_id='tabulate'),
     use.UsageInputs(input=sample_metadata),
     use.UsageOutputNames(visualization='metadata_summ')
 )
-```
-````
+:::
+::::
 
 ### Generate summaries of full table and sequence data
 
@@ -456,7 +457,7 @@ We did this after running DADA2 previously, but since we're now working with a
 new feature table and new sequence data, we should look at a summary of this
 table as well.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=feature_table, sample_metadata=sample_metadata),
@@ -468,16 +469,16 @@ use.action(
     use.UsageInputs(data=feature_sequences),
     use.UsageOutputNames(visualization='rep_seqs'),
 )
-```
+:::
 
-```{exercise}
+:::{exercise}
 :label: q1
 
 Which column or columns in the metadata could be used to identify samples that
 were included in the autoFMT study?
-```
+:::
 
-```{solution} q1
+:::{solution} q1
 :label: q1-solution
 :class: dropdown
 
@@ -485,7 +486,7 @@ Several columns contain this information, such as autoFmtGroup which contains
 the value "treatment" if the subject was in the treatment group, "control" if
 the subject was in the control group, and no value if the patient was not
 enrolled in this particular study.
-```
+:::
 
 ### Filter the feature table to the autoFMT study samples
 
@@ -499,34 +500,34 @@ feature table. We identify these samples using the metadata. Specifically, this
 step filters samples that do not contain a value in the autoFmtGroup column in
 the metadata.
 
-```{usage}
+:::{describe-usage}
 autofmt_table, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_samples'),
     use.UsageInputs(table=feature_table, metadata=sample_metadata,
                     where="autoFmtGroup IS NOT NULL"),
     use.UsageOutputNames(filtered_table='autofmt_table')
 )
-```
+:::
 
 We can now summarize the feature table again to observe how it changed as a
 result of this first filtering step.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=autofmt_table, sample_metadata=sample_metadata),
     use.UsageOutputNames(visualization='autofmt_table_summ'),
 )
-```
+:::
 
-```{exercise}
+:::{exercise}
 :label: q2
 
 How many samples and features are in this feature table after filtering? How
 does that compare to the feature table prior to filtering?
-```
+:::
 
-```{solution} q2
+:::{solution} q2
 :label: q2-solution
 :class: dropdown
 
@@ -535,7 +536,7 @@ feature table.
 
 Prior to filtering to just the autoFMT study, there were 12,546 samples and
 17,865 features represented in the feature table.
-```
+:::
 
 ### Perform additional filtering steps on feature table
 
@@ -547,52 +548,52 @@ following the transplant. Some of the subjects in this study have very
 long-term microbiota data, but since many don't it helps to just focus our
 analysis on the temporal range that is most relevant to this analysis.
 
-```{usage}
+:::{describe-usage}
 filtered_table_1, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_samples'),
     use.UsageInputs(table=autofmt_table, metadata=sample_metadata,
                     where="DayRelativeToNearestHCT BETWEEN -10 AND 70"),
     use.UsageOutputNames(filtered_table='filtered_table_1')
 )
-```
+:::
 
 Finally, we'll filter features from the feature table if they don't occur in at
 least two samples. This filter is used here primarily to reduce the runtime of
 some of the downstream steps for the purpose of this tutorial. This filter
 isn't necessary to run in your own analyses.
 
-```{usage}
+:::{describe-usage}
 filtered_table_2, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_features'),
     use.UsageInputs(table=filtered_table_1, min_samples=2),
     use.UsageOutputNames(filtered_table='filtered_table_2')
     )
-```
+:::
 
-```{exercise}
+:::{exercise}
 :label: q3
 
 Generate a summary of this latest filtered feature table on your own (expand
 this box for help if necessary). How many samples and features are in this
 feature table?
-```
+:::
 
-````{solution} q3
+::::{solution} q3
 :label: q3-solution
 :class: dropdown
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=filtered_table_2, sample_metadata=sample_metadata),
     use.UsageOutputNames(visualization='filtered_table_2_summ'),
 )
-```
+:::
 
 The final feature table resulting from this series of steps contains 406
 samples and 2,458 features. Approximately 23,000,000 sequences are represented
 in this feature table.
-````
+::::
 
 ### Filter features from sequence data to reduce runtime of feature annotation
 
@@ -602,13 +603,13 @@ performing some computationally expensive operations on these sequences, so to
 make those go quicker we'll next filter all features that are no longer in our
 feature table from our collection of feature sequences.
 
-```{usage}
+:::{describe-usage}
 filtered_sequences_1, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_seqs'),
     use.UsageInputs(data=feature_sequences, table=filtered_table_2),
     use.UsageOutputNames(filtered_data='filtered_sequences_1')
     )
-```
+:::
 
 (cmi-taxonomy)=
 ## Taxonomic annotation of observed sequences
@@ -620,8 +621,8 @@ observed in this study.
 
 ### Taxonomy assignment
 
-````{margin}
-```{tip}
+::::{margin}
+:::{tip}
 If you don't find a relevant classifier for your analysis, or you prefer to use
 a  reference database that we currently do not provide taxonomy classifiers
 for, it's also straightforward to train your own taxonomy classifiers. This is
@@ -631,18 +632,18 @@ covered in the QIIME 2 documentation
 The [RESCRIPt QIIME 2 plugin](https://journals.plos.org/ploscompbiol/article/authors?id=10.1371/journal.pcbi.1009581)
 {cite:p}`robeson-rescript-2021` provides functionality that can help you create
 your own taxonomy reference resources.
-```
-````
+:::
+::::
 
-````{margin}
-```{tip}
+::::{margin}
+:::{tip}
 Environment-aware taxonomy classifiers can help you obtain higher resolution
 taxonomic assignments (for example, species-level where only genus-level
 assignments were previously obtainable). To learn more, see the [q2-clawback
 QIIME 2 plugin](https://library.qiime2.org/plugins/q2-clawback/7/)
 {cite:p}`kaehler-clawback-2019`.
-```
-````
+:::
+::::
 
 We'll start with taxonomic classification. In this step we'll use a pre-trained
 Naive Bayes taxonomic classifier. This particular classifier was trained on the
@@ -654,7 +655,7 @@ You can download pre-trained classifiers from the QIIME 2 documentation
 
 First, obtain the taxonomic classifier.
 
-```{usage}
+:::{describe-usage}
 def classifier_factory():
     from urllib import request
     from qiime2 import Artifact
@@ -665,21 +666,21 @@ def classifier_factory():
     return Artifact.load(fp)
 
 classifier = use.init_artifact('gg-13-8-99-515-806-nb-classifier', classifier_factory)
-```
+:::
 
 Next, use that classifier to assign taxonomic information to the ASV sequences.
 
-```{usage}
+:::{describe-usage}
 taxonomy, = use.action(
     use.UsageAction(plugin_id='feature_classifier', action_id='classify_sklearn'),
     use.UsageInputs(classifier=classifier, reads=filtered_sequences_1),
     use.UsageOutputNames(classification='taxonomy'),
 )
-```
+:::
 
 Finally, generate a human-readable summary of the taxonomic annotations.
 
-```{usage}
+:::{describe-usage}
 taxonomy_as_md = use.view_as_metadata('taxonomy_as_md', taxonomy)
 
 use.action(
@@ -687,7 +688,7 @@ use.action(
     use.UsageInputs(input=taxonomy_as_md),
     use.UsageOutputNames(visualization='taxonomy'),
 )
-```
+:::
 
 ### Filtering filters based on their taxonomy
 
@@ -697,18 +698,18 @@ sequences from an analysis that aren't assigned to a phylum. In a human
 microbiome study such as this, these may for example represent reads of human
 genome sequence that were unintentionally sequences.
 
-````{margin}
-```{note}
+::::{margin}
+:::{note}
 If you need to filter human genome reads from your sequence data, for example
 before depositing sequences into a public repository, you should use a filter
 that specifically detects and removes human reads. This can be acheived in
 QIIME 2 using the [`q2-quality-control` plugin's `exclude-seqs`
 action](https://docs.qiime2.org/2024.5/plugins/available/quality-control/exclude-seqs/).
-```
-````
+:::
+::::
 
-````{margin}
-```{tip}
+::::{margin}
+:::{tip}
 Depending on the reference taxonomy that you're using, it may be useful to
 apply filters excluding other labels. For example, filtering `Eukaryota` is a
 good idea if you're sequencing 16S data and annotating your sequences with
@@ -716,8 +717,8 @@ the Silva database (since eukaryotes contain the 18S rather than 16S variant
 of the small subunit rRNA, you shouldn't expect to observe them in a 16S
 survey). It can also be useful to filter uninformative taxonomic assignments,
 such as `Unassigned` and `Unclassified`.
-```
-````
+:::
+::::
 
 This filtering can be applied as follows by providing the feature table and the
 taxonomic annotations that were just created. The `include` parameter here
@@ -729,27 +730,27 @@ annotated with `p__;` (which means that no named phylum was assigned to the
 feature), as well as annotations containing `Chloroplast` or `Mitochondria`
 (i.e., organelle 16S sequences).
 
-```{usage}
+:::{describe-usage}
 filtered_table_3, = use.action(
     use.UsageAction(plugin_id='taxa', action_id='filter_table'),
     use.UsageInputs(table=filtered_table_2, taxonomy=taxonomy, mode='contains',
                     include='p__', exclude='p__;,Chloroplast,Mitochondria'),
     use.UsageOutputNames(filtered_table='filtered_table_3')
 )
-```
+:::
 
 ### Filtering samples with low sequence counts
 
-````{margin}
-```{note}
+::::{margin}
+:::{note}
 The threshold of 10,000 sequences applied here is not strongly evidence-based.
 Rather it's applied based on reviewing summaries of the feature tables that
 have been generated to this point, and selecting a value that retains most of
 the samples. We'll explore this threshold in more detail, including assessing
 whether 10,000 sequences leads to stable summaries of the microbiome samples
 used in this tutorial, later in the tutorial.
-```
-````
+:::
+::::
 
 You may have noticed when looking at feature table summaries earlier that some
 of the samples contained very few ASV sequences. These often represent samples
@@ -760,16 +761,16 @@ actual composition. For this reason it can be helpful to exclude samples with
 low ASV sequence counts from our samples. Here, we'll filter out samples from
 which we have obtained fewer than 10,000 sequences.
 
-```{usage}
+:::{describe-usage}
 filtered_table_4, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_samples'),
     use.UsageInputs(table=filtered_table_3, min_frequency=10000),
     use.UsageOutputNames(filtered_table='filtered_table_4')
     )
-```
+:::
 
-````{margin}
-```{tip}
+::::{margin}
+:::{tip}
 You can often find helpful tips for your analyses on the QIIME 2 Forum. For
 example, [this forum post](https://forum.qiime2.org/t/phylogenetic-tree-effect-on-downstream-analysis/19127)
 contains example commands for performing taxonomy-based filtering steps for
@@ -777,8 +778,8 @@ removing features with uninformative or unexpected taxonomic assignments. Be
 sure to make use of the (free!) [QIIME 2 Forum](https://forum.qiime2.org) -
 there are loads of valuable information there that can help you improve your
 analysis.
-```
-````
+:::
+::::
 
 After filtering ASVs that were not assigned a phylum, and filtering samples
 with low ASV sequence counts, we can remove ASV sequences that are no longer
@@ -786,57 +787,57 @@ represented in our table from the collection of ASV sequences by filtering to
 only the features that are contained in the feature table. This step isn't
 required, but can help to speed up some downstream steps.
 
-```{usage}
+:::{describe-usage}
 filtered_sequences_2, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_seqs'),
     use.UsageInputs(data=feature_sequences, table=filtered_table_4),
     use.UsageOutputNames(filtered_data='filtered_sequences_2')
     )
-```
+:::
 
-```{exercise}
+:::{exercise}
 :label: q4
 
 Try summarizing the feature table that was created by this round of filtering.
 Expand this box if you need help.
-```
+:::
 
-````{solution} q4
+::::{solution} q4
 :label: q4-solution
 :class: dropdown
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=filtered_table_4, sample_metadata=sample_metadata),
     use.UsageOutputNames(visualization='filtered_table_4_summ_exercise'),
 )
-```
-````
+:::
+::::
 
 ### Generate taxonomic composition barplots
 
-````{margin}
-```{tip}
+::::{margin}
+:::{tip}
 A third party plugin, [available on the QIIME 2
 Library](https://library.qiime2.org/plugins/q2-krona/39/), allows users to
 generated multi-taxonomic-level Krona plots {cite:p}`ondov-krona-2011` using
 QIIME 2. These are very useful for generating interactive microbiome
 composition summaries on a per-sample basis.
-```
-````
+:::
+::::
 
 We'll now get one of our first views of our microbiome sample compositions
 using a taxonomic barplot. This can be generated with the following command.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='taxa', action_id='barplot'),
     use.UsageInputs(table=filtered_table_4, taxonomy=taxonomy,
                     metadata=sample_metadata),
     use.UsageOutputNames(visualization='taxa_bar_plots_1'),
 )
-```
+:::
 
 (cmi-phylogeny)=
 ## Phylogenetic tree construction
@@ -868,7 +869,7 @@ next - specifically for computing phylogenetically aware diversity metrics.
 While output artifacts will be available for each of these steps, we'll only
 use the rooted phylogenetic tree later.
 
-```{usage}
+:::{describe-usage}
 _, _, _, rooted_tree = use.action(
     use.UsageAction(plugin_id='phylogeny',
                     action_id='align_to_tree_mafft_fasttree'),
@@ -877,7 +878,7 @@ _, _, _, rooted_tree = use.action(
                          masked_alignment='masked_aligned_rep_seqs',
                          tree='unrooted_tree', rooted_tree='rooted_tree'),
 )
-```
+:::
 
 (cmi-even-sampling)=
 ## Identifying an even sampling depth for use in diversity metrics
@@ -901,13 +902,13 @@ retain more sequences per sample) while excluding as few samples as possible.
 First, let's create and view a summary of the most recent feature table that
 was created.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=filtered_table_4, sample_metadata=sample_metadata),
     use.UsageOutputNames(visualization='filtered_table_4_summ'),
 )
-```
+:::
 
 ### Alpha rarefaction plots
 
@@ -915,27 +916,27 @@ After choosing an even sampling depth, it's also helpful to see if your
 diversity metrics appear to have stabilizes at that depth of coverage. You can
 do this for alpha diversity using an alpha rarefaction plot.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='diversity', action_id='alpha_rarefaction'),
     use.UsageInputs(table=filtered_table_4, metrics={'shannon'},
                     metadata=sample_metadata, max_depth=33000),
     use.UsageOutputNames(visualization='shannon_rarefaction_plot'))
-```
+:::
 
 ### Beta rarefaction plots
 
 Similarly, you can evaluate whether your beta diversity metrics appear stable
 at the depth you have selected.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='diversity', action_id='beta_rarefaction'),
     use.UsageInputs(table=filtered_table_4, metric='braycurtis',
                     clustering_method='nj', sampling_depth=10000,
                     metadata=sample_metadata),
     use.UsageOutputNames(visualization='braycurtis_rarefaction_plot'))
-```
+:::
 
 (cmi-core-metrics)=
 ## Computing diversity metrics
@@ -956,7 +957,7 @@ time to discussing this in the lectures and in the previous chapter. In the
 interest of retaining as many of the samples as possible, we'll set our
 sampling depth to 10,000 for this analysis.
 
-```{usage}
+:::{describe-usage}
 core_metrics_results = use.action(
     use.UsageAction(plugin_id='diversity', action_id='core_metrics_phylogenetic'),
     use.UsageInputs(phylogeny=rooted_tree, table=filtered_table_4,
@@ -979,7 +980,7 @@ core_metrics_results = use.action(
                             jaccard_emperor='jaccard_emperor',
                             bray_curtis_emperor='bray_curtis_emperor'),
 )
-```
+:::
 
 As you can see, this command generates many outputs including both QIIME 2
 artifacts and visualizations. Most of the outputs are data that we'll
@@ -998,7 +999,7 @@ First we'll look for general patterns, by comparing different categorical
 groupings of samples to see if there is some relationship to richness.
 
 To start with, we'll examine 'observed features':
-```{usage}
+:::{describe-usage}
 
 use.action(
     use.UsageAction('diversity', 'alpha_group_significance'),
@@ -1007,7 +1008,7 @@ use.action(
         metadata=sample_metadata),
     use.UsageOutputNames(visualization='alpha_group_sig_obs_feats')
 )
-```
+:::
 
 The first thing to notice is the high variability in each individual's richness
 (`PatientID`). The centers and spreads of the individual distributions are
@@ -1051,8 +1052,8 @@ will be using a *random-intercept*, which allows for the per-subject intercept
 to take on a different average from the population intercept (modeling what we
 saw in the group-significance plot above).
 
-````{margin}
-```{note}
+::::{margin}
+:::{note}
 It is called a random effect because the cause of the per-subject deviation
 from the population intercept is not known. Its source is "random" in the
 statistical sense. That is randomness is not introduced to the model, but is
@@ -1060,12 +1061,12 @@ instead tolerated by it. Additionally, unlike fixed-effects, there are no
 particular meanings for the random-effect's estimates (and are therefore not
 reported). After all, how would we ascribe any particular association to the
 unknown?
-```
-````
+:::
+::::
 
 First let's evaluate the general trend of the transplant.
 
-```{usage}
+:::{describe-usage}
 
 md_observed_features = use.view_as_metadata(
     'md_observed_features',
@@ -1085,7 +1086,7 @@ use.action(
     use.UsageOutputNames(visualization='lme-obs-features-HCT')
 )
 
-```
+:::
 
 Here we see a significant association between richness and the bone marrow
 transplant.
@@ -1095,7 +1096,7 @@ transplant. It should be known that these are generally correlated, so choosing
 one model over the other will require external knowledge.
 
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction('longitudinal', 'linear_mixed_effects'),
     use.UsageInputs(metadata=merged_observed_features,
@@ -1104,7 +1105,7 @@ use.action(
                     metric='observed_features'),
     use.UsageOutputNames(visualization='lme-obs-features-FMT')
 )
-```
+:::
 
 We also see a downward trend from the FMT. Since the goal of the FMT was to
 ameliorate the impact of the bone marrow transplant protocol (which involves
@@ -1125,7 +1126,7 @@ By adding the ``autoFmtGroup`` to our linear model, we can see if there
 are different slopes for the two groups, based on an *interaction term*.
 
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction('longitudinal', 'linear_mixed_effects'),
     use.UsageInputs(metadata=merged_observed_features,
@@ -1135,7 +1136,7 @@ use.action(
                     metric='observed_features'),
     use.UsageOutputNames(visualization='lme-obs-features-treatmentVScontrol')
 )
-```
+:::
 
 Here we see that the ``autoFmtGroup`` is not on its own a significant predictor
 of richness, but its interaction term with ``Q('day-relative-to-fmt')`` is.
@@ -1144,26 +1145,26 @@ that given the coding of ``Q('day-relative-to-fmt'):autoFmtGroup[T.treatment]``
 we have a positive coefficient which counteracts (to a degree) the negative
 coefficient of ``Q('day-relative-to-fmt')``.
 
-```{warning}
+:::{warning}
 The slopes of the regression scatterplot in this visualization are not the
 same fit as our mixed-effects model in the table. They are a naive OLS fit to
 give a sense of the situation. A proper visualization would be a partial
 regression plot which can condition on other terms to show some effect in
 "isolation". This is not currently implemented in QIIME 2.
-```
+:::
 
-```{exercise}
+:::{exercise}
 :label: q5
 How would you test the above models with a different diversity index, such as
 Faith's Phylogenetic Diversity?
-```
+:::
 
-````{solution} q5
+::::{solution} q5
 :label: q5-solution
 :class: dropdown
 
 **Group Significance:**
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction('diversity', 'alpha_group_significance'),
     use.UsageInputs(
@@ -1171,10 +1172,10 @@ use.action(
         metadata=sample_metadata),
     use.UsageOutputNames(visualization='alpha_group_sig_faith_pd')
 )
-```
+:::
 
 **Linear-Mixed-Effects**:
-```{usage}
+:::{describe-usage}
 md_faith_pd = use.view_as_metadata(
     'md_faith_pd',
      core_metrics_results.faith_pd_vector)
@@ -1193,8 +1194,8 @@ use.action(
                     metric='faith_pd'),
     use.UsageOutputNames(visualization='lme_faith_pd_treatmentVScontrol')
 )
-```
-````
+:::
+::::
 
 (cmi-beta-diversity)=
 ## Beta diversity visualizations
@@ -1209,7 +1210,7 @@ weighted and unweighted UniFrac distance matrices. For the moment, there won't
 be anything to visualize as a result of these steps: we'll come back to
 visualization of these results shortly.
 
-```{usage}
+:::{describe-usage}
 uu_umap, = use.action(
     use.UsageAction(plugin_id='diversity', action_id='umap'),
     use.UsageInputs(distance_matrix=core_metrics_results.unweighted_unifrac_distance_matrix),
@@ -1221,7 +1222,7 @@ wu_umap, = use.action(
     use.UsageInputs(distance_matrix=core_metrics_results.weighted_unifrac_distance_matrix),
     use.UsageOutputNames(umap='wu_umap')
 )
-```
+:::
 
 A useful feature of QIIME 2 is that you can integrate data that is
 per-sample as "metadata" in other visualizations. For example, alpha diversity
@@ -1237,7 +1238,7 @@ values, and our Faith PD, evenness, and Shannon diversity values, as metadata
 in visualizations. This will provide a few different ways of interpreting
 these values.
 
-```{usage}
+:::{describe-usage}
 uu_umap_as_metadata = use.view_as_metadata('uu_umap_as_metadata', uu_umap)
 faith_pd_as_metadata = use.view_as_metadata('faith_pd_as_metadata', core_metrics_results.faith_pd_vector)
 evenness_as_metadata = use.view_as_metadata('evenness_as_metadata', core_metrics_results.evenness_vector)
@@ -1250,30 +1251,30 @@ expanded_sample_metadata = use.merge_metadata('expanded_sample_metadata',
                                               faith_pd_as_metadata,
                                               evenness_as_metadata,
                                               shannon_as_metadata)
-```
+:::
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='metadata', action_id='tabulate'),
     use.UsageInputs(input=expanded_sample_metadata),
     use.UsageOutputNames(visualization='expanded_metadata_summ')
 )
-```
+:::
 
 To see how this information can be used, let's generate another version of our
 taxonomy barplots that includes these new metadata values.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='taxa', action_id='barplot'),
     use.UsageInputs(table=filtered_table_4, taxonomy=taxonomy,
                     metadata=expanded_sample_metadata),
     use.UsageOutputNames(visualization='taxa_bar_plots_2'),
 )
-```
+:::
 
-````{margin}
-```{tip}
+::::{margin}
+:::{tip}
 QIIME 2's [q2-diversity](https://docs.qiime2.org/2024.5/plugins/available/diversity/)
 plugin provides visualizations for assessing whether
 microbiome composition [differs across groups of independent
@@ -1292,8 +1293,8 @@ tutorial](https://docs.qiime2.org/2024.5/tutorials/moving-pictures-usage/).
 The Moving Pictures tutorial contains example data and commands, like this
 tutorial does, so you can experiment with generating these visualizations on
 your own.
-```
-````
+:::
+::::
 
 We'll start by integrating these values as metadata in our ordination plots.
 We'll also customize these plots in another way: in addition to plotting the
@@ -1301,7 +1302,7 @@ ordination axes, we'll add an explicit time axis to these plots. This is often
 useful for visualization patterns in ordination plots in time series studies.
 We'll add an axis for `week-relative-to-hct`.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='emperor', action_id='plot'),
     use.UsageInputs(pcoa=uu_umap, metadata=expanded_sample_metadata,
@@ -1331,7 +1332,7 @@ use.action(
                     custom_axes=['week-relative-to-hct']),
     use.UsageOutputNames(visualization='wu_pcoa_emperor_w_time')
 )
-```
+:::
 
 You have now generated ordination plots all combinations of two different
 diversity metrics (weighted and unweighted UniFrac) and two different
@@ -1358,13 +1359,13 @@ to redefine our features as microbial genera. To do this, we group (or
 collapse) ASV features based on their taxonomic assignments through the genus
 level. This is achieved using the `q2-taxa` plugin's `collapse` action.
 
-```{usage}
+:::{describe-usage}
 genus_table, = use.action(
     use.UsageAction(plugin_id='taxa', action_id='collapse'),
     use.UsageInputs(table=filtered_table_4, taxonomy=taxonomy, level=6),
     use.UsageOutputNames(collapsed_table='genus_table')
 )
-```
+:::
 
 Then, to focus on the genera that are likely to display the most interesting
 patterns over time (and to reduce the runtime of the steps that come next), we
@@ -1372,33 +1373,33 @@ will perform even more filtering. This time we'll apply prevalence and
 abundance based filtering. Specifically, we'll require that a genus's abundance
 is at least 1% in at least 10% of the samples.
 
-````{margin}
-```{note}
+::::{margin}
+:::{note}
 The prevalence-based filtering applied here is fairly stringent. In your
 own analyses you may want to experiment with relaxed settings of these
 parameters. Because we want the commands below to run quickly, stringent
 filtering is helpful for the tutorial.
-```
-````
+:::
+::::
 
-```{usage}
+:::{describe-usage}
 filtered_genus_table, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='filter_features_conditionally'),
     use.UsageInputs(table=genus_table, prevalence=0.1, abundance=0.01),
     use.UsageOutputNames(filtered_table='filtered_genus_table')
 )
-```
+:::
 
 Finally, we'll convert the counts in our feature table to relative frequencies.
 This is required for some of the analyses that we're about to perform.
 
-```{usage}
+:::{describe-usage}
 genus_rf_table, = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='relative_frequency'),
     use.UsageInputs(table=filtered_genus_table),
     use.UsageOutputNames(relative_frequency_table='genus_rf_table')
 )
-```
+:::
 
 ### Volatility plots
 
@@ -1406,7 +1407,7 @@ The first plots we'll generate are volatility plots. We'll generate these using
 two different time variables. First, we'll plot based on
 `week-relative-to-hct`.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='longitudinal', action_id='volatility'),
     use.UsageInputs(table=genus_rf_table, state_column='week-relative-to-hct',
@@ -1414,11 +1415,11 @@ use.action(
                     default_group_column='autoFmtGroup'),
     use.UsageOutputNames(visualization='volatility_plot_1'),
 )
-```
+:::
 
 Next, we'll plot based on `week-relative-to-fmt`.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='longitudinal', action_id='volatility'),
     use.UsageInputs(table=genus_rf_table, state_column='week-relative-to-fmt',
@@ -1426,7 +1427,7 @@ use.action(
                     default_group_column='autoFmtGroup'),
     use.UsageOutputNames(visualization='volatility_plot_2'),
 )
-```
+:::
 
 ### Feature volatility
 
@@ -1438,7 +1439,7 @@ those features to a volatility control chart.
 Again, we'll generate the same plots but using two different time variables on
 the x-axes. First, we'll plot based on  `week-relative-to-hct`.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='longitudinal', action_id='feature_volatility'),
     use.UsageInputs(table=filtered_genus_table, metadata=expanded_sample_metadata,
@@ -1449,11 +1450,11 @@ use.action(
                          accuracy_results='accuracy_results_1',
                          sample_estimator='sample_estimator_1')
 )
-```
+:::
 
 Next, we'll plot based on `week-relative-to-fmt`.
 
-```{usage}
+:::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='longitudinal', action_id='feature_volatility'),
     use.UsageInputs(table=filtered_genus_table, metadata=expanded_sample_metadata,
@@ -1464,14 +1465,14 @@ use.action(
                          accuracy_results='accuracy_results_2',
                          sample_estimator='sample_estimator_2')
 )
-```
+:::
 
 (cmi-provenance)=
 ## Provenance in QIIME 2
 
 ### Wrapping up: what did you do five days ago?
 
-```{exercise}
+:::{exercise}
 :label: q6
 
 We're now getting close to the end of our analysis. Over the course of the
@@ -1484,9 +1485,9 @@ Without referring back to the earlier sections of the tutorial, but rather
 using your memory or information from the results that you've generated,
 describe all filtering steps that were applied to the feature table in the
 order that we applied them.
-```
+:::
 
-```{solution} q6
+:::{solution} q6
 :label: q6-solution
 :class: dropdown
 
@@ -1518,4 +1519,4 @@ samples.
 
 That's a lot of filtering! Thankfully QIIME 2's data provenance tracking
 system keeps track of it all for us in case we forget.
-```
+:::

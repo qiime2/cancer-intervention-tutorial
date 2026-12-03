@@ -376,8 +376,10 @@ Generate and explore the summaries of each of these files.
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
-    use.UsageInputs(table=feature_table_0, sample_metadata=sample_metadata),
-    use.UsageOutputNames(visualization='feature_table_0_summ'),
+    use.UsageInputs(table=feature_table_0, metadata=sample_metadata),
+    use.UsageOutputNames(summary='feature_table_0_summ',
+                         sample_frequencies='feature_table_0_sample_frequencies',
+                         feature_frequencies='feature_table_0_feature_frequencies'),
 )
 
 use.action(
@@ -469,14 +471,16 @@ We did this after running DADA2 previously, but since we're now working with a n
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
-    use.UsageInputs(table=feature_table, sample_metadata=sample_metadata),
-    use.UsageOutputNames(visualization='table'),
+    use.UsageInputs(table=feature_table, metadata=sample_metadata),
+    use.UsageOutputNames(summary='table',
+                         sample_frequencies='table_sample_frequencies',
+                         feature_frequencies='table_feature_frequencies'),
 )
 
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='tabulate_seqs'),
     use.UsageInputs(data=feature_sequences),
-    use.UsageOutputNames(visualization='rep_seqs'),
+    use.UsageOutputNames(visualization='rep_seqs_summ'),
 )
 :::
 
@@ -516,8 +520,10 @@ We can now summarize the feature table again to observe how it changed as a resu
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
-    use.UsageInputs(table=autofmt_table, sample_metadata=sample_metadata),
-    use.UsageOutputNames(visualization='autofmt_table_summ'),
+    use.UsageInputs(table=autofmt_table, metadata=sample_metadata),
+    use.UsageOutputNames(summary='autofmt_table_summ',
+                         sample_frequencies='autofmt_table_sample_frequencies',
+                         feature_frequencies='autofmt_table_feature_frequencies'),
 )
 :::
 
@@ -579,8 +585,10 @@ How many samples and features are in this feature table?
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
-    use.UsageInputs(table=filtered_table_2, sample_metadata=sample_metadata),
-    use.UsageOutputNames(visualization='filtered_table_2_summ'),
+    use.UsageInputs(table=filtered_table_2, metadata=sample_metadata),
+    use.UsageOutputNames(summary='filtered_table_2_summ',
+                         sample_frequencies='filtered_table_2_sample_frequencies',
+                         feature_frequencies='filtered_table_2_feature_frequencies'),
 )
 :::
 
@@ -680,7 +688,7 @@ taxonomy_as_md = use.view_as_metadata('taxonomy_as_md', taxonomy)
 use.action(
     use.UsageAction(plugin_id='metadata', action_id='tabulate'),
     use.UsageInputs(input=taxonomy_as_md),
-    use.UsageOutputNames(visualization='taxonomy'),
+    use.UsageOutputNames(visualization='taxonomy_summ'),
 )
 :::
 
@@ -776,8 +784,10 @@ Expand this box if you need help.
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
-    use.UsageInputs(table=filtered_table_4, sample_metadata=sample_metadata),
-    use.UsageOutputNames(visualization='filtered_table_4_summ_exercise'),
+    use.UsageInputs(table=filtered_table_4, metadata=sample_metadata),
+    use.UsageOutputNames(summary='filtered_table_4_summ_exercise',
+                         sample_frequencies='filtered_table_4_exercise_sample_frequencies',
+                         feature_frequencies='filtered_table_4_exercise_feature_frequencies'),
 )
 :::
 ::::
@@ -869,8 +879,10 @@ First, let's create and view a summary of the most recent feature table that was
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
-    use.UsageInputs(table=filtered_table_4, sample_metadata=sample_metadata),
-    use.UsageOutputNames(visualization='filtered_table_4_summ'),
+    use.UsageInputs(table=filtered_table_4, metadata=sample_metadata),
+    use.UsageOutputNames(summary='filtered_table_4_summ',
+                         sample_frequencies='filtered_table_4_sample_frequencies',
+                         feature_frequencies='filtered_table_4_feature_frequencies'),
 )
 :::
 

@@ -540,42 +540,51 @@ This allows us to assess what organisms are represented by the ASV sequences tha
 
 ### Taxonomy assignment
 
-::::{margin}
-:::{tip}
-If you don't find a relevant classifier for your analysis, or you prefer to use a  reference database that we currently do not provide taxonomy classifiers for, it's also straightforward to train your own taxonomy classifiers.
-This is covered in the QIIME 2 documentation [here](https://docs.qiime2.org/2024.5/tutorials/feature-classifier/).
-
-The [RESCRIPt QIIME 2 plugin](https://journals.plos.org/ploscompbiol/article/authors?id=10.1371/journal.pcbi.1009581) {cite:p}`robeson-rescript-2021` provides functionality that can help you create your own taxonomy reference resources.
-:::
-::::
-
-::::{margin}
-:::{tip}
-Environment-aware taxonomy classifiers can help you obtain higher resolution taxonomic assignments (for example, species-level where only genus-level assignments were previously obtainable).
-To learn more, see the [q2-clawback QIIME 2 plugin](https://library.qiime2.org/plugins/q2-clawback/7/) {cite:p}`kaehler-clawback-2019`.
-:::
-::::
-
 We'll start with taxonomic classification.
-In this step we'll use a pre-trained Naive Bayes taxonomic classifier.
-This particular classifier was trained on the Greengenes 13-8 database, where sequences were trimmed to represent only the region between the 515F / 806R primers.
+% The classifier text from here through the paragraph on choosing a classifier for your own work is taken from the gut-to-soil tutorial, replacing this tutorial's pre-trained Greengenes 13-8 classifier (which won't load with the current scikit-learn) and the two margin tips about training your own classifiers and environment-aware classifiers.
+The taxonomic classifier used here is trained on reference sequences and taxonomy from GTDB version 202.0, which is an old version of the GTDB reference database [@10.1093/nar/gkab776].
+We use it here because the reference data is relatively small, enabling classifier training and application to run on most modern computers.
+For comparison, GTDB version 202.0 contains 32,884 sequences (31,319 Bacteria + 1,565 Archaea) while GTDB version 232.0 (the most recent version, as of this writing on 2 October 2026) contains 93,770 sequences (88,481 Bacteria + 5,289 Archaea).
 
-You can download pre-trained classifiers from the QIIME 2 documentation [Data Resources](https://docs.qiime2.org/2024.5/data-resources/) page.
+Training a taxonomy classifier can be a slow and memory-intensive step, and this is one of the slower steps in this tutorial.
 
-First, obtain the taxonomic classifier.
+First, we'll obtain the sequence data and the associated taxonomy annotations.
+This is done using the [RESCRIPt plugin](xref:rachis-library-target#q2-plugin-rescript) {cite:p}`robeson-rescript-2021`, which provides many utilities that are useful for training taxonomy classifiers.
+Here we'll use the [`get-gtdb-data` action](xref:rachis-library-target#q2-action-rescript-get-gtdb-data), which automates the downloading of reference data from the GTDB database.
+We'll apply it here to download the 16S reference from GTDB version 202.0, including both the `FeatureData[Sequence]` and `FeatureData[Taxonomy]` artifacts.
 
 :::{describe-usage}
-def classifier_factory():
-    from urllib import request
-    from qiime2 import Artifact
-    fp, _ = request.urlretrieve(
-        'https://data.qiime2.org/classifiers/sklearn-1.4.2/greengenes/gg-13-8-99-515-806-nb-classifier.qza',
-    )
-
-    return Artifact.load(fp)
-
-classifier = use.init_artifact('gg-13-8-99-515-806-nb-classifier', classifier_factory)
+reference_taxonomy, reference_sequences = use.action(
+    use.UsageAction(plugin_id='rescript',
+                    action_id='get_gtdb_data'),
+    use.UsageInputs(version='202.0',
+                    db_type='SpeciesReps',
+                    db_url='australia'),
+    use.UsageOutputNames(gtdb_taxonomy='reference-taxonomy',
+                         gtdb_sequences='reference-sequences'))
 :::
+
+We'll next use this reference data to train a Naïve Bayes taxonomy classifier.
+Note that in the following command we change two parameters, `feat-ext--n-features` and `classify--chunk-size`, from their default settings during training here to allow the classifier to be trained with less memory.
+We don't recommend changing these from their defaults in practice.[^classifier-training-defaults]
+Rather this change is made here because this is a tutorial: we want users to be able to quickly follow along on their personal computer, where in practice classifier training on the most up-to-date rRNA reference databases often requires the use of a high-performance computer (HPC), like a university cluster computer.
+To remind readers that they shouldn't use this classifier in practice, we're going to refer to the one we build here as our *suboptimal 16S rRNA classifier*.
+
+:::{describe-usage}
+classifier, = use.action(
+    use.UsageAction(plugin_id='feature_classifier',
+                    action_id='fit_classifier_naive_bayes'),
+    use.UsageInputs(reference_reads=reference_sequences,
+                    reference_taxonomy=reference_taxonomy,
+                    feat_ext__n_features=2048,
+                    classify__chunk_size=2000),
+    use.UsageOutputNames(classifier='suboptimal-16S-rRNA-classifier'))
+:::
+
+When you're ready to work on your own data, one of the choices you'll need to make is what classifier to use for your data.
+You can discover pre-trained classifiers, including classifiers for the most recent versions of GTDB and SILVA, on the [rachis-library](https://library.rachis.org).
+If you don't find a classifier that will work for you there, you may be able to [find one on the Forum](https://forum.qiime2.org/tag/taxonomy) or you can [train your own](https://github.com/bokulich-lab/RESCRIPt).
+If you do plan to train your own, we recommend the use of environment-weighted classifiers {cite:p}`kaehler-clawback-2019`, also available from the [rachis-library](https://library.rachis.org).
 
 Next, use that classifier to assign taxonomic information to the ASV sequences.
 
@@ -621,7 +630,7 @@ It can also be useful to filter uninformative taxonomic assignments, such as `Un
 ::::
 
 This filtering can be applied as follows by providing the feature table and the taxonomic annotations that were just created.
-The `include` parameter here specifies that an annotation must contain the text `p__`, which in the Greengenes taxonomy is the prefix for all phylum-level taxonomy assignments.
+The `include` parameter here specifies that an annotation must contain the text `p__`, which in the GTDB taxonomy is the prefix for all phylum-level taxonomy assignments.
 Taxonomic labels that don't contain `p__` therefore were maximally assigned to the domain (i.e., kingdom) level.
 This will also remove features that are annotated with `p__;` (which means that no named phylum was assigned to the feature), as well as annotations containing `Chloroplast` or `Mitochondria` (i.e., organelle 16S sequences).
 
@@ -1280,3 +1289,16 @@ We ran the following filtering steps in this tutorial:
 That's a lot of filtering!
 Thankfully QIIME 2's data provenance tracking system keeps track of it all for us in case we forget.
 :::
+
+% The classifier footnote is taken from the gut-to-soil tutorial; its genus- and species-level figures were measured on that tutorial's sequences, not this one's.
+
+[^classifier-training-defaults]: The two non-default parameters passed to `fit-classifier-naive-bayes` here are `feat_ext__n_features` (default 8192) and `classify__chunk_size` (default 20000).
+ `feat_ext__n_features` sets the size of the hashed k-mer feature space: every 7-mer in a reference sequence is hashed into one of this many buckets, so a smaller value means more distinct k-mers share a bucket and the classifier has less information to separate similar taxa.
+ `classify__chunk_size` sets how many reference sequences are passed to the classifier at a time during training; each chunk is expanded into a dense sequences × classes label matrix, so this controls a transient memory peak during training.
+ `chunk_size` has no effect on the resulting classifier: models trained with different chunk sizes are identical.
+ `n_features` does affect the classifier.
+ With this reference, reducing it from 8192 to 2048 roughly halves the memory needed to train and to run the classifier, but on the sequences in this tutorial it also reduces the number of ASVs classified to genus level by about a quarter and to species level by about half; the assignments that are made agree with the default classifier's, so the cost is resolution rather than error.
+ When training your own classifier, leave both parameters at their defaults unless you run out of memory.
+ If you do, note that reducing `chunk_size` alone made little difference to peak memory in our testing; the memory saving comes mainly from `n_features`, and the two together reduce it further.
+ Reducing the number of classes (for example, by collapsing the reference taxonomy to genus level with `rescript edit-taxonomy`) or using a pre-trained classifier from the [rachis-library](https://library.rachis.org) are alternatives that avoid this trade-off.
+ This footnote text, the parameter modifications made for classifier training in the tutorial, and the analyses described here were prepared with AI assistance.

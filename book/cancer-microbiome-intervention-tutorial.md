@@ -4,72 +4,47 @@
 (cmi-study-background)=
 ## Hematopoietic cell transplantation data
 
-This tutorial focuses on data reused from [Liao et al (2021) _Compilation of
-longitudinal microbiota data and hospitalome from hematopoietic cell
-transplantation patients_](https://www.nature.com/articles/s41597-021-00860-8)
-({cite:t}`liao-data-2021`).
+This tutorial focuses on data reused from [Liao et al (2021) _Compilation of longitudinal microbiota data and hospitalome from hematopoietic cell transplantation patients_](https://www.nature.com/articles/s41597-021-00860-8) ({cite:t}`liao-data-2021`).
 
-We thank the study participants for the contribution of their valuable samples
-while undergoing cancer treatment, and we thank {cite:t}`liao-data-2021` for
-their considerable efforts to make these data accessible to the cancer
-microbiome research community.
+We thank the study participants for the contribution of their valuable samples while undergoing cancer treatment, and we thank {cite:t}`liao-data-2021` for their considerable efforts to make these data accessible to the cancer microbiome research community.
 
-Any work that uses these data should cite {cite:t}`liao-data-2021`
-**and** the original studies (which are all cited in
-{cite:t}`liao-data-2021`). Our analyses will primarily focus on the samples
-collected for [_Reconstitution of the gut microbiota of antibiotic-treated
-patients by autologous fecal microbiota
-transplant_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468978/)
-({cite:t}`taur-autofmt-2018`).
+Any work that uses these data should cite {cite:t}`liao-data-2021` **and** the original studies (which are all cited in {cite:t}`liao-data-2021`).
+Our analyses will primarily focus on the samples collected for [_Reconstitution of the gut microbiota of antibiotic-treated patients by autologous fecal microbiota transplant_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468978/) ({cite:t}`taur-autofmt-2018`).
 
 ### Structure of the tutorial
 
 ::::{margin}
 :::{admonition} Jargon: feature table, feature data
 :class: jargon
-If terms like *feature table* and *feature data* aren't clear
-right now, don't worry! They will be clear by the end of the week.
+If terms like *feature table* and *feature data* aren't clear right now, don't worry!
+They will be clear by the end of the week.
 :::
 ::::
 
 This tutorial is split into two parts:
 
-1. **The upstream tutorial** covers steps up to the generation of the feature
-   table, which tallys the frequency of amplicon sequence variants (ASV) on a
-   per-sample basis, and feature data which lists the sequence that defines
-   each ASV in the feature table.
-2. **The downstream tutorial** begins with a feature table and feature data and
-   constitutes the analysis and interpretation of that information. We'll spend
-   the majority of the week on the **downstream** tutorial.
+1. **The upstream tutorial** covers steps up to the generation of the feature table, which tallys the frequency of amplicon sequence variants (ASV) on a per-sample basis, and feature data which lists the sequence that defines each ASV in the feature table.
+2. **The downstream tutorial** begins with a feature table and feature data and constitutes the analysis and interpretation of that information.
+   We'll spend the majority of the week on the **downstream** tutorial.
 
-The two parts of this tutorial are both dervived from the same data set
-{cite:t}`liao-data-2021`. The **upstream** tutorial uses a relatively small
-number of samples (n=41) and is designed to allow us to work through the most
-computationally expensive steps of the analysis quickly, so you can get
-experience running these steps. By working with fewer
-samples, these steps can be run in just a few minutes.
+The two parts of this tutorial are both dervived from the same data set {cite:t}`liao-data-2021`.
+The **upstream** tutorial uses a relatively small number of samples (n=41) and is designed to allow us to work through the most computationally expensive steps of the analysis quickly, so you can get experience running these steps.
+By working with fewer samples, these steps can be run in just a few minutes.
 
-The **downstream** tutorial uses the complete feature table and feature data
-published in FigShare by {cite:t}`liao-data-2021`. Since that data set
-contains many more samples (n=12,546) and over 550,000,000 sequences, it
-would be possible very time-consumming to run the
-**upstream** steps on this data interactively. We will show
-how to load that data in QIIME 2, and do some filtering of the full data to
-focus our work on specific samples of interest. In our case, we'll work with
-the {cite:t}`taur-autofmt-2018` samples. However, the full dataset will be
-available for you to filter in other ways, and to experiment with on your own.
-As the authors note: _These microbiota data, combined
-with the curated clinical metadata presented here, can serve as powerful
-hypothesis generators for microbiome studies._
+The **downstream** tutorial uses the complete feature table and feature data published in FigShare by {cite:t}`liao-data-2021`.
+Since that data set contains many more samples (n=12,546) and over 550,000,000 sequences, it would be possible very time-consumming to run the **upstream** steps on this data interactively.
+We will show how to load that data in QIIME 2, and do some filtering of the full data to focus our work on specific samples of interest.
+In our case, we'll work with the {cite:t}`taur-autofmt-2018` samples.
+However, the full dataset will be available for you to filter in other ways, and to experiment with on your own.
+As the authors note: _These microbiota data, combined with the curated clinical metadata presented here, can serve as powerful hypothesis generators for microbiome studies._
 
 (cmi-metadata)=
 ## Exploring the tutorial metadata
 
 ### Access the study metadata
 
-In this chapter we'll begin our work with QIIME 2 and the tutorial data. We'll
-start by downloading the metadata, generating a summary of it, and exploring
-that summary.
+In this chapter we'll begin our work with QIIME 2 and the tutorial data.
+We'll start by downloading the metadata, generating a summary of it, and exploring that summary.
 
 First, download the metadata.
 
@@ -192,10 +167,9 @@ sample_metadata = use.init_metadata('sample_metadata', fmt_metadata_factory)
 
 ### View the metadata
 
-Next, we'll get a view of the study metadata as QIIME 2 sees it. This
-will allow you to assess whether the metadata that QIIME 2 is using is as you
-expect. You can do this using the `tabulate` action in QIIME 2's `q2-metadata`
-plugin as follows.
+Next, we'll get a view of the study metadata as QIIME 2 sees it.
+This will allow you to assess whether the metadata that QIIME 2 is using is as you expect.
+You can do this using the `tabulate` action in QIIME 2's `q2-metadata` plugin as follows.
 
 :::{describe-usage}
 use.action(
@@ -205,17 +179,13 @@ use.action(
 )
 :::
 
-Spend a few minutes now exploring the Galaxy environment on your own, and
-exploring the metadata that we'll use in this tutorial. If you have questions
-about how to use Galaxy or QIIME 2 View, this is a great time to ask those
-questions.
+Spend a few minutes now exploring the Galaxy environment on your own, and exploring the metadata that we'll use in this tutorial.
+If you have questions about how to use Galaxy or QIIME 2 View, this is a great time to ask those questions.
 
 (cmi-importing)=
 ## Importing demultiplexed sequence data
 
-In this section of the tutorial, we'll import raw fastq data that is already
-demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2
-artifact.
+In this section of the tutorial, we'll import raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 artifact.
 
 ### Importing
 
@@ -258,19 +228,15 @@ demultiplexed_sequences = use.import_from_format(
 
 ### Generating and viewing a summary of the imported data
 
-After the import is complete, you can generate a summary of the imported
-artifact. This summary contains several important pieces of information.
+After the import is complete, you can generate a summary of the imported artifact.
+This summary contains several important pieces of information.
 
 First, it tells you how many sequences were obtained for each of the samples.
-The  expected number of sequences per sample will vary depending on the
-sequencing technology that was applied and the the number of samples that were
-multiplexed in your run. You should review this, and ensure that you are
-getting the expected number of sequences on average.
+The  expected number of sequences per sample will vary depending on the sequencing technology that was applied and the the number of samples that were multiplexed in your run.
+You should review this, and ensure that you are getting the expected number of sequences on average.
 
-Second, this summary provides interactive figures that illustrate sequence
-quality. This will give you an overview of the quality of your sequencing run,
-and you'll need to extract information from these plots to perform quality
-control on the data in the next step of the tutorial.
+Second, this summary provides interactive figures that illustrate sequence quality.
+This will give you an overview of the quality of your sequencing run, and you'll need to extract information from these plots to perform quality control on the data in the next step of the tutorial.
 
 :::{describe-usage}
 use.action(
@@ -285,41 +251,26 @@ use.action(
 
 ### Performing sequence quality control (i.e., denoising)
 
-Next, we'll perform quality control or denoising of the sequence data with
-DADA2 {cite:t}`callahan-dada2-2016`, which is accessible through the q2-dada2
-plugin.
-Since our reads are paired end, we'll use the `denoise_paired` action in the
-q2-dada2 plugin. This performs quality filtering, chimera checking, and paired-
-end read joining.
+Next, we'll perform quality control or denoising of the sequence data with DADA2 {cite:t}`callahan-dada2-2016`, which is accessible through the q2-dada2 plugin.
+Since our reads are paired end, we'll use the `denoise_paired` action in the q2-dada2 plugin.
+This performs quality filtering, chimera checking, and paired- end read joining.
 
-The `denoise_paired` action requires a few parameters that you'll set based
-on the sequence quality score plots that you previously generated in the
-summary of the demultiplex reads. You should review those plots and identify
-where the quality begins to decrease, and use that information to set the
-`trunc_len_*` parameters. You'll set that for both the forward and reverse
-reads using the `trunc_len_f` and `trunc_len_r` parameters, respectively. If
-you notice a region of lower quality in the beginning of the forward and/or
-reverse reads, you can optionally trim bases from the beginning of the reads
-using the `trim_left_f` and `trim_left_r` parameters for the forward and
-reverse reads, respectively.
+The `denoise_paired` action requires a few parameters that you'll set based on the sequence quality score plots that you previously generated in the summary of the demultiplex reads.
+You should review those plots and identify where the quality begins to decrease, and use that information to set the `trunc_len_*` parameters.
+You'll set that for both the forward and reverse reads using the `trunc_len_f` and `trunc_len_r` parameters, respectively.
+If you notice a region of lower quality in the beginning of the forward and/or reverse reads, you can optionally trim bases from the beginning of the reads using the `trim_left_f` and `trim_left_r` parameters for the forward and reverse reads, respectively.
 
-Spend a couple of minutes reviewing the quality score plots and think about
-where you might want to truncate the forward and reverse reads, and if you'd
-like to trim any bases from the beginnings.
+Spend a couple of minutes reviewing the quality score plots and think about where you might want to truncate the forward and reverse reads, and if you'd like to trim any bases from the beginnings.
 
 ::::{margin}
 :::{admonition} Greg's guidance on choosing these values
 
 I typically try to apply some objective criteria when selecting these values.
-For example, in reviewing the quality score plots, I noticed that the
-twenty-fifth percentile quality score drops below 30 at position 204 in the
-forward reads and 205 in the reverse reads. I chose to use those values for
-the required truncation lengths.
+For example, in reviewing the quality score plots, I noticed that the twenty-fifth percentile quality score drops below 30 at position 204 in the forward reads and 205 in the reverse reads.
+I chose to use those values for the required truncation lengths.
 
-Since the first base of the reverse reads is
-slightly lower than those that follow, I choose to trim that first base in the
-reverse reads, but apply no trimming to the forward reads. This trimming is
-probably unnecessary here, but is useful here for illustrating how this works.
+Since the first base of the reverse reads is slightly lower than those that follow, I choose to trim that first base in the reverse reads, but apply no trimming to the forward reads.
+This trimming is probably unnecessary here, but is useful here for illustrating how this works.
 :::
 ::::
 
@@ -337,9 +288,9 @@ asv_sequences_0, feature_table_0, dada2_stats = use.action(
 
 ### Reviewing the DADA2 run statistics
 
-The first output of DADA2 that we'll look at is the run statistics. You can
-generate a viewable summary using the following command. This file will tell
-you how many reads were filtered from each sample and why.
+The first output of DADA2 that we'll look at is the run statistics.
+You can generate a viewable summary using the following command.
+This file will tell you how many reads were filtered from each sample and why.
 
 :::{describe-usage}
 stats_as_md = use.view_as_metadata('stats_dada2_md', dada2_stats)
@@ -353,13 +304,11 @@ use.action(
 
 ### Generating and reviewing summaries of the feature table and feature data
 
-The next two outputs of DADA2 will form the basis of the majority of the
-microbiome analyses that you'll run, in connection with your sample metadata.
-This is the feature table and feature data. The feature table describes which
-amplicon sequence variants (ASVs) were observed in which samples, and how many
-times each ASV was observed in each sample. The feature data in this case is
-the sequence that defines each ASV. Generate and explore the summaries of
-each of these files.
+The next two outputs of DADA2 will form the basis of the majority of the microbiome analyses that you'll run, in connection with your sample metadata.
+This is the feature table and feature data.
+The feature table describes which amplicon sequence variants (ASVs) were observed in which samples, and how many times each ASV was observed in each sample.
+The feature data in this case is the sequence that defines each ASV.
+Generate and explore the summaries of each of these files.
 
 :::{describe-usage}
 use.action(
@@ -376,23 +325,17 @@ use.action(
 :::
 
 :::{note}
-We've now reached the end of the **upstream** tutorial. When we begin working
-on the **downstream** tutorial, we'll work with larger feature table and
-feature data artifacts representing many more samples. The samples that we
-worked with in this tutorial are a small subset of what we'll work with in the
-**downstream** tutorial.
+We've now reached the end of the **upstream** tutorial.
+When we begin working on the **downstream** tutorial, we'll work with larger feature table and feature data artifacts representing many more samples.
+The samples that we worked with in this tutorial are a small subset of what we'll work with in the **downstream** tutorial.
 :::
 
 (cmi-filtering)=
 ## Filtering feature tables
 
-We'll next obtain a much larger feature table representing all of the samples
-included in the ({cite}`liao-data-2021`) dataset. These would take too much
-time to denoise in this course, so we'll start with the feature table,
-sequences, and metadata provided by the authors and filter to samples that
-we'll use for our analyses. If you'd like to perform other experiments with
-this feature table, you can do that using the full feature table or a subset
-that you define by filtering.
+We'll next obtain a much larger feature table representing all of the samples included in the ({cite}`liao-data-2021`) dataset.
+These would take too much time to denoise in this course, so we'll start with the feature table, sequences, and metadata provided by the authors and filter to samples that we'll use for our analyses.
+If you'd like to perform other experiments with this feature table, you can do that using the full feature table or a subset that you define by filtering.
 
 ### Access the data
 
@@ -434,9 +377,8 @@ feature_sequences = use.init_artifact(
 
 ### View the metadata
 
-We'll take a quick look at the QIIME 2-formatted study metadata to refresh our
-memories. Either review the summary that you previously generated, or generate
-another one.
+We'll take a quick look at the QIIME 2-formatted study metadata to refresh our memories.
+Either review the summary that you previously generated, or generate another one.
 
 ::::{admonition} Expand this box for help generating a metadata summary.
 :class: dropdown
@@ -453,9 +395,7 @@ use.action(
 ### Generate summaries of full table and sequence data
 
 Next, it's useful to generate summaries of the feature table and sequence data.
-We did this after running DADA2 previously, but since we're now working with a
-new feature table and new sequence data, we should look at a summary of this
-table as well.
+We did this after running DADA2 previously, but since we're now working with a new feature table and new sequence data, we should look at a summary of this table as well.
 
 :::{describe-usage}
 use.action(
@@ -474,31 +414,24 @@ use.action(
 :::{exercise}
 :label: q1
 
-Which column or columns in the metadata could be used to identify samples that
-were included in the autoFMT study?
+Which column or columns in the metadata could be used to identify samples that were included in the autoFMT study?
 :::
 
 :::{solution} q1
 :label: q1-solution
 :class: dropdown
 
-Several columns contain this information, such as autoFmtGroup which contains
-the value "treatment" if the subject was in the treatment group, "control" if
-the subject was in the control group, and no value if the patient was not
-enrolled in this particular study.
+Several columns contain this information, such as autoFmtGroup which contains the value "treatment" if the subject was in the treatment group, "control" if the subject was in the control group, and no value if the patient was not enrolled in this particular study.
 :::
 
 ### Filter the feature table to the autoFMT study samples
 
-In this tutorial, we're going to work specifically with samples that were
-included in the autoFMT randomized trial. We'll now begin a series of filtering
-steps applied to both the feature table and the sequences to select only
-features and samples that are relevant to that study.
+In this tutorial, we're going to work specifically with samples that were included in the autoFMT randomized trial.
+We'll now begin a series of filtering steps applied to both the feature table and the sequences to select only features and samples that are relevant to that study.
 
-First, we'll remove samples that are not part of the autoFMT study from the
-feature table. We identify these samples using the metadata. Specifically, this
-step filters samples that do not contain a value in the autoFmtGroup column in
-the metadata.
+First, we'll remove samples that are not part of the autoFMT study from the feature table.
+We identify these samples using the metadata.
+Specifically, this step filters samples that do not contain a value in the autoFmtGroup column in the metadata.
 
 :::{describe-usage}
 autofmt_table, = use.action(
@@ -509,8 +442,7 @@ autofmt_table, = use.action(
 )
 :::
 
-We can now summarize the feature table again to observe how it changed as a
-result of this first filtering step.
+We can now summarize the feature table again to observe how it changed as a result of this first filtering step.
 
 :::{describe-usage}
 use.action(
@@ -523,30 +455,25 @@ use.action(
 :::{exercise}
 :label: q2
 
-How many samples and features are in this feature table after filtering? How
-does that compare to the feature table prior to filtering?
+How many samples and features are in this feature table after filtering?
+How does that compare to the feature table prior to filtering?
 :::
 
 :::{solution} q2
 :label: q2-solution
 :class: dropdown
 
-Aftering filtering there are 556 samples and 4,256 features represented in the
-feature table.
+Aftering filtering there are 556 samples and 4,256 features represented in the feature table.
 
-Prior to filtering to just the autoFMT study, there were 12,546 samples and
-17,865 features represented in the feature table.
+Prior to filtering to just the autoFMT study, there were 12,546 samples and 17,865 features represented in the feature table.
 :::
 
 ### Perform additional filtering steps on feature table
 
 Before we proceed with the analysis, we'll apply a few more filtering steps.
 
-First, we're going to focus in on a specific window of time - mainly the
-ten days prior to the patients cell transplant through seventy days
-following the transplant. Some of the subjects in this study have very
-long-term microbiota data, but since many don't it helps to just focus our
-analysis on the temporal range that is most relevant to this analysis.
+First, we're going to focus in on a specific window of time - mainly the ten days prior to the patients cell transplant through seventy days following the transplant.
+Some of the subjects in this study have very long-term microbiota data, but since many don't it helps to just focus our analysis on the temporal range that is most relevant to this analysis.
 
 :::{describe-usage}
 filtered_table_1, = use.action(
@@ -557,10 +484,9 @@ filtered_table_1, = use.action(
 )
 :::
 
-Finally, we'll filter features from the feature table if they don't occur in at
-least two samples. This filter is used here primarily to reduce the runtime of
-some of the downstream steps for the purpose of this tutorial. This filter
-isn't necessary to run in your own analyses.
+Finally, we'll filter features from the feature table if they don't occur in at least two samples.
+This filter is used here primarily to reduce the runtime of some of the downstream steps for the purpose of this tutorial.
+This filter isn't necessary to run in your own analyses.
 
 :::{describe-usage}
 filtered_table_2, = use.action(
@@ -573,9 +499,8 @@ filtered_table_2, = use.action(
 :::{exercise}
 :label: q3
 
-Generate a summary of this latest filtered feature table on your own (expand
-this box for help if necessary). How many samples and features are in this
-feature table?
+Generate a summary of this latest filtered feature table on your own (expand this box for help if necessary).
+How many samples and features are in this feature table?
 :::
 
 ::::{solution} q3
@@ -590,18 +515,14 @@ use.action(
 )
 :::
 
-The final feature table resulting from this series of steps contains 406
-samples and 2,458 features. Approximately 23,000,000 sequences are represented
-in this feature table.
+The final feature table resulting from this series of steps contains 406 samples and 2,458 features.
+Approximately 23,000,000 sequences are represented in this feature table.
 ::::
 
 ### Filter features from sequence data to reduce runtime of feature annotation
 
-At this point, we have filtered features from our feature table, but those
-features are still present in our sequence data. In the next section we'll be
-performing some computationally expensive operations on these sequences, so to
-make those go quicker we'll next filter all features that are no longer in our
-feature table from our collection of feature sequences.
+At this point, we have filtered features from our feature table, but those features are still present in our sequence data.
+In the next section we'll be performing some computationally expensive operations on these sequences, so to make those go quicker we'll next filter all features that are no longer in our feature table from our collection of feature sequences.
 
 :::{describe-usage}
 filtered_sequences_1, = use.action(
@@ -614,44 +535,32 @@ filtered_sequences_1, = use.action(
 (cmi-taxonomy)=
 ## Taxonomic annotation of observed sequences
 
-In this chapter we'll perform annotation of the features that were observed in
-this study by performing taxonomic classification of the sequences. This allows
-us to assess what organisms are represented by the ASV sequences that we
-observed in this study.
+In this chapter we'll perform annotation of the features that were observed in this study by performing taxonomic classification of the sequences.
+This allows us to assess what organisms are represented by the ASV sequences that we observed in this study.
 
 ### Taxonomy assignment
 
 ::::{margin}
 :::{tip}
-If you don't find a relevant classifier for your analysis, or you prefer to use
-a  reference database that we currently do not provide taxonomy classifiers
-for, it's also straightforward to train your own taxonomy classifiers. This is
-covered in the QIIME 2 documentation
-[here](https://docs.qiime2.org/2024.5/tutorials/feature-classifier/).
+If you don't find a relevant classifier for your analysis, or you prefer to use a  reference database that we currently do not provide taxonomy classifiers for, it's also straightforward to train your own taxonomy classifiers.
+This is covered in the QIIME 2 documentation [here](https://docs.qiime2.org/2024.5/tutorials/feature-classifier/).
 
-The [RESCRIPt QIIME 2 plugin](https://journals.plos.org/ploscompbiol/article/authors?id=10.1371/journal.pcbi.1009581)
-{cite:p}`robeson-rescript-2021` provides functionality that can help you create
-your own taxonomy reference resources.
+The [RESCRIPt QIIME 2 plugin](https://journals.plos.org/ploscompbiol/article/authors?id=10.1371/journal.pcbi.1009581) {cite:p}`robeson-rescript-2021` provides functionality that can help you create your own taxonomy reference resources.
 :::
 ::::
 
 ::::{margin}
 :::{tip}
-Environment-aware taxonomy classifiers can help you obtain higher resolution
-taxonomic assignments (for example, species-level where only genus-level
-assignments were previously obtainable). To learn more, see the [q2-clawback
-QIIME 2 plugin](https://library.qiime2.org/plugins/q2-clawback/7/)
-{cite:p}`kaehler-clawback-2019`.
+Environment-aware taxonomy classifiers can help you obtain higher resolution taxonomic assignments (for example, species-level where only genus-level assignments were previously obtainable).
+To learn more, see the [q2-clawback QIIME 2 plugin](https://library.qiime2.org/plugins/q2-clawback/7/) {cite:p}`kaehler-clawback-2019`.
 :::
 ::::
 
-We'll start with taxonomic classification. In this step we'll use a pre-trained
-Naive Bayes taxonomic classifier. This particular classifier was trained on the
-Greengenes 13-8 database, where sequences were trimmed to represent only the
-region between the 515F / 806R primers.
+We'll start with taxonomic classification.
+In this step we'll use a pre-trained Naive Bayes taxonomic classifier.
+This particular classifier was trained on the Greengenes 13-8 database, where sequences were trimmed to represent only the region between the 515F / 806R primers.
 
-You can download pre-trained classifiers from the QIIME 2 documentation
-[Data Resources](https://docs.qiime2.org/2024.5/data-resources/) page.
+You can download pre-trained classifiers from the QIIME 2 documentation [Data Resources](https://docs.qiime2.org/2024.5/data-resources/) page.
 
 First, obtain the taxonomic classifier.
 
@@ -692,43 +601,29 @@ use.action(
 
 ### Filtering filters based on their taxonomy
 
-Taxonomic annotations provide useful information that can also be used in
-quality filtering of our data. A common step in 16S analysis is to remove
-sequences from an analysis that aren't assigned to a phylum. In a human
-microbiome study such as this, these may for example represent reads of human
-genome sequence that were unintentionally sequences.
+Taxonomic annotations provide useful information that can also be used in quality filtering of our data.
+A common step in 16S analysis is to remove sequences from an analysis that aren't assigned to a phylum.
+In a human microbiome study such as this, these may for example represent reads of human genome sequence that were unintentionally sequences.
 
 ::::{margin}
 :::{note}
-If you need to filter human genome reads from your sequence data, for example
-before depositing sequences into a public repository, you should use a filter
-that specifically detects and removes human reads. This can be acheived in
-QIIME 2 using the [`q2-quality-control` plugin's `exclude-seqs`
-action](https://docs.qiime2.org/2024.5/plugins/available/quality-control/exclude-seqs/).
+If you need to filter human genome reads from your sequence data, for example before depositing sequences into a public repository, you should use a filter that specifically detects and removes human reads.
+This can be acheived in QIIME 2 using the [`q2-quality-control` plugin's `exclude-seqs` action](https://docs.qiime2.org/2024.5/plugins/available/quality-control/exclude-seqs/).
 :::
 ::::
 
 ::::{margin}
 :::{tip}
-Depending on the reference taxonomy that you're using, it may be useful to
-apply filters excluding other labels. For example, filtering `Eukaryota` is a
-good idea if you're sequencing 16S data and annotating your sequences with
-the Silva database (since eukaryotes contain the 18S rather than 16S variant
-of the small subunit rRNA, you shouldn't expect to observe them in a 16S
-survey). It can also be useful to filter uninformative taxonomic assignments,
-such as `Unassigned` and `Unclassified`.
+Depending on the reference taxonomy that you're using, it may be useful to apply filters excluding other labels.
+For example, filtering `Eukaryota` is a good idea if you're sequencing 16S data and annotating your sequences with the Silva database (since eukaryotes contain the 18S rather than 16S variant of the small subunit rRNA, you shouldn't expect to observe them in a 16S survey).
+It can also be useful to filter uninformative taxonomic assignments, such as `Unassigned` and `Unclassified`.
 :::
 ::::
 
-This filtering can be applied as follows by providing the feature table and the
-taxonomic annotations that were just created. The `include` parameter here
-specifies that an annotation must contain the text `p__`, which in the
-Greengenes taxonomy is the prefix for all phylum-level taxonomy assignments.
-Taxonomic labels that don't contain `p__` therefore were maximally assigned to
-the domain (i.e., kingdom) level. This will also remove features that are
-annotated with `p__;` (which means that no named phylum was assigned to the
-feature), as well as annotations containing `Chloroplast` or `Mitochondria`
-(i.e., organelle 16S sequences).
+This filtering can be applied as follows by providing the feature table and the taxonomic annotations that were just created.
+The `include` parameter here specifies that an annotation must contain the text `p__`, which in the Greengenes taxonomy is the prefix for all phylum-level taxonomy assignments.
+Taxonomic labels that don't contain `p__` therefore were maximally assigned to the domain (i.e., kingdom) level.
+This will also remove features that are annotated with `p__;` (which means that no named phylum was assigned to the feature), as well as annotations containing `Chloroplast` or `Mitochondria` (i.e., organelle 16S sequences).
 
 :::{describe-usage}
 filtered_table_3, = use.action(
@@ -744,22 +639,15 @@ filtered_table_3, = use.action(
 ::::{margin}
 :::{note}
 The threshold of 10,000 sequences applied here is not strongly evidence-based.
-Rather it's applied based on reviewing summaries of the feature tables that
-have been generated to this point, and selecting a value that retains most of
-the samples. We'll explore this threshold in more detail, including assessing
-whether 10,000 sequences leads to stable summaries of the microbiome samples
-used in this tutorial, later in the tutorial.
+Rather it's applied based on reviewing summaries of the feature tables that have been generated to this point, and selecting a value that retains most of the samples.
+We'll explore this threshold in more detail, including assessing whether 10,000 sequences leads to stable summaries of the microbiome samples used in this tutorial, later in the tutorial.
 :::
 ::::
 
-You may have noticed when looking at feature table summaries earlier that some
-of the samples contained very few ASV sequences. These often represent samples
-which didn't amplify or sequence well, and when we start visualizing our data
-low numbers of sequences can cause misleading results, because the
-observed composition of the sample may not be reflective of the sample's
-actual composition. For this reason it can be helpful to exclude samples with
-low ASV sequence counts from our samples. Here, we'll filter out samples from
-which we have obtained fewer than 10,000 sequences.
+You may have noticed when looking at feature table summaries earlier that some of the samples contained very few ASV sequences.
+These often represent samples which didn't amplify or sequence well, and when we start visualizing our data low numbers of sequences can cause misleading results, because the observed composition of the sample may not be reflective of the sample's actual composition.
+For this reason it can be helpful to exclude samples with low ASV sequence counts from our samples.
+Here, we'll filter out samples from which we have obtained fewer than 10,000 sequences.
 
 :::{describe-usage}
 filtered_table_4, = use.action(
@@ -771,21 +659,15 @@ filtered_table_4, = use.action(
 
 ::::{margin}
 :::{tip}
-You can often find helpful tips for your analyses on the QIIME 2 Forum. For
-example, [this forum post](https://forum.qiime2.org/t/phylogenetic-tree-effect-on-downstream-analysis/19127)
-contains example commands for performing taxonomy-based filtering steps for
-removing features with uninformative or unexpected taxonomic assignments. Be
-sure to make use of the (free!) [QIIME 2 Forum](https://forum.qiime2.org) -
-there are loads of valuable information there that can help you improve your
-analysis.
+You can often find helpful tips for your analyses on the QIIME 2 Forum.
+For example, [this forum post](https://forum.qiime2.org/t/phylogenetic-tree-effect-on-downstream-analysis/19127) contains example commands for performing taxonomy-based filtering steps for removing features with uninformative or unexpected taxonomic assignments.
+Be sure to make use of the (free!)
+[QIIME 2 Forum](https://forum.qiime2.org) - there are loads of valuable information there that can help you improve your analysis.
 :::
 ::::
 
-After filtering ASVs that were not assigned a phylum, and filtering samples
-with low ASV sequence counts, we can remove ASV sequences that are no longer
-represented in our table from the collection of ASV sequences by filtering to
-only the features that are contained in the feature table. This step isn't
-required, but can help to speed up some downstream steps.
+After filtering ASVs that were not assigned a phylum, and filtering samples with low ASV sequence counts, we can remove ASV sequences that are no longer represented in our table from the collection of ASV sequences by filtering to only the features that are contained in the feature table.
+This step isn't required, but can help to speed up some downstream steps.
 
 :::{describe-usage}
 filtered_sequences_2, = use.action(
@@ -819,16 +701,13 @@ use.action(
 
 ::::{margin}
 :::{tip}
-A third party plugin, [available on the QIIME 2
-Library](https://library.qiime2.org/plugins/q2-krona/39/), allows users to
-generated multi-taxonomic-level Krona plots {cite:p}`ondov-krona-2011` using
-QIIME 2. These are very useful for generating interactive microbiome
-composition summaries on a per-sample basis.
+A third party plugin, [available on the QIIME 2 Library](https://library.qiime2.org/plugins/q2-krona/39/), allows users to generated multi-taxonomic-level Krona plots {cite:p}`ondov-krona-2011` using QIIME 2.
+These are very useful for generating interactive microbiome composition summaries on a per-sample basis.
 :::
 ::::
 
-We'll now get one of our first views of our microbiome sample compositions
-using a taxonomic barplot. This can be generated with the following command.
+We'll now get one of our first views of our microbiome sample compositions using a taxonomic barplot.
+This can be generated with the following command.
 
 :::{describe-usage}
 use.action(
@@ -842,32 +721,24 @@ use.action(
 (cmi-phylogeny)=
 ## Phylogenetic tree construction
 
-In this chapter we'll continue our efforts to annotate the features we observed
-in this study, this time by building a phylogenetic tree from the seqeunces.
-This will provide information that we'll use later to approximately quantify
-the evolutionary relationships between the feature sequences that we observed.
+In this chapter we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
+This will provide information that we'll use later to approximately quantify the evolutionary relationships between the feature sequences that we observed.
 
 ### Aligning sequences and building a phylogenetic tree
 
-We'll build a phylogenetic tree from our ASV sequences
-using the `q2-phylogeny` plugin's `align_to_tree_mafft_fasttree`
-action. This action is a pipeline in QIIME 2, which means that it strings
-together multiple simpler operations that are often performed together to
-reduce the number of steps that users have to take. Pipelines are used in the
-same way as other actions.
+We'll build a phylogenetic tree from our ASV sequences using the `q2-phylogeny` plugin's `align_to_tree_mafft_fasttree` action.
+This action is a pipeline in QIIME 2, which means that it strings together multiple simpler operations that are often performed together to reduce the number of steps that users have to take.
+Pipelines are used in the same way as other actions.
 
 This particular pipeline performs four distinct steps steps:
 
 1. perform a multiple sequence alignment using mafft
-2. filter highly variable positions from the alignment (these positions
-   tend to introduce noise into the phylogenetic tree)
+2. filter highly variable positions from the alignment (these positions tend to introduce noise into the phylogenetic tree)
 3. build an unrooted phylogenetic tree
 4. add a root to the unrooted tree
 
-The final unrooted phylogenetic tree will be used for analyses that we perform
-next - specifically for computing phylogenetically aware diversity metrics.
-While output artifacts will be available for each of these steps, we'll only
-use the rooted phylogenetic tree later.
+The final unrooted phylogenetic tree will be used for analyses that we perform next - specifically for computing phylogenetically aware diversity metrics.
+While output artifacts will be available for each of these steps, we'll only use the rooted phylogenetic tree later.
 
 :::{describe-usage}
 _, _, _, rooted_tree = use.action(
@@ -883,24 +754,17 @@ _, _, _, rooted_tree = use.action(
 (cmi-even-sampling)=
 ## Identifying an even sampling depth for use in diversity metrics
 
-As we begin performing more analyses of the samples in our feature table, an
-important parameter that needs to be define is the even sampling (i.e.
-rarefaction) depth that diversity metrics need to be computed at. Because most
-diversity metrics are sensitive to different sampling depths across different
-samples, it is common to randomly subsample the counts from each sample to a
-specific value. For example, if you define your sampling depth as 500 sequences
-per sample, the counts in each sample will be subsampled without replacement so
-that each sample in the resulting table has a total count of 500. If the total
-count for any sample(s) are smaller than this value, those samples will be
-dropped from the downstream analyses. Choosing this value is tricky. We
-recommend making your choice by reviewing the information presented in the
-feature table summary file. Choose a value that is as high as possible (so you
-retain more sequences per sample) while excluding as few samples as possible.
+As we begin performing more analyses of the samples in our feature table, an important parameter that needs to be define is the even sampling (i.e. rarefaction) depth that diversity metrics need to be computed at.
+Because most diversity metrics are sensitive to different sampling depths across different samples, it is common to randomly subsample the counts from each sample to a specific value.
+For example, if you define your sampling depth as 500 sequences per sample, the counts in each sample will be subsampled without replacement so that each sample in the resulting table has a total count of 500.
+If the total count for any sample(s) are smaller than this value, those samples will be dropped from the downstream analyses.
+Choosing this value is tricky.
+We recommend making your choice by reviewing the information presented in the feature table summary file.
+Choose a value that is as high as possible (so you retain more sequences per sample) while excluding as few samples as possible.
 
 ### Generate a feature table summary
 
-First, let's create and view a summary of the most recent feature table that
-was created.
+First, let's create and view a summary of the most recent feature table that was created.
 
 :::{describe-usage}
 use.action(
@@ -912,9 +776,8 @@ use.action(
 
 ### Alpha rarefaction plots
 
-After choosing an even sampling depth, it's also helpful to see if your
-diversity metrics appear to have stabilizes at that depth of coverage. You can
-do this for alpha diversity using an alpha rarefaction plot.
+After choosing an even sampling depth, it's also helpful to see if your diversity metrics appear to have stabilizes at that depth of coverage.
+You can do this for alpha diversity using an alpha rarefaction plot.
 
 :::{describe-usage}
 use.action(
@@ -926,8 +789,7 @@ use.action(
 
 ### Beta rarefaction plots
 
-Similarly, you can evaluate whether your beta diversity metrics appear stable
-at the depth you have selected.
+Similarly, you can evaluate whether your beta diversity metrics appear stable at the depth you have selected.
 
 :::{describe-usage}
 use.action(
@@ -941,21 +803,16 @@ use.action(
 (cmi-core-metrics)=
 ## Computing diversity metrics
 
-The next step that we'll work through is computing a series of common diversity
-metrics on our feature table. We'll do this using the `q2-diversity` plugin's
-`core-metrics-phylogenetic` action. This action is another QIIME 2 pipeline,
-this time combining over ten different actions into a single action.
+The next step that we'll work through is computing a series of common diversity metrics on our feature table.
+We'll do this using the `q2-diversity` plugin's `core-metrics-phylogenetic` action.
+This action is another QIIME 2 pipeline, this time combining over ten different actions into a single action.
 
 ### Core phylogenetic diversity metrics
 
-`core-metrics-phylogenetic` requires your feature table, your rooted
-phylogenetic tree, and your sample metadata as input. It additionally requires
-that you provide the sampling depth that this analysis will be performed at.
-Determining what value to provide for this parameter is often one of the most
-confusing steps of an analysis for users, and we therefore have devoted
-time to discussing this in the lectures and in the previous chapter. In the
-interest of retaining as many of the samples as possible, we'll set our
-sampling depth to 10,000 for this analysis.
+`core-metrics-phylogenetic` requires your feature table, your rooted phylogenetic tree, and your sample metadata as input.
+It additionally requires that you provide the sampling depth that this analysis will be performed at.
+Determining what value to provide for this parameter is often one of the most confusing steps of an analysis for users, and we therefore have devoted time to discussing this in the lectures and in the previous chapter.
+In the interest of retaining as many of the samples as possible, we'll set our sampling depth to 10,000 for this analysis.
 
 :::{describe-usage}
 core_metrics_results = use.action(
@@ -982,21 +839,17 @@ core_metrics_results = use.action(
 )
 :::
 
-As you can see, this command generates many outputs including both QIIME 2
-artifacts and visualizations. Most of the outputs are data that we'll
-subsequently explore, but you can take a look at the visualizations that are
-generated now. These are PCoA plots generated for four diversity metrics:
-Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac. Take a quick
-look, but we're next going to apply a few steps to make these plots more
-useful soon.
+As you can see, this command generates many outputs including both QIIME 2 artifacts and visualizations.
+Most of the outputs are data that we'll subsequently explore, but you can take a look at the visualizations that are generated now.
+These are PCoA plots generated for four diversity metrics: Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac.
+Take a quick look, but we're next going to apply a few steps to make these plots more useful soon.
 
 (cmi-alpha-diversity)=
 ## Alpha diversity visualizations
 
 ### Alpha group significance
 
-First we'll look for general patterns, by comparing different categorical
-groupings of samples to see if there is some relationship to richness.
+First we'll look for general patterns, by comparing different categorical groupings of samples to see if there is some relationship to richness.
 
 To start with, we'll examine 'observed features':
 :::{describe-usage}
@@ -1010,25 +863,16 @@ use.action(
 )
 :::
 
-The first thing to notice is the high variability in each individual's richness
-(`PatientID`). The centers and spreads of the individual distributions are
-likely to obscure other effects, so we will want to keep this in mind.
-Additionally, we have repeated measures of each individual, so we are
-violating independence assumptions when looking at other categories.
-(Kruskal-Wallis is a non-parameteric test, but like most tests, still requires
-samples to be independent.)
+The first thing to notice is the high variability in each individual's richness (`PatientID`).
+The centers and spreads of the individual distributions are likely to obscure other effects, so we will want to keep this in mind.
+Additionally, we have repeated measures of each individual, so we are violating independence assumptions when looking at other categories.
+(Kruskal-Wallis is a non-parameteric test, but like most tests, still requires samples to be independent.)
 
-Keeping in mind that other categories are probably inconclusive,
-we notice that there are (amusingly, and somewhat reassuringly) differences
-in stool consistency (solid vs non-solid).
+Keeping in mind that other categories are probably inconclusive, we notice that there are (amusingly, and somewhat reassuringly) differences in stool consistency (solid vs non-solid).
 
-Because these data were derived from a study in which participants recieved
-auto-fecal microbiota transplant, we may also be interested in whether there
-was a difference in richness between the control group and the auto-FMT goup.
+Because these data were derived from a study in which participants recieved auto-fecal microbiota transplant, we may also be interested in whether there was a difference in richness between the control group and the auto-FMT goup.
 
-Looking at ``autoFmtGroup`` we see that there is no apparent difference, but
-we also know that we are violating independence with our repeated measures, and
-all patients recieved a bone-marrow transplant which may be a stronger effect.
+Looking at ``autoFmtGroup`` we see that there is no apparent difference, but we also know that we are violating independence with our repeated measures, and all patients recieved a bone-marrow transplant which may be a stronger effect.
 (The goal of the auto-FMT was to mitigate the impact of the marrow transplant.)
 
 We will use a more advanced statistical model to explore this question.
@@ -1036,31 +880,21 @@ We will use a more advanced statistical model to explore this question.
 
 ### Linear Mixed Effects
 
-In order to manage the repeated measures, we will use a linear
-mixed-effects model. In a mixed-effects model, we combine fixed-effects (your
-typical linear regression coefficients) with random-effects. These random
-effects are some (ostensibly random) per-group coefficient which minimizes the
-error within that group. In our situation, we would want our random effect to
-be the `PatientID` as we can see each subject has a different baseline for
-richness (and we have multiple measures for each patient).
-By making that a random effect, we can more accurately ascribe associations to
-the fixed effects as we treat each sample as a "draw" from a per-group
-distribution.
+In order to manage the repeated measures, we will use a linear mixed-effects model.
+In a mixed-effects model, we combine fixed-effects (your typical linear regression coefficients) with random-effects.
+These random effects are some (ostensibly random) per-group coefficient which minimizes the error within that group.
+In our situation, we would want our random effect to be the `PatientID` as we can see each subject has a different baseline for richness (and we have multiple measures for each patient).
+By making that a random effect, we can more accurately ascribe associations to the fixed effects as we treat each sample as a "draw" from a per-group distribution.
 
-There are several ways to create a linear model with random effects, but we
-will be using a *random-intercept*, which allows for the per-subject intercept
-to take on a different average from the population intercept (modeling what we
-saw in the group-significance plot above).
+There are several ways to create a linear model with random effects, but we will be using a *random-intercept*, which allows for the per-subject intercept to take on a different average from the population intercept (modeling what we saw in the group-significance plot above).
 
 ::::{margin}
 :::{note}
-It is called a random effect because the cause of the per-subject deviation
-from the population intercept is not known. Its source is "random" in the
-statistical sense. That is randomness is not introduced to the model, but is
-instead tolerated by it. Additionally, unlike fixed-effects, there are no
-particular meanings for the random-effect's estimates (and are therefore not
-reported). After all, how would we ascribe any particular association to the
-unknown?
+It is called a random effect because the cause of the per-subject deviation from the population intercept is not known.
+Its source is "random" in the statistical sense.
+That is randomness is not introduced to the model, but is instead tolerated by it.
+Additionally, unlike fixed-effects, there are no particular meanings for the random-effect's estimates (and are therefore not reported).
+After all, how would we ascribe any particular association to the unknown?
 :::
 ::::
 
@@ -1088,12 +922,10 @@ use.action(
 
 :::
 
-Here we see a significant association between richness and the bone marrow
-transplant.
+Here we see a significant association between richness and the bone marrow transplant.
 
-We may also be interested in the effect of the auto fecal microbiota
-transplant. It should be known that these are generally correlated, so choosing
-one model over the other will require external knowledge.
+We may also be interested in the effect of the auto fecal microbiota transplant.
+It should be known that these are generally correlated, so choosing one model over the other will require external knowledge.
 
 
 :::{describe-usage}
@@ -1107,23 +939,16 @@ use.action(
 )
 :::
 
-We also see a downward trend from the FMT. Since the goal of the FMT was to
-ameliorate the impact of the bone marrow transplant protocol (which involves
-an extreme course of antibiotics) on gut health, and the timing of the FMT is
-related to the timing of the marrow transplant, we might deduce that the
-negative coefficient is primarily related to the bone marrow transplant
-procedure. (We can't prove this with statistics alone however, in this case,
-we are using abductive reasoning).
+We also see a downward trend from the FMT.
+Since the goal of the FMT was to ameliorate the impact of the bone marrow transplant protocol (which involves an extreme course of antibiotics) on gut health, and the timing of the FMT is related to the timing of the marrow transplant, we might deduce that the negative coefficient is primarily related to the bone marrow transplant procedure.
+(We can't prove this with statistics alone however, in this case, we are using abductive reasoning).
 
-Looking at the log-likelihood, we also note that the HCT result is slightly
-better than the FMT in accounting for the loss of richness. But only slightly,
-if we were to perform model testing it may not prove significant.
+Looking at the log-likelihood, we also note that the HCT result is slightly better than the FMT in accounting for the loss of richness.
+But only slightly, if we were to perform model testing it may not prove significant.
 
-In any case, we can ask a more targeted question to identify if the FMT was
-useful in recovering richness.
+In any case, we can ask a more targeted question to identify if the FMT was useful in recovering richness.
 
-By adding the ``autoFmtGroup`` to our linear model, we can see if there
-are different slopes for the two groups, based on an *interaction term*.
+By adding the ``autoFmtGroup`` to our linear model, we can see if there are different slopes for the two groups, based on an *interaction term*.
 
 
 :::{describe-usage}
@@ -1138,25 +963,19 @@ use.action(
 )
 :::
 
-Here we see that the ``autoFmtGroup`` is not on its own a significant predictor
-of richness, but its interaction term with ``Q('day-relative-to-fmt')`` is.
-This implies that there are different slopes between these groups, and we note
-that given the coding of ``Q('day-relative-to-fmt'):autoFmtGroup[T.treatment]``
-we have a positive coefficient which counteracts (to a degree) the negative
-coefficient of ``Q('day-relative-to-fmt')``.
+Here we see that the ``autoFmtGroup`` is not on its own a significant predictor of richness, but its interaction term with ``Q('day-relative-to-fmt')`` is.
+This implies that there are different slopes between these groups, and we note that given the coding of ``Q('day-relative-to-fmt'):autoFmtGroup[T.treatment]`` we have a positive coefficient which counteracts (to a degree) the negative coefficient of ``Q('day-relative-to-fmt')``.
 
 :::{warning}
-The slopes of the regression scatterplot in this visualization are not the
-same fit as our mixed-effects model in the table. They are a naive OLS fit to
-give a sense of the situation. A proper visualization would be a partial
-regression plot which can condition on other terms to show some effect in
-"isolation". This is not currently implemented in QIIME 2.
+The slopes of the regression scatterplot in this visualization are not the same fit as our mixed-effects model in the table.
+They are a naive OLS fit to give a sense of the situation.
+A proper visualization would be a partial regression plot which can condition on other terms to show some effect in "isolation".
+This is not currently implemented in QIIME 2.
 :::
 
 :::{exercise}
 :label: q5
-How would you test the above models with a different diversity index, such as
-Faith's Phylogenetic Diversity?
+How would you test the above models with a different diversity index, such as Faith's Phylogenetic Diversity?
 :::
 
 ::::{solution} q5
@@ -1202,13 +1021,10 @@ use.action(
 
 ### Generating and exploring ordination plots
 
-umap is an ordination method that can be used in place of PCoA and has been
-shown to better resolve differences between microbiome samples in ordination
-plots {cite:p}`armstrong-umap-2021`. Like PCoA, umap operates on distance
-matrices. We'll compute this on our
-weighted and unweighted UniFrac distance matrices. For the moment, there won't
-be anything to visualize as a result of these steps: we'll come back to
-visualization of these results shortly.
+umap is an ordination method that can be used in place of PCoA and has been shown to better resolve differences between microbiome samples in ordination plots {cite:p}`armstrong-umap-2021`.
+Like PCoA, umap operates on distance matrices.
+We'll compute this on our weighted and unweighted UniFrac distance matrices.
+For the moment, there won't be anything to visualize as a result of these steps: we'll come back to visualization of these results shortly.
 
 :::{describe-usage}
 uu_umap, = use.action(
@@ -1224,19 +1040,13 @@ wu_umap, = use.action(
 )
 :::
 
-A useful feature of QIIME 2 is that you can integrate data that is
-per-sample as "metadata" in other visualizations. For example, alpha diversity
-values such as Faith's Phylogenetic Diversity, are computed on a per-sample
-basis and thus can be viewed or used as QIIME 2 sample metadata. Since beta
-diversity metrics such as UniFrac are computed on pairs of samples, they're not
-as useful to view or use as metadata. However ordination values computed from
-distance matrices, for example a sample's PCoA or umap axis 1 and axis 2
-values, are computed per sample and so can be viewed or used as metadata.
+A useful feature of QIIME 2 is that you can integrate data that is per-sample as "metadata" in other visualizations.
+For example, alpha diversity values such as Faith's Phylogenetic Diversity, are computed on a per-sample basis and thus can be viewed or used as QIIME 2 sample metadata.
+Since beta diversity metrics such as UniFrac are computed on pairs of samples, they're not as useful to view or use as metadata.
+However ordination values computed from distance matrices, for example a sample's PCoA or umap axis 1 and axis 2 values, are computed per sample and so can be viewed or used as metadata.
 
-In the next few steps, we'll integrate our unweighted UniFrac umap axis 1
-values, and our Faith PD, evenness, and Shannon diversity values, as metadata
-in visualizations. This will provide a few different ways of interpreting
-these values.
+In the next few steps, we'll integrate our unweighted UniFrac umap axis 1 values, and our Faith PD, evenness, and Shannon diversity values, as metadata in visualizations.
+This will provide a few different ways of interpreting these values.
 
 :::{describe-usage}
 uu_umap_as_metadata = use.view_as_metadata('uu_umap_as_metadata', uu_umap)
@@ -1261,8 +1071,7 @@ use.action(
 )
 :::
 
-To see how this information can be used, let's generate another version of our
-taxonomy barplots that includes these new metadata values.
+To see how this information can be used, let's generate another version of our taxonomy barplots that includes these new metadata values.
 
 :::{describe-usage}
 use.action(
@@ -1275,31 +1084,16 @@ use.action(
 
 ::::{margin}
 :::{tip}
-QIIME 2's [q2-diversity](https://docs.qiime2.org/2024.5/plugins/available/diversity/)
-plugin provides visualizations for assessing whether
-microbiome composition [differs across groups of independent
-samples](https://docs.qiime2.org/2024.5/plugins/available/diversity/beta-group-significance/)
-(for example, individuals with a certain disease state and healthy controls)
-and for assessing whether [differences in microbiome composition are correlated
-with differences in a continuous
-variable](https://docs.qiime2.org/2024.5/plugins/available/diversity/beta-correlation/)
-(for example, subjects' body mass index). These tools assume that all samples
-are independent of one another,
-and therefore aren't applicable to the data used in this tutorial where
-multiple samples are obtained from the same individual. We therefore don't
-illustrate the use of these visualizations on this data, but you can learn
-about these approaches and view examples in the [_Moving Pictures_
-tutorial](https://docs.qiime2.org/2024.5/tutorials/moving-pictures-usage/).
-The Moving Pictures tutorial contains example data and commands, like this
-tutorial does, so you can experiment with generating these visualizations on
-your own.
+QIIME 2's [q2-diversity](https://docs.qiime2.org/2024.5/plugins/available/diversity/) plugin provides visualizations for assessing whether microbiome composition [differs across groups of independent samples](https://docs.qiime2.org/2024.5/plugins/available/diversity/beta-group-significance/) (for example, individuals with a certain disease state and healthy controls) and for assessing whether [differences in microbiome composition are correlated with differences in a continuous variable](https://docs.qiime2.org/2024.5/plugins/available/diversity/beta-correlation/) (for example, subjects' body mass index).
+These tools assume that all samples are independent of one another, and therefore aren't applicable to the data used in this tutorial where multiple samples are obtained from the same individual.
+We therefore don't illustrate the use of these visualizations on this data, but you can learn about these approaches and view examples in the [_Moving Pictures_ tutorial](https://docs.qiime2.org/2024.5/tutorials/moving-pictures-usage/).
+The Moving Pictures tutorial contains example data and commands, like this tutorial does, so you can experiment with generating these visualizations on your own.
 :::
 ::::
 
 We'll start by integrating these values as metadata in our ordination plots.
-We'll also customize these plots in another way: in addition to plotting the
-ordination axes, we'll add an explicit time axis to these plots. This is often
-useful for visualization patterns in ordination plots in time series studies.
+We'll also customize these plots in another way: in addition to plotting the ordination axes, we'll add an explicit time axis to these plots.
+This is often useful for visualization patterns in ordination plots in time series studies.
 We'll add an axis for `week-relative-to-hct`.
 
 :::{describe-usage}
@@ -1334,30 +1128,22 @@ use.action(
 )
 :::
 
-You have now generated ordination plots all combinations of two different
-diversity metrics (weighted and unweighted UniFrac) and two different
-ordination techniques (PCoA and umap). View these plots and consider what is
-similar and different about each.
+You have now generated ordination plots all combinations of two different diversity metrics (weighted and unweighted UniFrac) and two different ordination techniques (PCoA and umap).
+View these plots and consider what is similar and different about each.
 
 (cmi-longitudinal)=
 ## Longitudinal microbiome analysis
 
-In this section of the tutorial we'll perform several analyses using QIIME 2's
-`q2-longitudinal` {cite:p}`bokulich-q2long-2018` plugin. These will allow us
-to track microbiome changes across time on a per-subject basis - something
-that was harder to do in the ordination plots that we viewed earlier in this
-tutorial.
+In this section of the tutorial we'll perform several analyses using QIIME 2's `q2-longitudinal` {cite:p}`bokulich-q2long-2018` plugin.
+These will allow us to track microbiome changes across time on a per-subject basis - something that was harder to do in the ordination plots that we viewed earlier in this tutorial.
 
 ### Preparing our feature table for longitudinal analysis
 
-Before applying these analyses, we're going to perform some additional
-operations on the feature table that will make these analyses run quicker and
-make the results more interpretable.
+Before applying these analyses, we're going to perform some additional operations on the feature table that will make these analyses run quicker and make the results more interpretable.
 
-First, we're going to use the taxonomic information that we generated earlier
-to redefine our features as microbial genera. To do this, we group (or
-collapse) ASV features based on their taxonomic assignments through the genus
-level. This is achieved using the `q2-taxa` plugin's `collapse` action.
+First, we're going to use the taxonomic information that we generated earlier to redefine our features as microbial genera.
+To do this, we group (or collapse) ASV features based on their taxonomic assignments through the genus level.
+This is achieved using the `q2-taxa` plugin's `collapse` action.
 
 :::{describe-usage}
 genus_table, = use.action(
@@ -1367,18 +1153,15 @@ genus_table, = use.action(
 )
 :::
 
-Then, to focus on the genera that are likely to display the most interesting
-patterns over time (and to reduce the runtime of the steps that come next), we
-will perform even more filtering. This time we'll apply prevalence and
-abundance based filtering. Specifically, we'll require that a genus's abundance
-is at least 1% in at least 10% of the samples.
+Then, to focus on the genera that are likely to display the most interesting patterns over time (and to reduce the runtime of the steps that come next), we will perform even more filtering.
+This time we'll apply prevalence and abundance based filtering.
+Specifically, we'll require that a genus's abundance is at least 1% in at least 10% of the samples.
 
 ::::{margin}
 :::{note}
-The prevalence-based filtering applied here is fairly stringent. In your
-own analyses you may want to experiment with relaxed settings of these
-parameters. Because we want the commands below to run quickly, stringent
-filtering is helpful for the tutorial.
+The prevalence-based filtering applied here is fairly stringent.
+In your own analyses you may want to experiment with relaxed settings of these parameters.
+Because we want the commands below to run quickly, stringent filtering is helpful for the tutorial.
 :::
 ::::
 
@@ -1403,9 +1186,9 @@ genus_rf_table, = use.action(
 
 ### Volatility plots
 
-The first plots we'll generate are volatility plots. We'll generate these using
-two different time variables. First, we'll plot based on
-`week-relative-to-hct`.
+The first plots we'll generate are volatility plots.
+We'll generate these using two different time variables.
+First, we'll plot based on `week-relative-to-hct`.
 
 :::{describe-usage}
 use.action(
@@ -1431,13 +1214,11 @@ use.action(
 
 ### Feature volatility
 
-The last plots we'll generate in this section will come from a QIIME 2 pipeline
-called `feature-volatility`. These use supervised regression to identify
-features that are most associated with changes over time, and add plotting of
-those features to a volatility control chart.
+The last plots we'll generate in this section will come from a QIIME 2 pipeline called `feature-volatility`.
+These use supervised regression to identify features that are most associated with changes over time, and add plotting of those features to a volatility control chart.
 
-Again, we'll generate the same plots but using two different time variables on
-the x-axes. First, we'll plot based on  `week-relative-to-hct`.
+Again, we'll generate the same plots but using two different time variables on the x-axes.
+First, we'll plot based on  `week-relative-to-hct`.
 
 :::{describe-usage}
 use.action(
@@ -1475,48 +1256,27 @@ use.action(
 :::{exercise}
 :label: q6
 
-We're now getting close to the end of our analysis. Over the course of the
-tutorial we've applied multiple filtering steps to our feature table, and if
-we were writing this work up for publication it would be essential to
-accurately describe the filtering steps that we applied, the order in which we
-applied them, and the parameters that were used for each filter.
+We're now getting close to the end of our analysis.
+Over the course of the tutorial we've applied multiple filtering steps to our feature table, and if we were writing this work up for publication it would be essential to accurately describe the filtering steps that we applied, the order in which we applied them, and the parameters that were used for each filter.
 
-Without referring back to the earlier sections of the tutorial, but rather
-using your memory or information from the results that you've generated,
-describe all filtering steps that were applied to the feature table in the
-order that we applied them.
+Without referring back to the earlier sections of the tutorial, but rather using your memory or information from the results that you've generated, describe all filtering steps that were applied to the feature table in the order that we applied them.
 :::
 
 :::{solution} q6
 :label: q6-solution
 :class: dropdown
 
-This information is contained in the provenance of the artifacts
-(`.qza` files) and visualizations (`.qzv` files) that were generated in this
-tutorial. To get a comprehensive view of the analyses that we ran, you can load
-one of the most recent visualizations that were created (e.g., a volatility or
-feature volatility
-plot from the last section of the tutorial) with QIIME 2 View, and then click
-the Provenance tab in QIIME 2 View to review the steps that led to that
-particular visualization.
+This information is contained in the provenance of the artifacts (`.qza` files) and visualizations (`.qzv` files) that were generated in this tutorial.
+To get a comprehensive view of the analyses that we ran, you can load one of the most recent visualizations that were created (e.g., a volatility or feature volatility plot from the last section of the tutorial) with QIIME 2 View, and then click the Provenance tab in QIIME 2 View to review the steps that led to that particular visualization.
 
 We ran the following filtering steps in this tutorial:
-1. `qiime2 feature-table filter-samples` was applied to remove samples that
-were not assigned to an `autoFmtGroup`.
-2. `qiime2 feature-table filter-samples` was applied to remove samples that
-were collected outside the range of -10 through +70 days, relative to the
-nearest HCT event.
-3. `qiime2 feature-table filter-features` was applied to remove features that
-were present in fewer than two samples.
-4. `qiime2 taxa filter-table` was applied to remove features that were not
-assigned to a named phylum and sequences with annotations that included the
-word `Chloroplast` or `Mitochondria`.
-5. `qiime2 feature-table filter-samples` was applied to remove samples that
-had a total frequency of fewer than 10,000 sequences.
-6. `qiime2 feature-table filter-features-conditionally` was applied to remove
-features that were not present in at least 1% abundance in at least 10% of the
-samples.
+1. `qiime2 feature-table filter-samples` was applied to remove samples that were not assigned to an `autoFmtGroup`.
+2. `qiime2 feature-table filter-samples` was applied to remove samples that were collected outside the range of -10 through +70 days, relative to the nearest HCT event.
+3. `qiime2 feature-table filter-features` was applied to remove features that were present in fewer than two samples.
+4. `qiime2 taxa filter-table` was applied to remove features that were not assigned to a named phylum and sequences with annotations that included the word `Chloroplast` or `Mitochondria`.
+5. `qiime2 feature-table filter-samples` was applied to remove samples that had a total frequency of fewer than 10,000 sequences.
+6. `qiime2 feature-table filter-features-conditionally` was applied to remove features that were not present in at least 1% abundance in at least 10% of the samples.
 
-That's a lot of filtering! Thankfully QIIME 2's data provenance tracking
-system keeps track of it all for us in case we forget.
+That's a lot of filtering!
+Thankfully QIIME 2's data provenance tracking system keeps track of it all for us in case we forget.
 :::

@@ -17,8 +17,7 @@ project:
       path: q2doc-plug.py
 
   toc:
-    - file: index.md
-    - file: 010-intro/010-index.md
+    - file: intro.md
     - file: cancer-microbiome-intervention-tutorial.md
     - title: Appendices
       children:

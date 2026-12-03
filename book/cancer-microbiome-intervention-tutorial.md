@@ -1,8 +1,24 @@
 (cancer-microbiome-intervention-tutorial)=
 # QIIME 2 Cancer Microbiome Intervention Tutorial
 
+This tutorial was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.
+It is now being publicly released with [corresponding video content](https://youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt) on the [QIIME 2 YouTube channel](https://youtube.com/qiime2).
+
+This tutorial is intended to be read like a book, from beginning to end.
+
+% TODO(@gregcaporaso): the videos show QIIME 2 2022.2 and the Galaxy interface, so a note that their commands and screens differ from the text may be wanted here.
+
+This tutorial assumes two things:
+ * First, that you've read [Getting Started with QIIME 2](https://docs.qiime2.org/en/stable/explanations/getting-started/).
+   This will help you understand some of the informatics-y jargon used here.
+   Also, see [the project glossary](https://news.rachis.org/en/latest/glossary/) for help with our jargon.
+ * And second, that you have a working installation of QIIME 2 (learn how to install QIIME 2 at https://install.qiime2.org).
+   If you'd rather not install QIIME 2 before reading this document, all outputs that will be generated are linked from this document - so, the QIIME 2 installation is optional, but the tutorial is written assuming that you're running each command (including those in the Exercises) as they are presented.
+
 (cmi-study-background)=
-## Hematopoietic cell transplantation data
+:::::{dropdown} The data used in this tutorial
+
+### Hematopoietic cell transplantation data
 
 This tutorial focuses on data reused from [Liao et al (2021) _Compilation of longitudinal microbiota data and hospitalome from hematopoietic cell transplantation patients_](https://www.nature.com/articles/s41597-021-00860-8) ({cite:t}`liao-data-2021`).
 
@@ -11,7 +27,7 @@ We thank the study participants for the contribution of their valuable samples w
 Any work that uses these data should cite {cite:t}`liao-data-2021` **and** the original studies (which are all cited in {cite:t}`liao-data-2021`).
 Our analyses will primarily focus on the samples collected for [_Reconstitution of the gut microbiota of antibiotic-treated patients by autologous fecal microbiota transplant_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468978/) ({cite:t}`taur-autofmt-2018`).
 
-### Structure of the tutorial
+#### Structure of the tutorial
 
 ::::{margin}
 :::{admonition} Jargon: feature table, feature data
@@ -19,7 +35,7 @@ Our analyses will primarily focus on the samples collected for [_Reconstitution 
 If terms like *feature table* and *feature data* aren't clear right now, don't worry!
 They will be clear by the end of the week.
 :::
-::::
+:::::
 
 This tutorial is split into two parts:
 
@@ -37,6 +53,23 @@ We will show how to load that data in QIIME 2, and do some filtering of the full
 In our case, we'll work with the {cite:t}`taur-autofmt-2018` samples.
 However, the full dataset will be available for you to filter in other ways, and to experiment with on your own.
 As the authors note: _These microbiota data, combined with the curated clinical metadata presented here, can serve as powerful hypothesis generators for microbiome studies._
+
+::::
+
+(cmi-recommended-readings)=
+::::{dropdown} Recommended readings
+
+The following readings will provide background information for this tutorial.
+These are presented in priority order.
+
+1. [_Reconstitution of the gut microbiota of antibiotic-treated patients by autologous fecal microbiota transplant_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468978/) ({cite:t}`taur-autofmt-2018`)
+1. [_Compilation of longitudinal microbiota data and hospitalome from hematopoietic cell transplantation patients_](https://www.nature.com/articles/s41597-021-00860-8) ({cite:t}`liao-data-2021`)
+1. [_Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2_](https://doi.org/10.1038/s41587-019-0209-9) ({cite:t}`bolyen-qiime2-2019`)
+1. [_q2-longitudinal: Longitudinal and Paired-Sample Analyses of Microbiome Data_](http://dx.doi.org/10.1128/mSystems.00219-18) ({cite:t}`bokulich-q2long-2018`)
+1. [Getting started with QIIME 2](https://docs.qiime2.org/en/stable/explanations/getting-started/)
+1. [_Experiences and lessons learned from two virtual, hands-on microbiome bioinformatics workshops_](https://doi.org/10.1371/journal.pcbi.1009056) ({cite:t}`dillon-workshops-2021`)
+
+::::
 
 (cmi-metadata)=
 ## Exploring the tutorial metadata
@@ -178,9 +211,6 @@ use.action(
     use.UsageOutputNames(visualization='metadata_summ_1')
 )
 :::
-
-Spend a few minutes now exploring the Galaxy environment on your own, and exploring the metadata that we'll use in this tutorial.
-If you have questions about how to use Galaxy or QIIME 2 View, this is a great time to ask those questions.
 
 (cmi-importing)=
 ## Importing demultiplexed sequence data
@@ -1289,6 +1319,88 @@ We ran the following filtering steps in this tutorial:
 That's a lot of filtering!
 Thankfully QIIME 2's data provenance tracking system keeps track of it all for us in case we forget.
 :::
+
+(cmi-acknowledgments)=
+::::{dropdown} Acknowledgments
+
+### Thank you to our hosts and our instruction team
+
+We thank our hosts, the [Foundation for Advanced Education in the Sciences (FAES)](https://faes.org/) for their support of the initial workshop for which these materials were developed.
+
+We thank the many instructors who were involved in preparing this content, including the data set and the written and video tutorials.
+
+:::{list-table}
+:header-rows: 1
+
+* - Name
+  - Affiliation(s)
+* - Aeriel Belk
+  - Joint Institute for Food Safety and Applied Nutrition, United States Food and Drug Administration and the University of Maryland, USA
+* - Nicholas A. Bokulich
+  - Laboratory of Food Systems Biotechnology, Institute of Food, Nutrition, and Health, ETH Zürich, Switzerland
+* - Evan Bolyen
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Emily Borsom
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - J. Gregory Caporaso
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Colin J. Brislawn
+  - Contamination Source Identification / Independent Investigator, USA
+* - Kalen Cantrell
+  - University of California San Diego, USA
+* - Justine Debelius
+  - Department of Epidemiology, Johns Hopkins School of Public Health, USA; Centre for Translational Microbiome Research, Department of Microbiology, Tumor, and Cell Biology, Karolinska Institutet, Sweden
+* - Matthew Dillon
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Mehrbod Estaki
+  - International Microbiome Centre (IMC), University of Calgary
+* - Keegan Evans
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Marcus Fedarko
+  - Department of Computer Science and Engineering, University of California San Diego, USA
+* - Lena Floerl
+  - Laboratory of Food Systems Biotechnology, Institute of Food, Nutrition, and Health, ETH Zürich, Switzerland
+* - Elizabeth Gehret
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Chloe Herman
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Ben Kaehler
+  - School of Science, University of New South Wales, Canberra, Australia
+* - Chris Keefe
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Lina Kim
+  - Laboratory of Food Systems Biotechnology, Institute of Food, Nutrition, and Health, ETH Zürich, Switzerland
+* - Luca Lenzi
+  - Centre for Genomic Research, University of Liverpool, United Kingdom
+* - Chen Liao
+  - Program for Computational and Systems Biology, Memorial Sloan-Kettering Cancer Center, New York, NY, USA
+* - Huang Lin
+  - Biostatistics and Bioinformatics Branch, Eunice Kennedy Shriver National Institute of Child Health and Human Development (NICHD), USA
+* - Jeff Meilander
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Michael S. Robeson II, Ph.D.
+  - Department of Biomedical Informatics, University of Arkansas for Medical Sciences, USA
+* - Anthony Simard
+  - Center for Applied Microbiome Sciences, Pathogen and Microbiome Institute, Northern Arizona University, USA
+* - Yoshiki Vazquez-Baeza
+  - BiomeSense, USA
+:::
+
+### Thank you to our funders
+
+The QIIME 2 project is funded in part by:
+* The National Cancer Institute:
+  * [Informatics Technology for Cancer Research](https://itcr.cancer.gov/) (1U24CA248454-01) to JGC
+  * [The Partnership for Native American Cancer Prevention](https://in.nau.edu/nacp/) (U54CA143925 and U54CA143924) to JGC
+* Chan-Zuckerberg Initiative Essential Open Source Software for Science to JGC
+
+[Jupyter Book](https://jupyterbook.org) is funded by the Alfred P. Sloan Foundation.
+
+The preparation and dissemination of the data used in this tutorial was funded in part by the National Institutes of Health (NIH) grants U01 AI124275, R01 AI137269 and U54 CA209975 to Joao B. Xavier.
+
+QIIME 2 was initially developed with support from the National Science Foundation ([1565100](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1565100)) to JGC.
+
+::::
 
 % The classifier footnote is taken from the gut-to-soil tutorial; its genus- and species-level figures were measured on that tutorial's sequences, not this one's.
 

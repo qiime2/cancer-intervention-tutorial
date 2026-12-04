@@ -80,8 +80,11 @@ These are presented in priority order.
 
 ::::
 
+(cmi-upstream)=
+## Upstream tutorial
+
 (cmi-metadata)=
-## Exploring the tutorial metadata
+### Exploring the tutorial metadata
 
 ::::{margin}
 :::{admonition} Videos
@@ -90,7 +93,7 @@ These are presented in priority order.
 :::
 ::::
 
-### Access the study metadata
+#### Access the study metadata
 
 In this chapter we'll begin our work with QIIME 2 and the tutorial data.
 We'll start by downloading the metadata, generating a summary of it, and exploring that summary.
@@ -214,7 +217,7 @@ def fmt_metadata_factory():
 sample_metadata = use.init_metadata('sample_metadata', fmt_metadata_factory)
 :::
 
-### View the metadata
+#### View the metadata
 
 Next, we'll get a view of the study metadata as QIIME 2 sees it.
 This will allow you to assess whether the metadata that QIIME 2 is using is as you expect.
@@ -229,7 +232,7 @@ use.action(
 :::
 
 (cmi-importing)=
-## Importing demultiplexed sequence data
+### Importing demultiplexed sequence data
 
 ::::{margin}
 :::{admonition} Videos
@@ -241,7 +244,7 @@ use.action(
 
 In this section of the tutorial, we'll import raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 artifact.
 
-### Importing
+#### Importing
 
 We'll begin with the data import.
 
@@ -280,7 +283,7 @@ demultiplexed_sequences = use.import_from_format(
     view_type=CasavaOneEightSingleLanePerSampleDirFmt)
 :::
 
-### Generating and viewing a summary of the imported data
+#### Generating and viewing a summary of the imported data
 
 After the import is complete, you can generate a summary of the imported artifact.
 This summary contains several important pieces of information.
@@ -301,7 +304,7 @@ use.action(
 :::
 
 (cmi-denoising)=
-## Denoising sequence data with DADA2
+### Denoising sequence data with DADA2
 
 ::::{margin}
 :::{admonition} Videos
@@ -310,7 +313,7 @@ use.action(
 :::
 ::::
 
-### Performing sequence quality control (i.e., denoising)
+#### Performing sequence quality control (i.e., denoising)
 
 Next, we'll perform quality control or denoising of the sequence data with DADA2 {cite:t}`callahan-dada2-2016`, which is accessible through the q2-dada2 plugin.
 Since our reads are paired end, we'll use the `denoise_paired` action in the q2-dada2 plugin.
@@ -348,7 +351,7 @@ asv_sequences_0, feature_table_0, dada2_stats, base_transition_stats = use.actio
 )
 :::
 
-### Reviewing the DADA2 run statistics
+#### Reviewing the DADA2 run statistics
 
 The first output of DADA2 that we'll look at is the run statistics.
 You can generate a viewable summary using the following command.
@@ -364,7 +367,7 @@ use.action(
 )
 :::
 
-### Generating and reviewing summaries of the feature table and feature data
+#### Generating and reviewing summaries of the feature table and feature data
 
 The next two outputs of DADA2 will form the basis of the majority of the microbiome analyses that you'll run, in connection with your sample metadata.
 This is the feature table and feature data.
@@ -394,8 +397,11 @@ When we begin working on the **downstream** tutorial, we'll work with larger fea
 The samples that we worked with in this tutorial are a small subset of what we'll work with in the **downstream** tutorial.
 :::
 
+(cmi-downstream)=
+## Downstream tutorial
+
 (cmi-filtering)=
-## Filtering feature tables
+### Filtering feature tables
 
 ::::{margin}
 :::{admonition} Video
@@ -407,7 +413,7 @@ We'll next obtain a much larger feature table representing all of the samples in
 These would take too much time to denoise in this course, so we'll start with the feature table, sequences, and metadata provided by the authors and filter to samples that we'll use for our analyses.
 If you'd like to perform other experiments with this feature table, you can do that using the full feature table or a subset that you define by filtering.
 
-### Access the data
+#### Access the data
 
 First, download the full feature table.
 
@@ -445,7 +451,7 @@ feature_sequences = use.init_artifact(
     artifact_from_url(seqs_url))
 :::
 
-### View the metadata
+#### View the metadata
 
 We'll take a quick look at the QIIME 2-formatted study metadata to refresh our memories.
 Either review the summary that you previously generated, or generate another one.
@@ -462,7 +468,7 @@ use.action(
 :::
 ::::
 
-### Generate summaries of full table and sequence data
+#### Generate summaries of full table and sequence data
 
 Next, it's useful to generate summaries of the feature table and sequence data.
 We did this after running DADA2 previously, but since we're now working with a new feature table and new sequence data, we should look at a summary of this table as well.
@@ -496,7 +502,7 @@ Which column or columns in the metadata could be used to identify samples that w
 Several columns contain this information, such as autoFmtGroup which contains the value "treatment" if the subject was in the treatment group, "control" if the subject was in the control group, and no value if the patient was not enrolled in this particular study.
 :::
 
-### Filter the feature table to the autoFMT study samples
+#### Filter the feature table to the autoFMT study samples
 
 In this tutorial, we're going to work specifically with samples that were included in the autoFMT randomized trial.
 We'll now begin a series of filtering steps applied to both the feature table and the sequences to select only features and samples that are relevant to that study.
@@ -542,7 +548,7 @@ Aftering filtering there are 556 samples and 4,256 features represented in the f
 Prior to filtering to just the autoFMT study, there were 12,546 samples and 17,865 features represented in the feature table.
 :::
 
-### Perform additional filtering steps on feature table
+#### Perform additional filtering steps on feature table
 
 Before we proceed with the analysis, we'll apply a few more filtering steps.
 
@@ -595,7 +601,7 @@ The final feature table resulting from this series of steps contains 406 samples
 Approximately 23,000,000 sequences are represented in this feature table.
 ::::
 
-### Filter features from sequence data to reduce runtime of feature annotation
+#### Filter features from sequence data to reduce runtime of feature annotation
 
 At this point, we have filtered features from our feature table, but those features are still present in our sequence data.
 In the next section we'll be performing some computationally expensive operations on these sequences, so to make those go quicker we'll next filter all features that are no longer in our feature table from our collection of feature sequences.
@@ -609,7 +615,7 @@ filtered_sequences_1, = use.action(
 :::
 
 (cmi-taxonomy)=
-## Taxonomic annotation of observed sequences
+### Taxonomic annotation of observed sequences
 
 ::::{margin}
 :::{admonition} Videos
@@ -621,7 +627,7 @@ filtered_sequences_1, = use.action(
 In this chapter we'll perform annotation of the features that were observed in this study by performing taxonomic classification of the sequences.
 This allows us to assess what organisms are represented by the ASV sequences that we observed in this study.
 
-### Taxonomy assignment
+#### Taxonomy assignment
 
 We'll start with taxonomic classification.
 % The classifier text from here through the paragraph on choosing a classifier for your own work is taken from the gut-to-soil tutorial, replacing this tutorial's pre-trained Greengenes 13-8 classifier (which won't load with the current scikit-learn) and the two margin tips about training your own classifiers and environment-aware classifiers.
@@ -691,7 +697,7 @@ use.action(
 )
 :::
 
-### Filtering filters based on their taxonomy
+#### Filtering filters based on their taxonomy
 
 ::::{margin}
 :::{note}
@@ -725,7 +731,7 @@ filtered_table_3, = use.action(
 )
 :::
 
-### Filtering samples with low sequence counts
+#### Filtering samples with low sequence counts
 
 ::::{margin}
 :::{note}
@@ -790,7 +796,7 @@ use.action(
 :::
 ::::
 
-### Generate taxonomic composition barplots
+#### Generate taxonomic composition barplots
 
 % TODO(@gregcaporaso): q2-krona is not on library.rachis.org (the old library link is 404); its source is https://github.com/kaanb93/q2-krona, last updated 2024-03.
 ::::{margin}
@@ -813,7 +819,7 @@ use.action(
 :::
 
 (cmi-phylogeny)=
-## Phylogenetic tree construction
+### Phylogenetic tree construction
 
 ::::{margin}
 :::{admonition} Videos
@@ -828,7 +834,7 @@ use.action(
 In this chapter we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
 This will provide information that we'll use later to approximately quantify the evolutionary relationships between the feature sequences that we observed.
 
-### Aligning sequences and building a phylogenetic tree
+#### Aligning sequences and building a phylogenetic tree
 
 We'll build a phylogenetic tree from our ASV sequences using the `q2-phylogeny` plugin's `align_to_tree_mafft_fasttree` action.
 This action is a pipeline in QIIME 2, which means that it strings together multiple simpler operations that are often performed together to reduce the number of steps that users have to take.
@@ -869,7 +875,7 @@ filtered_table_5, sepp_removed_table = use.action(
 :::
 
 (cmi-even-sampling)=
-## Identifying an even sampling depth for use in diversity metrics
+### Identifying an even sampling depth for use in diversity metrics
 
 ::::{margin}
 :::{admonition} Videos
@@ -886,7 +892,7 @@ Choosing this value is tricky.
 We recommend making your choice by reviewing the information presented in the feature table summary file.
 Choose a value that is as high as possible (so you retain more sequences per sample) while excluding as few samples as possible.
 
-### Generate a feature table summary
+#### Generate a feature table summary
 
 First, let's create and view a summary of the most recent feature table that was created.
 
@@ -900,7 +906,7 @@ use.action(
 )
 :::
 
-### Alpha rarefaction plots
+#### Alpha rarefaction plots
 
 After choosing an even sampling depth, it's also helpful to see if your diversity metrics appear to have stabilizes at that depth of coverage.
 You can do this for alpha diversity using an alpha rarefaction plot.
@@ -913,7 +919,7 @@ use.action(
     use.UsageOutputNames(visualization='shannon_rarefaction_plot'))
 :::
 
-### Beta rarefaction plots
+#### Beta rarefaction plots
 
 Similarly, you can evaluate whether your beta diversity metrics appear stable at the depth you have selected.
 
@@ -927,7 +933,7 @@ use.action(
 :::
 
 (cmi-core-metrics)=
-## Computing diversity metrics
+### Computing diversity metrics
 
 ::::{margin}
 :::{admonition} Video
@@ -942,7 +948,7 @@ The next step that we'll work through is computing a series of common diversity 
 We'll do this using the `q2-diversity` plugin's `core-metrics-phylogenetic` action.
 This action is another QIIME 2 pipeline, this time combining over ten different actions into a single action.
 
-### Core phylogenetic diversity metrics
+#### Core phylogenetic diversity metrics
 
 `core-metrics-phylogenetic` requires your feature table, your rooted phylogenetic tree, and your sample metadata as input.
 It additionally requires that you provide the sampling depth that this analysis will be performed at.
@@ -1043,7 +1049,7 @@ use.action(
 ::::
 
 (cmi-alpha-diversity)=
-## Alpha diversity visualizations
+### Alpha diversity visualizations
 
 ::::{margin}
 :::{admonition} Videos
@@ -1052,7 +1058,7 @@ use.action(
 :::
 ::::
 
-### Alpha group significance
+#### Alpha group significance
 
 First we'll look for general patterns, by comparing different categorical groupings of samples to see if there is some relationship to richness.
 
@@ -1083,7 +1089,7 @@ Looking at ``autoFmtGroup`` we see that there is no apparent difference, but we 
 We will use a more advanced statistical model to explore this question.
 
 
-### Linear Mixed Effects
+#### Linear Mixed Effects
 
 In order to manage the repeated measures, we will use a linear mixed-effects model.
 In a mixed-effects model, we combine fixed-effects (your typical linear regression coefficients) with random-effects.
@@ -1222,7 +1228,7 @@ use.action(
 ::::
 
 (cmi-beta-diversity)=
-## Beta diversity visualizations
+### Beta diversity visualizations
 
 ::::{margin}
 :::{admonition} Videos
@@ -1231,7 +1237,7 @@ use.action(
 :::
 ::::
 
-### Generating and exploring ordination plots
+#### Generating and exploring ordination plots
 
 % TODO(@gregcaporaso): the UMAP steps were dropped on 2026-12-04; two sentences in the next two paragraphs still mention umap axis values ("a sample's PCoA or umap axis 1 and axis 2 values" and "our unweighted UniFrac umap axis 1 values"), and no ordination values are merged into the metadata now.
 
@@ -1313,7 +1319,7 @@ You have now generated ordination plots all combinations of two different divers
 View these plots and consider what is similar and different about each.
 
 (cmi-longitudinal)=
-## Longitudinal microbiome analysis
+### Longitudinal microbiome analysis
 
 ::::{margin}
 :::{admonition} Videos
@@ -1326,7 +1332,7 @@ View these plots and consider what is similar and different about each.
 In this section of the tutorial we'll perform several analyses using QIIME 2's `q2-longitudinal` {cite:p}`bokulich-q2long-2018` plugin.
 These will allow us to track microbiome changes across time on a per-subject basis - something that was harder to do in the ordination plots that we viewed earlier in this tutorial.
 
-### Preparing our feature table for longitudinal analysis
+#### Preparing our feature table for longitudinal analysis
 
 Before applying these analyses, we're going to perform some additional operations on the feature table that will make these analyses run quicker and make the results more interpretable.
 
@@ -1373,7 +1379,7 @@ genus_rf_table, = use.action(
 )
 :::
 
-### Volatility plots
+#### Volatility plots
 
 The first plots we'll generate are volatility plots.
 We'll generate these using two different time variables.
@@ -1401,7 +1407,7 @@ use.action(
 )
 :::
 
-### Feature volatility
+#### Feature volatility
 
 The last plots we'll generate in this section will come from a QIIME 2 pipeline called `feature-volatility`.
 These use supervised regression to identify features that are most associated with changes over time, and add plotting of those features to a volatility control chart.
@@ -1438,9 +1444,9 @@ use.action(
 :::
 
 (cmi-provenance)=
-## Provenance in QIIME 2
+### Provenance in QIIME 2
 
-### Wrapping up: what did you do five days ago?
+#### Wrapping up: what did you do five days ago?
 
 :::{exercise}
 :label: q6
@@ -1473,7 +1479,7 @@ Thankfully `rachis`'s data provenance tracking system keeps track of it all for 
 (cmi-acknowledgments)=
 ::::{dropdown} Acknowledgments
 
-### Thank you to our hosts and our instruction team
+#### Thank you to our hosts and our instruction team
 
 We thank our hosts, the [Foundation for Advanced Education in the Sciences (FAES)](https://faes.org/) for their support of the initial workshop for which these materials were developed.
 
@@ -1536,7 +1542,7 @@ We thank the many instructors who were involved in preparing this content, inclu
   - BiomeSense, USA
 :::
 
-### Thank you to our funders
+#### Thank you to our funders
 
 The QIIME 2 project is funded in part by:
 * The National Cancer Institute:

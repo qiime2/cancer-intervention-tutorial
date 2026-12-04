@@ -822,6 +822,9 @@ use.action(
 :::
 ::::
 
+% TODO(@gregcaporaso): the text in this section describes de novo tree building with align-to-tree-mafft-fasttree (and its heading says "Aligning sequences"); since 2026-12-04 the commands insert the sequences into a reference tree with SEPP (fragment-insertion sepp against sepp-refs-gg-13-8), then remove any features SEPP couldn't place (fragment-insertion filter-features, which removed none in the test builds).
+% gut-to-soil's paragraph on the ways to build trees ("QIIME 2 offers a few ways to build phylogenetic trees ...") covers the reference-based approach.
+
 In this chapter we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
 This will provide information that we'll use later to approximately quantify the evolutionary relationships between the feature sequences that we observed.
 
@@ -842,13 +845,26 @@ The final unrooted phylogenetic tree will be used for analyses that we perform n
 While output artifacts will be available for each of these steps, we'll only use the rooted phylogenetic tree later.
 
 :::{describe-usage}
-_, _, _, rooted_tree = use.action(
-    use.UsageAction(plugin_id='phylogeny',
-                    action_id='align_to_tree_mafft_fasttree'),
-    use.UsageInputs(sequences=filtered_sequences_2),
-    use.UsageOutputNames(alignment='aligned_rep_seqs',
-                         masked_alignment='masked_aligned_rep_seqs',
-                         tree='unrooted_tree', rooted_tree='rooted_tree'),
+sepp_refs_gg_13_8 = use.init_artifact_from_url(
+    'sepp_refs_gg_13_8',
+    'https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-gg-13-8.qza')
+:::
+
+:::{describe-usage}
+sepp_tree, sepp_placements = use.action(
+    use.UsageAction(plugin_id='fragment_insertion', action_id='sepp'),
+    use.UsageInputs(representative_sequences=filtered_sequences_2,
+                    reference_database=sepp_refs_gg_13_8),
+    use.UsageOutputNames(tree='sepp_tree', placements='sepp_placements'),
+)
+:::
+
+:::{describe-usage}
+filtered_table_5, sepp_removed_table = use.action(
+    use.UsageAction(plugin_id='fragment_insertion', action_id='filter_features'),
+    use.UsageInputs(table=filtered_table_4, tree=sepp_tree),
+    use.UsageOutputNames(filtered_table='filtered_table_5',
+                         removed_table='sepp_removed_table'),
 )
 :::
 
@@ -919,6 +935,9 @@ use.action(
 :::
 ::::
 
+% TODO(@gregcaporaso): this section's text describes q2-diversity's core-metrics-phylogenetic on one rarefied table; since 2026-12-04 the command is q2-boots' core-metrics, which rarefies the table n=10 times and averages the results (median alpha diversity, medoid distance matrices), on the table filter-features returned. Its outputs are collections: the next block takes the members later sections use, and the PCoA plots the last paragraph mentions are the emperor_plots collection.
+% The Identifying an even sampling depth section's text describes rarefying once; gut-to-soil's text on rarefying and rarefaction covers the difference.
+
 The next step that we'll work through is computing a series of common diversity metrics on our feature table.
 We'll do this using the `q2-diversity` plugin's `core-metrics-phylogenetic` action.
 This action is another QIIME 2 pipeline, this time combining over ten different actions into a single action.
@@ -932,33 +951,96 @@ In the interest of retaining as many of the samples as possible, we'll set our s
 
 :::{describe-usage}
 core_metrics_results = use.action(
-    use.UsageAction(plugin_id='diversity', action_id='core_metrics_phylogenetic'),
-    use.UsageInputs(phylogeny=rooted_tree, table=filtered_table_4,
-                    sampling_depth=10000, metadata=sample_metadata),
-    use.UsageOutputNames(rarefied_table='rarefied_table',
-                            faith_pd_vector='faith_pd_vector',
-                            observed_features_vector='observed_features_vector',
-                            shannon_vector='shannon_vector',
-                            evenness_vector='evenness_vector',
-                            unweighted_unifrac_distance_matrix='unweighted_unifrac_distance_matrix',
-                            weighted_unifrac_distance_matrix='weighted_unifrac_distance_matrix',
-                            jaccard_distance_matrix='jaccard_distance_matrix',
-                            bray_curtis_distance_matrix='bray_curtis_distance_matrix',
-                            unweighted_unifrac_pcoa_results='unweighted_unifrac_pcoa_results',
-                            weighted_unifrac_pcoa_results='weighted_unifrac_pcoa_results',
-                            jaccard_pcoa_results='jaccard_pcoa_results',
-                            bray_curtis_pcoa_results='bray_curtis_pcoa_results',
-                            unweighted_unifrac_emperor='unweighted_unifrac_emperor',
-                            weighted_unifrac_emperor='weighted_unifrac_emperor',
-                            jaccard_emperor='jaccard_emperor',
-                            bray_curtis_emperor='bray_curtis_emperor'),
+    use.UsageAction(plugin_id='boots', action_id='core_metrics'),
+    use.UsageInputs(table=filtered_table_5, phylogeny=sepp_tree,
+                    metadata=sample_metadata, sampling_depth=10000,
+                    n=10, replacement=False),
+    use.UsageOutputNames(resampled_tables='resampled_tables',
+                         alpha_diversities='alpha_diversities',
+                         distance_matrices='distance_matrices',
+                         pcoas='pcoas',
+                         emperor_plots='emperor_plots',
+                         scatter_plot='core_metrics_scatter_plot'),
 )
+:::
+
+:::{describe-usage}
+observed_features_vector = use.get_artifact_collection_member(
+    'observed_features_vector', core_metrics_results.alpha_diversities,
+    'observed_features')
+faith_pd_vector = use.get_artifact_collection_member(
+    'faith_pd_vector', core_metrics_results.alpha_diversities, 'faith_pd')
+shannon_vector = use.get_artifact_collection_member(
+    'shannon_vector', core_metrics_results.alpha_diversities, 'shannon')
+evenness_vector = use.get_artifact_collection_member(
+    'evenness_vector', core_metrics_results.alpha_diversities, 'pielou_e')
+unweighted_unifrac_pcoa_results = use.get_artifact_collection_member(
+    'unweighted_unifrac_pcoa_results', core_metrics_results.pcoas,
+    'unweighted_unifrac')
+weighted_unifrac_pcoa_results = use.get_artifact_collection_member(
+    'weighted_unifrac_pcoa_results', core_metrics_results.pcoas,
+    'weighted_unifrac')
 :::
 
 As you can see, this command generates many outputs including both QIIME 2 artifacts and visualizations.
 Most of the outputs are data that we'll subsequently explore, but you can take a look at the visualizations that are generated now.
 These are PCoA plots generated for four diversity metrics: Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac.
 Take a quick look, but we're next going to apply a few steps to make these plots more useful soon.
+
+::::{admonition} How does phylogenetic diversity compare to other relatedness-based diversity assessments?
+:class: dropdown
+
+% TODO(@gregcaporaso): text for this box. It runs q2-boots' kmer-diversity (no tree; k=16, its defaults) on the same table, sampling depth and number of iterations as core-metrics above, then Mantel tests (Spearman, 999 permutations) of kmer Jaccard against unweighted UniFrac and of kmer Bray-Curtis against weighted UniFrac.
+% In the measured run (cmi-tree-comparison/README.md in the rachis-docs-rebrand project) r was 0.857 and 0.848, close to the agreement between the SEPP and de novo trees' UniFrac (0.877, 0.903).
+
+:::{describe-usage}
+kmer_diversity_results = use.action(
+    use.UsageAction(plugin_id='boots', action_id='kmer_diversity'),
+    use.UsageInputs(table=filtered_table_5, sequences=filtered_sequences_2,
+                    metadata=sample_metadata, sampling_depth=10000,
+                    n=10, replacement=False),
+    use.UsageOutputNames(resampled_tables='kmer_resampled_tables',
+                         kmer_tables='kmer_tables',
+                         alpha_diversities='kmer_alpha_diversities',
+                         distance_matrices='kmer_distance_matrices',
+                         pcoas='kmer_pcoas',
+                         scatter_plot='kmer_diversity_scatter_plot'),
+)
+:::
+
+:::{describe-usage}
+unweighted_unifrac_distance_matrix = use.get_artifact_collection_member(
+    'unweighted_unifrac_distance_matrix',
+    core_metrics_results.distance_matrices, 'unweighted_unifrac')
+weighted_unifrac_distance_matrix = use.get_artifact_collection_member(
+    'weighted_unifrac_distance_matrix',
+    core_metrics_results.distance_matrices, 'weighted_unifrac')
+kmer_jaccard_distance_matrix = use.get_artifact_collection_member(
+    'kmer_jaccard_distance_matrix',
+    kmer_diversity_results.distance_matrices, 'jaccard')
+kmer_braycurtis_distance_matrix = use.get_artifact_collection_member(
+    'kmer_braycurtis_distance_matrix',
+    kmer_diversity_results.distance_matrices, 'braycurtis')
+:::
+
+:::{describe-usage}
+use.action(
+    use.UsageAction(plugin_id='diversity', action_id='mantel'),
+    use.UsageInputs(dm1=unweighted_unifrac_distance_matrix,
+                    dm2=kmer_jaccard_distance_matrix,
+                    label1='unweighted UniFrac', label2='kmer Jaccard'),
+    use.UsageOutputNames(visualization='mantel_unweighted_unifrac_kmer_jaccard'),
+)
+
+use.action(
+    use.UsageAction(plugin_id='diversity', action_id='mantel'),
+    use.UsageInputs(dm1=weighted_unifrac_distance_matrix,
+                    dm2=kmer_braycurtis_distance_matrix,
+                    label1='weighted UniFrac', label2='kmer Bray-Curtis'),
+    use.UsageOutputNames(visualization='mantel_weighted_unifrac_kmer_braycurtis'),
+)
+:::
+::::
 
 (cmi-alpha-diversity)=
 ## Alpha diversity visualizations
@@ -980,7 +1062,7 @@ To start with, we'll examine 'observed features':
 use.action(
     use.UsageAction('diversity', 'alpha_group_significance'),
     use.UsageInputs(
-        alpha_diversity=core_metrics_results.observed_features_vector,
+        alpha_diversity=observed_features_vector,
         metadata=sample_metadata),
     use.UsageOutputNames(visualization='alpha_group_sig_obs_feats')
 )
@@ -1027,7 +1109,7 @@ First let's evaluate the general trend of the transplant.
 
 md_observed_features = use.view_as_metadata(
     'md_observed_features',
-     core_metrics_results.observed_features_vector)
+     observed_features_vector)
 
 merged_observed_features = use.merge_metadata(
     'merged_observed_features',
@@ -1110,7 +1192,7 @@ How would you test the above models with a different diversity index, such as Fa
 use.action(
     use.UsageAction('diversity', 'alpha_group_significance'),
     use.UsageInputs(
-        alpha_diversity=core_metrics_results.faith_pd_vector,
+        alpha_diversity=faith_pd_vector,
         metadata=sample_metadata),
     use.UsageOutputNames(visualization='alpha_group_sig_faith_pd')
 )
@@ -1120,7 +1202,7 @@ use.action(
 :::{describe-usage}
 md_faith_pd = use.view_as_metadata(
     'md_faith_pd',
-     core_metrics_results.faith_pd_vector)
+     faith_pd_vector)
 
 merged_faith_pd = use.merge_metadata(
     'merged_faith_pd',
@@ -1159,13 +1241,13 @@ For the moment, there won't be anything to visualize as a result of these steps:
 :::{describe-usage}
 uu_umap, = use.action(
     use.UsageAction(plugin_id='diversity', action_id='umap'),
-    use.UsageInputs(distance_matrix=core_metrics_results.unweighted_unifrac_distance_matrix),
+    use.UsageInputs(distance_matrix=unweighted_unifrac_distance_matrix),
     use.UsageOutputNames(umap='uu_umap')
 )
 
 wu_umap, = use.action(
     use.UsageAction(plugin_id='diversity', action_id='umap'),
-    use.UsageInputs(distance_matrix=core_metrics_results.weighted_unifrac_distance_matrix),
+    use.UsageInputs(distance_matrix=weighted_unifrac_distance_matrix),
     use.UsageOutputNames(umap='wu_umap')
 )
 :::
@@ -1180,9 +1262,9 @@ This will provide a few different ways of interpreting these values.
 
 :::{describe-usage}
 uu_umap_as_metadata = use.view_as_metadata('uu_umap_as_metadata', uu_umap)
-faith_pd_as_metadata = use.view_as_metadata('faith_pd_as_metadata', core_metrics_results.faith_pd_vector)
-evenness_as_metadata = use.view_as_metadata('evenness_as_metadata', core_metrics_results.evenness_vector)
-shannon_as_metadata = use.view_as_metadata('shannon_as_metadata', core_metrics_results.shannon_vector)
+faith_pd_as_metadata = use.view_as_metadata('faith_pd_as_metadata', faith_pd_vector)
+evenness_as_metadata = use.view_as_metadata('evenness_as_metadata', evenness_vector)
+shannon_as_metadata = use.view_as_metadata('shannon_as_metadata', shannon_vector)
 
 
 expanded_sample_metadata = use.merge_metadata('expanded_sample_metadata',
@@ -1243,7 +1325,7 @@ use.action(
 
 use.action(
     use.UsageAction(plugin_id='emperor', action_id='plot'),
-    use.UsageInputs(pcoa=core_metrics_results.unweighted_unifrac_pcoa_results,
+    use.UsageInputs(pcoa=unweighted_unifrac_pcoa_results,
                     metadata=expanded_sample_metadata,
                     custom_axes=['week-relative-to-hct']),
     use.UsageOutputNames(visualization='uu_pcoa_emperor_w_time')
@@ -1251,7 +1333,7 @@ use.action(
 
 use.action(
     use.UsageAction(plugin_id='emperor', action_id='plot'),
-    use.UsageInputs(pcoa=core_metrics_results.weighted_unifrac_pcoa_results,
+    use.UsageInputs(pcoa=weighted_unifrac_pcoa_results,
                     metadata=expanded_sample_metadata,
                     custom_axes=['week-relative-to-hct']),
     use.UsageOutputNames(visualization='wu_pcoa_emperor_w_time')

@@ -40,13 +40,11 @@ Our analyses will primarily focus on the samples collected for [_Reconstitution 
 
 #### Structure of the tutorial
 
-::::{margin}
 :::{admonition} Jargon: feature table, feature data
 :class: jargon
 If terms like *feature table* and *feature data* aren't clear right now, don't worry!
 They will be clear by the end of the week.
 :::
-::::
 
 This tutorial is split into two parts:
 
@@ -695,24 +693,22 @@ use.action(
 
 ### Filtering filters based on their taxonomy
 
-Taxonomic annotations provide useful information that can also be used in quality filtering of our data.
-A common step in 16S analysis is to remove sequences from an analysis that aren't assigned to a phylum.
-In a human microbiome study such as this, these may for example represent reads of human genome sequence that were unintentionally sequences.
-
 ::::{margin}
 :::{note}
 If you need to filter human genome reads from your sequence data, for example before depositing sequences into a public repository, you should use a filter that specifically detects and removes human reads.
 This can be acheived in QIIME 2 using the [`q2-quality-control` plugin's `exclude-seqs` action](xref:rachis-library-target#q2-action-quality-control-exclude-seqs).
 :::
-::::
 
-::::{margin}
 :::{tip}
 Depending on the reference taxonomy that you're using, it may be useful to apply filters excluding other labels.
 For example, filtering `Eukaryota` is a good idea if you're sequencing 16S data and annotating your sequences with the Silva database (since eukaryotes contain the 18S rather than 16S variant of the small subunit rRNA, you shouldn't expect to observe them in a 16S survey).
 It can also be useful to filter uninformative taxonomic assignments, such as `Unassigned` and `Unclassified`.
 :::
 ::::
+
+Taxonomic annotations provide useful information that can also be used in quality filtering of our data.
+A common step in 16S analysis is to remove sequences from an analysis that aren't assigned to a phylum.
+In a human microbiome study such as this, these may for example represent reads of human genome sequence that were unintentionally sequences.
 
 This filtering can be applied as follows by providing the feature table and the taxonomic annotations that were just created.
 The `include` parameter here specifies that an annotation must contain the text `p__`, which in the GTDB taxonomy is the prefix for all phylum-level taxonomy assignments.

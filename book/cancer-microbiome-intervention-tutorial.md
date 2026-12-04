@@ -338,14 +338,15 @@ This trimming is probably unnecessary here, but is useful here for illustrating 
 ::::
 
 :::{describe-usage}
-asv_sequences_0, feature_table_0, dada2_stats = use.action(
+asv_sequences_0, feature_table_0, dada2_stats, base_transition_stats = use.action(
     use.UsageAction(plugin_id='dada2', action_id='denoise_paired'),
     use.UsageInputs(demultiplexed_seqs=demultiplexed_sequences,
                     trunc_len_f=204,
                     trim_left_r=1, trunc_len_r=205,),
     use.UsageOutputNames(representative_sequences='asv_sequences_0',
                         table='feature_table_0',
-                        denoising_stats='dada2_stats')
+                        denoising_stats='dada2_stats',
+                        base_transition_stats='base_transition_stats')
 )
 :::
 
@@ -722,7 +723,8 @@ This will also remove features that are annotated with `p__;` (which means that 
 filtered_table_3, = use.action(
     use.UsageAction(plugin_id='taxa', action_id='filter_table'),
     use.UsageInputs(table=filtered_table_2, taxonomy=taxonomy, mode='contains',
-                    include='p__', exclude='p__;,Chloroplast,Mitochondria'),
+                    include=['p__'],
+                    exclude=['p__;', 'Chloroplast', 'Mitochondria']),
     use.UsageOutputNames(filtered_table='filtered_table_3')
 )
 :::

@@ -1233,24 +1233,7 @@ use.action(
 
 ### Generating and exploring ordination plots
 
-umap is an ordination method that can be used in place of PCoA and has been shown to better resolve differences between microbiome samples in ordination plots {cite:p}`armstrong-umap-2021`.
-Like PCoA, umap operates on distance matrices.
-We'll compute this on our weighted and unweighted UniFrac distance matrices.
-For the moment, there won't be anything to visualize as a result of these steps: we'll come back to visualization of these results shortly.
-
-:::{describe-usage}
-uu_umap, = use.action(
-    use.UsageAction(plugin_id='diversity', action_id='umap'),
-    use.UsageInputs(distance_matrix=unweighted_unifrac_distance_matrix),
-    use.UsageOutputNames(umap='uu_umap')
-)
-
-wu_umap, = use.action(
-    use.UsageAction(plugin_id='diversity', action_id='umap'),
-    use.UsageInputs(distance_matrix=weighted_unifrac_distance_matrix),
-    use.UsageOutputNames(umap='wu_umap')
-)
-:::
+% TODO(@gregcaporaso): the UMAP steps were dropped on 2026-12-04; two sentences in the next two paragraphs still mention umap axis values ("a sample's PCoA or umap axis 1 and axis 2 values" and "our unweighted UniFrac umap axis 1 values"), and no ordination values are merged into the metadata now.
 
 A useful feature of QIIME 2 is that you can integrate data that is per-sample as "metadata" in other visualizations.
 For example, alpha diversity values such as Faith's Phylogenetic Diversity, are computed on a per-sample basis and thus can be viewed or used as QIIME 2 sample metadata.
@@ -1261,7 +1244,6 @@ In the next few steps, we'll integrate our unweighted UniFrac umap axis 1 values
 This will provide a few different ways of interpreting these values.
 
 :::{describe-usage}
-uu_umap_as_metadata = use.view_as_metadata('uu_umap_as_metadata', uu_umap)
 faith_pd_as_metadata = use.view_as_metadata('faith_pd_as_metadata', faith_pd_vector)
 evenness_as_metadata = use.view_as_metadata('evenness_as_metadata', evenness_vector)
 shannon_as_metadata = use.view_as_metadata('shannon_as_metadata', shannon_vector)
@@ -1269,7 +1251,6 @@ shannon_as_metadata = use.view_as_metadata('shannon_as_metadata', shannon_vector
 
 expanded_sample_metadata = use.merge_metadata('expanded_sample_metadata',
                                               sample_metadata,
-                                              uu_umap_as_metadata,
                                               faith_pd_as_metadata,
                                               evenness_as_metadata,
                                               shannon_as_metadata)
@@ -1311,20 +1292,6 @@ We'll add an axis for `week-relative-to-hct`.
 :::{describe-usage}
 use.action(
     use.UsageAction(plugin_id='emperor', action_id='plot'),
-    use.UsageInputs(pcoa=uu_umap, metadata=expanded_sample_metadata,
-                    custom_axes=['week-relative-to-hct']),
-    use.UsageOutputNames(visualization='uu_umap_emperor_w_time')
-)
-
-use.action(
-    use.UsageAction(plugin_id='emperor', action_id='plot'),
-    use.UsageInputs(pcoa=wu_umap, metadata=expanded_sample_metadata,
-                    custom_axes=['week-relative-to-hct']),
-    use.UsageOutputNames(visualization='wu_umap_emperor_w_time')
-)
-
-use.action(
-    use.UsageAction(plugin_id='emperor', action_id='plot'),
     use.UsageInputs(pcoa=unweighted_unifrac_pcoa_results,
                     metadata=expanded_sample_metadata,
                     custom_axes=['week-relative-to-hct']),
@@ -1339,6 +1306,8 @@ use.action(
     use.UsageOutputNames(visualization='wu_pcoa_emperor_w_time')
 )
 :::
+
+% TODO(@gregcaporaso): with UMAP gone, the plots are the two PCoA ones (weighted and unweighted UniFrac), so the next sentence's "two different ordination techniques (PCoA and umap)" is stale.
 
 You have now generated ordination plots all combinations of two different diversity metrics (weighted and unweighted UniFrac) and two different ordination techniques (PCoA and umap).
 View these plots and consider what is similar and different about each.

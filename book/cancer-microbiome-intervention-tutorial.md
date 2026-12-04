@@ -942,7 +942,7 @@ use.action(
 :::
 ::::
 
-% TODO(@gregcaporaso): this section's text describes q2-diversity's core-metrics-phylogenetic on one rarefied table; since 2026-12-04 the command is q2-boots' core-metrics, which rarefies the table n=10 times and averages the results (median alpha diversity, medoid distance matrices), on the table filter-features returned. Its outputs are collections: the next block takes the members later sections use, and the PCoA plots the last paragraph mentions are the emperor_plots collection.
+% TODO(@gregcaporaso): this section's text describes q2-diversity's core-metrics-phylogenetic on one rarefied table; since 2026-12-04 the command is q2-boots' core-metrics, which rarefies the table n=3 times and averages the results (median alpha diversity, medoid distance matrices), on the table filter-features returned. Its outputs are collections: the next block takes the members later sections use, and the PCoA plots the last paragraph mentions are the emperor_plots collection.
 % The Identifying an even sampling depth section's text describes rarefying once; gut-to-soil's text on rarefying and rarefaction covers the difference.
 
 The next step that we'll work through is computing a series of common diversity metrics on our feature table.
@@ -961,7 +961,7 @@ core_metrics_results = use.action(
     use.UsageAction(plugin_id='boots', action_id='core_metrics'),
     use.UsageInputs(table=filtered_table_5, phylogeny=sepp_tree,
                     metadata=sample_metadata, sampling_depth=10000,
-                    n=10, replacement=False),
+                    n=3, replacement=False),
     use.UsageOutputNames(resampled_tables='resampled_tables',
                          alpha_diversities='alpha_diversities',
                          distance_matrices='distance_matrices',
@@ -998,14 +998,14 @@ Take a quick look, but we're next going to apply a few steps to make these plots
 :class: dropdown
 
 % TODO(@gregcaporaso): text for this box. It runs q2-boots' kmer-diversity (no tree; k=16, its defaults) on the same table, sampling depth and number of iterations as core-metrics above, then Mantel tests (Spearman, 999 permutations) of kmer Jaccard against unweighted UniFrac and of kmer Bray-Curtis against weighted UniFrac.
-% In the measured run (cmi-tree-comparison/README.md in the rachis-docs-rebrand project) r was 0.857 and 0.848, close to the agreement between the SEPP and de novo trees' UniFrac (0.877, 0.903).
+% In the measured run (cmi-tree-comparison/README.md in the rachis-docs-rebrand project, with n=10) r was 0.857 and 0.848, close to the agreement between the SEPP and de novo trees' UniFrac (0.877, 0.903).
 
 :::{describe-usage}
 kmer_diversity_results = use.action(
     use.UsageAction(plugin_id='boots', action_id='kmer_diversity'),
     use.UsageInputs(table=filtered_table_5, sequences=filtered_sequences_2,
                     metadata=sample_metadata, sampling_depth=10000,
-                    n=10, replacement=False),
+                    n=3, replacement=False),
     use.UsageOutputNames(resampled_tables='kmer_resampled_tables',
                          kmer_tables='kmer_tables',
                          alpha_diversities='kmer_alpha_diversities',

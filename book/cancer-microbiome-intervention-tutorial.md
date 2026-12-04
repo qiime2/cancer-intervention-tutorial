@@ -716,6 +716,8 @@ Taxonomic annotations provide useful information that can also be used in qualit
 A common step in 16S analysis is to remove sequences from an analysis that aren't assigned to a phylum.
 In a human microbiome study such as this, these may for example represent reads of human genome sequence that were unintentionally sequences.
 
+% TODO(@gregcaporaso): GTDB doesn't annotate chloroplasts or mitochondria (and doesn't use `p__;`), so since 2026-12-04 the filter only keeps features assigned to a phylum; the last sentence of the next paragraph still describes the organelle exclusion. Mention that, and link the forum tutorial "using multiple taxonomy classifiers, for comparison or in filtering workflows": https://forum.qiime2.org/t/using-multiple-taxonomy-classifiers-for-comparison-or-in-filtering-workflows/34349
+
 This filtering can be applied as follows by providing the feature table and the taxonomic annotations that were just created.
 The `include` parameter here specifies that an annotation must contain the text `p__`, which in the GTDB taxonomy is the prefix for all phylum-level taxonomy assignments.
 Taxonomic labels that don't contain `p__` therefore were maximally assigned to the domain (i.e., kingdom) level.
@@ -725,8 +727,7 @@ This will also remove features that are annotated with `p__;` (which means that 
 filtered_table_3, = use.action(
     use.UsageAction(plugin_id='taxa', action_id='filter_table'),
     use.UsageInputs(table=filtered_table_2, taxonomy=taxonomy, mode='contains',
-                    include=['p__'],
-                    exclude=['p__;', 'Chloroplast', 'Mitochondria']),
+                    include=['p__']),
     use.UsageOutputNames(filtered_table='filtered_table_3')
 )
 :::
@@ -1463,6 +1464,8 @@ Without referring back to the earlier sections of the tutorial, but rather using
 
 This information is contained in the provenance of the artifacts (`.qza` files) and visualizations (`.qzv` files) that were generated in this tutorial.
 To get a comprehensive view of the analyses that we ran, you can load one of the most recent visualizations that were created (e.g., a volatility or feature volatility plot from the last section of the tutorial) with rachis-view, and then click the Provenance tab in rachis-view to review the steps that led to that particular visualization.
+
+% TODO(@gregcaporaso): item 4 below still mentions the Chloroplast and Mitochondria exclusion, removed on 2026-12-04; and since 2026-12-04 there is one more filtering step, fragment-insertion filter-features after SEPP (it removes features that couldn't be placed in the tree; none in the test builds).
 
 We ran the following filtering steps in this tutorial:
 1. `qiime feature-table filter-samples` was applied to remove samples that were not assigned to an `autoFmtGroup`.

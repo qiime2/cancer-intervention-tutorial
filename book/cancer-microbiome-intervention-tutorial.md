@@ -46,7 +46,7 @@ Our analyses will primarily focus on the samples collected for [_Reconstitution 
 If terms like *feature table* and *feature data* aren't clear right now, don't worry!
 They will be clear by the end of the week.
 :::
-:::::
+::::
 
 This tutorial is split into two parts:
 
@@ -65,7 +65,7 @@ In our case, we'll work with the {cite:t}`taur-autofmt-2018` samples.
 However, the full dataset will be available for you to filter in other ways, and to experiment with on your own.
 As the authors note: _These microbiota data, combined with the curated clinical metadata presented here, can serve as powerful hypothesis generators for microbiome studies._
 
-::::
+:::::
 
 (cmi-recommended-readings)=
 ::::{dropdown} Recommended readings

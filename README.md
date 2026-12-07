@@ -1,15 +1,16 @@
-# QIIME 2 Cancer Microbiome Intervention Tutorial source
+# Cancer Intervention Tutorial source
 
-This repository holds the source of the [QIIME 2](https://qiime2.org) Cancer Microbiome Intervention Tutorial, a [Jupyter Book 2](https://jupyterbook.org) (mystmd) site.
-The built tutorial is published at https://cancer-microbiome-intervention-tutorial.readthedocs.io/en/latest/, and the [QIIME 2 documentation](https://docs.qiime2.org) embeds its tutorial page.
+This repository holds the source of the Cancer Intervention Tutorial (CIT), a [QIIME 2](https://qiime2.org) tutorial built as a [Jupyter Book 2](https://jupyterbook.org) (mystmd) site.
+The built tutorial is published at https://cancer-intervention-tutorial.readthedocs.io/en/latest/, and the [QIIME 2 documentation](https://docs.qiime2.org) embeds its tutorial page.
 You don't need this repository to follow the tutorial.
 
-The tutorial was first a Jupyter Book 1 site that the old QIIME 2 documentation served at `https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/` until that site was retired in 2026.
+Until 2026 it was the QIIME 2 Cancer Microbiome Intervention Tutorial, and this repository was `qiime2/cancer-microbiome-intervention-tutorial` (GitHub redirects the old address).
+It was first a Jupyter Book 1 site that the old QIIME 2 documentation served at `https://docs.qiime2.org/jupyterbooks/cancer-microbiome-intervention-tutorial/` until that site was retired in 2026.
 That version is in this repository's history (its last commit is 7445d86) and in the [archive of the old documentation](https://doi.org/10.5281/zenodo.24082639) (`jupyterbooks.zip`).
 
 ## How the book is organized
 
-- `book/cancer-microbiome-intervention-tutorial.md` is the tutorial.
+- `book/cancer-intervention-tutorial.md` is the tutorial.
   It is one page because q2doc's usage examples share results only within a page (mystmd runs q2doc separately for each page), and every step of the tutorial uses results of earlier steps.
 - `book/myst.yml` holds the table of contents and the site settings.
 - `book/references.bib` holds the citations.
@@ -23,9 +24,9 @@ The workflow builds the book on every pull request and push, and uploads it to R
 ### Create the development environment
 
 ```shell
-cd cancer-microbiome-intervention-tutorial
-conda env create -n cancer-microbiome-intervention-tutorial --file environment-files/readthedocs.yml
-conda activate cancer-microbiome-intervention-tutorial
+cd cancer-intervention-tutorial
+conda env create -n cancer-intervention-tutorial --file environment-files/readthedocs.yml
+conda activate cancer-intervention-tutorial
 q2doc refresh-cache
 ```
 

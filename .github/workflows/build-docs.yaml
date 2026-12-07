@@ -21,9 +21,9 @@ jobs:
   build-docs:
     uses: qiime2/distributions/.github/workflows/lib-build-docs.yaml@dev
     with:
-      rtd-slug: cancer-microbiome-intervention-tutorial
+      rtd-slug: cancer-intervention-tutorial
       book-dir: book
       pre-build: q2doc refresh-cache
       canonical-url: ${{ inputs.canonical-url }}
     secrets:
-      rtd-token: ${{ secrets.CMI_PAT }}
+      rtd-token: ${{ secrets.CIT_PAT }}

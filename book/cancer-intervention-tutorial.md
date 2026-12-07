@@ -1,5 +1,5 @@
-(cancer-microbiome-intervention-tutorial)=
-# QIIME 2 Cancer Microbiome Intervention Tutorial
+(cancer-intervention-tutorial)=
+# Cancer Intervention Tutorial
 
 ::::{margin}
 :::{admonition} Videos and slides
@@ -12,7 +12,7 @@
 :::
 ::::
 
-This tutorial was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.
+The Cancer Intervention Tutorial (CIT) was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.
 It is now being publicly released with [corresponding video content](https://youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt) on the [QIIME 2 YouTube channel](https://youtube.com/qiime2).
 
 This tutorial is intended to be read like a book, from beginning to end.
@@ -26,7 +26,7 @@ This tutorial assumes two things:
  * And second, that you have a working installation of QIIME 2 (learn how to install QIIME 2 at https://install.qiime2.org).
    If you'd rather not install QIIME 2 before reading this document, all outputs that will be generated are linked from this document - so, the QIIME 2 installation is optional, but the tutorial is written assuming that you're running each command (including those in the Exercises) as they are presented.
 
-(cmi-study-background)=
+(cit-study-background)=
 :::::{dropdown} The data used in this tutorial
 
 ### Hematopoietic cell transplantation data
@@ -65,7 +65,7 @@ As the authors note: _These microbiota data, combined with the curated clinical 
 
 :::::
 
-(cmi-recommended-readings)=
+(cit-recommended-readings)=
 ::::{dropdown} Recommended readings
 
 The following readings will provide background information for this tutorial.
@@ -80,10 +80,10 @@ These are presented in priority order.
 
 ::::
 
-(cmi-upstream)=
+(cit-upstream)=
 ## Upstream tutorial
 
-(cmi-metadata)=
+(cit-metadata)=
 ### Exploring the tutorial metadata
 
 ::::{margin}
@@ -101,7 +101,7 @@ We'll start by downloading the metadata, generating a summary of it, and explori
 First, download the metadata.
 
 :::{describe-usage}
-:scope: cancer-microbiome-intervention
+:scope: cancer-intervention
 def partial_metadata_factory():
     ## This function is identical to the filter.md metadata_factory function - should
     ## be able to call that once issue#1 is addressed.
@@ -231,7 +231,7 @@ use.action(
 )
 :::
 
-(cmi-importing)=
+(cit-importing)=
 ### Importing demultiplexed sequence data
 
 ::::{margin}
@@ -303,7 +303,7 @@ use.action(
 )
 :::
 
-(cmi-denoising)=
+(cit-denoising)=
 ### Denoising sequence data with DADA2
 
 ::::{margin}
@@ -397,10 +397,10 @@ When we begin working on the **downstream** tutorial, we'll work with larger fea
 The samples that we worked with in this tutorial are a small subset of what we'll work with in the **downstream** tutorial.
 :::
 
-(cmi-downstream)=
+(cit-downstream)=
 ## Downstream tutorial
 
-(cmi-filtering)=
+(cit-filtering)=
 ### Filtering feature tables
 
 ::::{margin}
@@ -614,7 +614,7 @@ filtered_sequences_1, = use.action(
     )
 :::
 
-(cmi-taxonomy)=
+(cit-taxonomy)=
 ### Taxonomic annotation of observed sequences
 
 ::::{margin}
@@ -819,7 +819,7 @@ use.action(
 )
 :::
 
-(cmi-phylogeny)=
+(cit-phylogeny)=
 ### Phylogenetic tree construction
 
 ::::{margin}
@@ -875,7 +875,7 @@ filtered_table_5, sepp_removed_table = use.action(
 )
 :::
 
-(cmi-even-sampling)=
+(cit-even-sampling)=
 ### Identifying an even sampling depth for use in diversity metrics
 
 ::::{margin}
@@ -933,7 +933,7 @@ use.action(
     use.UsageOutputNames(visualization='braycurtis_rarefaction_plot'))
 :::
 
-(cmi-core-metrics)=
+(cit-core-metrics)=
 ### Computing diversity metrics
 
 ::::{margin}
@@ -1049,7 +1049,7 @@ use.action(
 :::
 ::::
 
-(cmi-alpha-diversity)=
+(cit-alpha-diversity)=
 ### Alpha diversity visualizations
 
 ::::{margin}
@@ -1228,7 +1228,7 @@ use.action(
 :::
 ::::
 
-(cmi-beta-diversity)=
+(cit-beta-diversity)=
 ### Beta diversity visualizations
 
 ::::{margin}
@@ -1319,7 +1319,7 @@ use.action(
 You have now generated ordination plots all combinations of two different diversity metrics (weighted and unweighted UniFrac) and two different ordination techniques (PCoA and umap).
 View these plots and consider what is similar and different about each.
 
-(cmi-longitudinal)=
+(cit-longitudinal)=
 ### Longitudinal microbiome analysis
 
 ::::{margin}
@@ -1444,7 +1444,7 @@ use.action(
 )
 :::
 
-(cmi-provenance)=
+(cit-provenance)=
 ### Provenance in QIIME 2
 
 #### Wrapping up: what did you do five days ago?
@@ -1479,7 +1479,7 @@ That's a lot of filtering!
 Thankfully `rachis`'s data provenance tracking system keeps track of it all for us in case we forget.
 :::
 
-(cmi-acknowledgments)=
+(cit-acknowledgments)=
 ::::{dropdown} Acknowledgments
 
 #### Thank you to our hosts and our instruction team

@@ -1,9 +1,9 @@
 # See docs at: https://mystmd.org/guide/frontmatter
 version: 1
 project:
-  id: cancer-microbiome-intervention-tutorial
-  title: QIIME 2 Cancer Microbiome Intervention Tutorial
-  github: https://github.com/qiime2/cancer-microbiome-intervention-tutorial/
+  id: cancer-intervention-tutorial
+  title: Cancer Intervention Tutorial
+  github: https://github.com/qiime2/cancer-intervention-tutorial/
 
   references:
     rachis-glossary-target: https://news.rachis.org/en/latest/
@@ -18,7 +18,7 @@ project:
 
   toc:
     - file: intro.md
-    - file: cancer-microbiome-intervention-tutorial.md
+    - file: cancer-intervention-tutorial.md
     - title: Appendices
       children:
         - file: 040-appendices/convert-and-import-artifacts.ipynb

@@ -498,7 +498,6 @@ Which column or columns in the metadata could be used to identify samples that w
 :::
 
 :::{solution} q1
-:label: q1-solution
 :class: dropdown
 
 Several columns contain this information, such as autoFmtGroup which contains the value "treatment" if the subject was in the treatment group, "control" if the subject was in the control group, and no value if the patient was not enrolled in this particular study.
@@ -544,7 +543,6 @@ How does that compare to the feature table prior to filtering?
 :::
 
 :::{solution} q2
-:label: q2-solution
 :class: dropdown
 
 Aftering filtering there are 556 samples and 4,256 features represented in the feature table.
@@ -588,11 +586,10 @@ How many samples and features are in this feature table?
 :::
 
 ::::{solution} q3
-:label: q3-solution
 :class: dropdown
 
 :::{describe-usage}
-use.action(
+_, _, filtered_table_2_feature_frequencies = use.action(
     use.UsageAction(plugin_id='feature_table', action_id='summarize'),
     use.UsageInputs(table=filtered_table_2, metadata=sample_metadata),
     use.UsageOutputNames(summary='filtered_table_2_summ',
@@ -693,12 +690,19 @@ Finally, generate a human-readable summary of the taxonomic annotations.
 % CLAUDE: update this to use feature-table tabulate-seqs, mirroring how we do this in gut-to-soil. Include the relevant output artifact from feature-table summarize and label the taxonomy column header as we do in that tutorial.
 
 :::{describe-usage}
-taxonomy_as_md = use.view_as_metadata('taxonomy_as_md', taxonomy)
+filtered_table_2_feature_frequencies_md = use.view_as_metadata(
+    'filtered_table_2_feature_frequencies_md',
+    filtered_table_2_feature_frequencies)
+
+taxonomy_collection = use.construct_artifact_collection(
+    'taxonomy_collection', {'GTDB_r202_SpeciesReps': taxonomy})
 
 use.action(
-    use.UsageAction(plugin_id='metadata', action_id='tabulate'),
-    use.UsageInputs(input=taxonomy_as_md),
-    use.UsageOutputNames(visualization='taxonomy_summ'),
+    use.UsageAction(plugin_id='feature_table', action_id='tabulate_seqs'),
+    use.UsageInputs(data=filtered_sequences_1,
+                    taxonomy=taxonomy_collection,
+                    metadata=filtered_table_2_feature_frequencies_md),
+    use.UsageOutputNames(visualization='filtered_sequences_1_summ'),
 )
 :::
 
@@ -786,7 +790,6 @@ Expand this box if you need help.
 :::
 
 ::::{solution} q4
-:label: q4-solution
 :class: dropdown
 
 :::{describe-usage}
@@ -959,12 +962,12 @@ shannon_vector = use.get_artifact_collection_member(
     'shannon_vector', core_metrics_results.alpha_diversities, 'shannon')
 evenness_vector = use.get_artifact_collection_member(
     'evenness_vector', core_metrics_results.alpha_diversities, 'pielou_e')
-unweighted_unifrac_pcoa_results = use.get_artifact_collection_member(
-    'unweighted_unifrac_pcoa_results', core_metrics_results.pcoas,
-    'unweighted_unifrac')
-weighted_unifrac_pcoa_results = use.get_artifact_collection_member(
-    'weighted_unifrac_pcoa_results', core_metrics_results.pcoas,
-    'weighted_unifrac')
+unweighted_unifrac_distance_matrix = use.get_artifact_collection_member(
+    'unweighted_unifrac_distance_matrix',
+    core_metrics_results.distance_matrices, 'unweighted_unifrac')
+weighted_unifrac_distance_matrix = use.get_artifact_collection_member(
+    'weighted_unifrac_distance_matrix',
+    core_metrics_results.distance_matrices, 'weighted_unifrac')
 :::
 
 As you can see, this command generates many outputs including both QIIME 2 artifacts and visualizations.
@@ -996,12 +999,6 @@ kmer_diversity_results = use.action(
 % CLAUDE: prompt the reader to compare this scatter plot to the one created above. Then, tell them we're going to quantify the similar with Mantel and add a question and solution focused on determining if the results are significantly similar to each other.
 
 :::{describe-usage}
-unweighted_unifrac_distance_matrix = use.get_artifact_collection_member(
-    'unweighted_unifrac_distance_matrix',
-    core_metrics_results.distance_matrices, 'unweighted_unifrac')
-weighted_unifrac_distance_matrix = use.get_artifact_collection_member(
-    'weighted_unifrac_distance_matrix',
-    core_metrics_results.distance_matrices, 'weighted_unifrac')
 kmer_jaccard_distance_matrix = use.get_artifact_collection_member(
     'kmer_jaccard_distance_matrix',
     kmer_diversity_results.distance_matrices, 'jaccard')
@@ -1171,7 +1168,6 @@ How would you test the above models with a different diversity index, such as Fa
 :::
 
 ::::{solution} q5
-:label: q5-solution
 :class: dropdown
 
 **Group Significance:**
@@ -1235,12 +1231,22 @@ faith_pd_as_metadata = use.view_as_metadata('faith_pd_as_metadata', faith_pd_vec
 evenness_as_metadata = use.view_as_metadata('evenness_as_metadata', evenness_vector)
 shannon_as_metadata = use.view_as_metadata('shannon_as_metadata', shannon_vector)
 
+unweighted_unifrac_pcoa, = use.action(
+    use.UsageAction(plugin_id='diversity', action_id='pcoa'),
+    use.UsageInputs(distance_matrix=unweighted_unifrac_distance_matrix,
+                    number_of_dimensions=3),
+    use.UsageOutputNames(pcoa='unweighted_unifrac_pcoa')
+)
+uu_pcoa_as_metadata = use.view_as_metadata('uu_pcoa_as_metadata',
+                                           unweighted_unifrac_pcoa)
+
 
 expanded_sample_metadata = use.merge_metadata('expanded_sample_metadata',
                                               sample_metadata,
                                               faith_pd_as_metadata,
                                               evenness_as_metadata,
-                                              shannon_as_metadata)
+                                              shannon_as_metadata,
+                                              uu_pcoa_as_metadata)
 :::
 
 :::{describe-usage}
@@ -1421,7 +1427,6 @@ Without referring back to the earlier sections of the tutorial, but rather using
 % CLAUDE - are the q1 - q6 exercise/solution labels still relevant? Let's delete them if not.
 
 :::{solution} q6
-:label: q6-solution
 :class: dropdown
 
 % CLAUDE, review provenance and confirm this solution.

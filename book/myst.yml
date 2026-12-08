@@ -8,6 +8,7 @@ project:
   references:
     rachis-glossary-target: https://news.rachis.org/en/latest/
     rachis-library-target: https://library.rachis.org
+    gut-to-soil-target: https://gut-to-soil-tutorial.readthedocs.io/en/latest/
 
   bibliography:
     - references.bib

@@ -1,6 +1,12 @@
 (cancer-intervention-tutorial)=
 # Cancer Intervention Tutorial
 
+:::{note} Recently updated
+This tutorial was converted from its original version and substantially updated in December 2026.
+We're interested in any feedback you have, including anything that's unclear, out of date, or not working as described.
+Please share it on the tutorial's [issue tracker](https://github.com/qiime2/cancer-intervention-tutorial/issues).
+:::
+
 ::::{margin}
 :::{admonition} Videos and slides
 - [Introduction to the QIIME 2 Cancer Microbiome Intervention video tutorial](https://www.youtube.com/watch?v=iqz1c2QhUD8&list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt)

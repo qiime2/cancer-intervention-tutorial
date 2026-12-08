@@ -1053,7 +1053,7 @@ In our test run, the treatment group's samples had moved further back toward the
 
 Plotted against `week-relative-to-fmt`, there's no clear pattern: the HCT, rather than the FMT, appears to be the main event in these samples' time courses, but more investigation is needed here.
 When tracking microbiomes across time in different subjects, it's important to integrate information on which subject each sample is derived from to identify patterns and avoid violating assumptions of indepence in statistical tests.
-The [q2-FMT plugin](CLAUDE add link and DOI) [] is designed specifically for tracking microbiome engraftment following FMT, and the [q2-longitudinal plugin](CLAUDE add link and DOI), which we'll use here shortly, helps us track change over time on a per-subject basis.
+The [q2-FMT plugin](https://library.rachis.org/plugins/qiime2/q2-fmt) [@10.1371/journal.pcbi.1013299] is designed specifically for tracking microbiome engraftment following FMT, and the [q2-longitudinal plugin](xref:rachis-library-target#q2-plugin-longitudinal) {cite:p}`bokulich-q2long-2018`, which we'll use here shortly, helps us track change over time on a per-subject basis.
 :::
 
 (kmer-diversity-comparison)=
@@ -1406,7 +1406,9 @@ This is one way to explore the taxonomic differences that drive your ordination 
 
 Most of the samples with the lowest Faith's PD are dominated by a single taxon, most often a member of the Enterococcaceae (which our classifier didn't assign to a genus) or *Streptococcus*.
 
-%CLAUDE - provide some text in response to my modified question here.
+In our test runs of this tutorial, the samples with the lowest values on unweighted UniFrac Axis 2 were most often dominated by *Streptococcus*, which was the most abundant genus in about half of the quarter of samples with the lowest values, followed by *Staphylococcus*, *Lactococcus*, and *Veillonella*.
+The samples with the highest values were most often dominated by members of the Lachnospiraceae (*Blautia_A*, or Lachnospiraceae that our classifier didn't assign to a genus) or of the Enterococcaceae.
+The sign of a PCoA axis is arbitrary, so in your run these groups of samples may be at opposite ends of the axis.
 :::
 
 (cit-longitudinal)=

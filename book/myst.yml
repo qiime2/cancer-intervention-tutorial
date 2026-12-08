@@ -1,0 +1,39 @@
+# See docs at: https://mystmd.org/guide/frontmatter
+version: 1
+project:
+  id: cancer-intervention-tutorial
+  title: Cancer Intervention Tutorial
+  github: https://github.com/qiime2/cancer-intervention-tutorial/
+
+  references:
+    rachis-glossary-target: https://news.rachis.org/en/latest/
+    rachis-library-target: https://library.rachis.org
+    gut-to-soil-target: https://gut-to-soil-tutorial.readthedocs.io/en/latest/
+
+  bibliography:
+    - references.bib
+
+  plugins:
+    - type: executable
+      path: q2doc-plug.py
+
+  toc:
+    - file: intro.md
+    - file: cancer-intervention-tutorial.md
+    - title: Appendices
+      children:
+        - file: 040-appendices/convert-and-import-artifacts.ipynb
+        - file: 040-appendices/sample-and-patient-metadata.ipynb
+        - file: 040-appendices/human-read-fastq-filter.ipynb
+
+  downloads:
+    - file: _static/environment.yml
+      title: Conda environment file
+
+site:
+  template: book-theme
+  options:
+      folders: true
+      favicon: _static/favicon.ico
+      logo: _static/logo.png
+      pretty_urls: false

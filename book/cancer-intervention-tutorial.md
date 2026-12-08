@@ -18,7 +18,7 @@ The written content here has continued to evolve with our evolving understanding
 The videos have not been regenerated, and therefore present the most recent version of [QIIME 2](xref:rachis-glossary-target#term-qiime-2) at the time of their recording, which was 2022.2.
 This means that for some content, the video and written content may have diverged.
 We generally recommend use of the latest version of QIIME 2 as we're constantly working to improve it, so the written content here should take precedence over the video content.
-But, you'll find that in general there have not be a lot of [breaking changes](xref:rachis-glossary-target#term-breaking-change) so the commands still align quite well between the two.
+But, you'll find that in general there have not been a lot of [breaking changes](xref:rachis-glossary-target#term-breaking-change) so the commands still align quite well between the two.
 
 This tutorial is intended to be read like a book, from beginning to end.
 
@@ -45,7 +45,7 @@ Our analyses will primarily focus on the samples collected for [_Reconstitution 
 
 :::{admonition} Jargon: feature table, feature data
 :class: jargon
-If terms like *feature table* and *feature data* aren't clear right now, the gut-to-soil tutorial may be a better initial entry point as those terms are defined there and illustrated with simplified figures.
+If terms like *feature table* and *feature data* aren't clear right now, the [gut-to-soil tutorial](xref:gut-to-soil-target#gut-to-soil-16s-tutorial) may be a better initial entry point as those terms are defined there and illustrated with simplified figures.
 :::
 
 This tutorial is split into two parts:
@@ -714,12 +714,12 @@ use.action(
 )
 :::
 
-#### Filtering filters based on their taxonomy
+#### Filtering features based on their taxonomy
 
 ::::{margin}
 :::{note}
 If you need to filter human genome reads from your sequence data, for example before depositing sequences into a public repository, you should use a filter that specifically detects and removes human reads.
-This can be acheived in QIIME 2 using the [`q2-quality-control` plugin's `filter-reads-human-pangenome` action](xref:rachis-library-target#q2-action-quality-control-filter-reads-human-pangenome).
+This can be achieved in QIIME 2 using the [`q2-quality-control` plugin's `filter-reads-human-pangenome` action](xref:rachis-library-target#q2-action-quality-control-filter-reads-human-pangenome).
 :::
 
 :::{tip}
@@ -835,7 +835,7 @@ use.action(
 :::
 ::::
 
-In this section we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
+In this section we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the sequences.
 
 We'll use the tree to compute phylogenetic diversity metrics, such as Faith's Phylogenetic Diversity and UniFrac, which take into account how closely related the features in our samples are to one another, rather than treating all features as equally distinct.
 These are relatedness-based diversity metrics, which the [gut-to-soil tutorial](xref:gut-to-soil-target#gut-to-soil-16s-tutorial) introduces together with the other categories of diversity metrics in its [alpha and beta diversity background](https://gut-to-soil-tutorial.readthedocs.io/en/latest/gut-to-soil-16s-tutorial/#alpha-and-beta-diversity-analysis-background).
@@ -892,7 +892,7 @@ filtered_table_5, sepp_removed_table = use.action(
 :::
 ::::
 
-As we begin performing more analyses of the samples in our feature table, an important parameter that needs to be define is the even sampling (i.e. [rarefaction](xref:rachis-glossary-target#term-rarefaction)) depth that diversity metrics need to be computed at.
+As we begin performing more analyses of the samples in our feature table, an important parameter that needs to be defined is the even sampling (i.e. [rarefaction](xref:rachis-glossary-target#term-rarefaction)) depth that diversity metrics need to be computed at.
 Because most diversity metrics are sensitive to different sampling depths across different samples, it is common to randomly subsample the counts from each sample to a specific value.
 For example, if you define your sampling depth as 500 sequences per sample, the counts in each sample will be subsampled without replacement so that each sample in the resulting table has a total count of 500.
 If the total count for any sample(s) are smaller than this value, those samples will be dropped from the downstream analyses.
@@ -916,7 +916,7 @@ use.action(
 
 #### Alpha rarefaction plots
 
-After choosing an [even sampling depth](xref:rachis-glossary-target#term-even-sampling-depth), it's also helpful to see if your diversity metrics appear to have stabilizes at that depth of coverage.
+After choosing an [even sampling depth](xref:rachis-glossary-target#term-even-sampling-depth), it's also helpful to see if your diversity metrics appear to have stabilized at that depth of coverage.
 You can do this for alpha diversity using an alpha rarefaction plot.
 
 :::{describe-usage}
@@ -1006,7 +1006,7 @@ weighted_unifrac_distance_matrix = use.get_artifact_collection_member(
 
 As you can see, this command generates many outputs including both QIIME 2 artifacts and visualizations.
 Most of the outputs are data that we'll subsequently explore, but you can take a look at the visualizations that are generated now.
-These is a single scatterplot generated which contains all alpha and beta diversity metric values, with beta diversity distance matrices having been passed through PCoA ordination.
+There is a single scatterplot generated which contains all alpha and beta diversity metric values, with beta diversity distance matrices having been passed through PCoA ordination.
 
 Open `core-metrics-scatter-plot.qzv`.
 Its *xField* and *yField* drop-downs list the first three PCoA axes of each beta diversity metric (each labeled with the percentage of the variation in the distances that it explains), each alpha diversity metric, and the numeric columns of the sample metadata, and its *colorBy* drop-down lists the metadata columns that you can color the samples by.
@@ -1170,9 +1170,9 @@ Additionally, we have repeated measures of each individual, so we are violating 
 
 Keeping in mind that other categories are probably inconclusive, we notice that there are differences in stool consistency (solid vs non-solid).
 
-Because these data were derived from a study in which participants recieved auto-fecal microbiota transplant, we may also be interested in whether there was a difference in richness between the control group and the auto-FMT goup.
+Because these data were derived from a study in which participants received auto-fecal microbiota transplant, we may also be interested in whether there was a difference in richness between the control group and the auto-FMT group.
 
-Looking at ``autoFmtGroup`` we see that there is no apparent difference, but we also know that we are violating independence with our repeated measures, and all patients recieved a bone-marrow transplant which may be a stronger effect.
+Looking at ``autoFmtGroup`` we see that there is no apparent difference, but we also know that we are violating independence with our repeated measures, and all patients received a bone-marrow transplant which may be a stronger effect.
 (The goal of the auto-FMT was to mitigate the impact of the marrow transplant.)
 
 We will use a more advanced statistical model to explore this question.
@@ -1542,7 +1542,7 @@ We're now getting close to the end of our analysis.
 Over the course of the tutorial we've applied multiple filtering steps to our feature table, and if we were writing this work up for publication it would be essential to accurately describe the filtering steps that we applied, the order in which we applied them, and the parameters that were used for each filter (among many other things).
 This likely isn't something you're going to remember off-hand, and for this reason QIIME 2 automatically documents all analysis steps through its [data provenance](xref:rachis-glossary-target#term-data-provenance) tracking system.
 
-To review a QIIME 2 [Result](xref:rachis-glossary-target#term-result)'s data proveance, you can load it in [rachis-view](xref:rachis-glossary-target#term-rachis-view) and click the provenance tab.
+To review a QIIME 2 [Result](xref:rachis-glossary-target#term-result)'s data provenance, you can load it in [rachis-view](xref:rachis-glossary-target#term-rachis-view) and click the provenance tab.
 From there, you can work backwards through the provenance graph to see each individual step that you ran to get you to that result, beginning with data import into QIIME 2.
 
 Without referring back to the earlier sections of the tutorial, but rather using only the information from the results that you've generated, list each feature table filtering step that we applied in order to get to our [core-metrics ordination plot](#cit-core-metrics).

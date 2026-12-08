@@ -244,7 +244,11 @@ use.action(
 
 In this section of the tutorial, we'll import raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 artifact.
 
-% CLAUDE: add a tip admonition here pointing to fq-manifestor-web, with the same content as we have in the gut-to-soil tutorial on this.
+:::{tip}
+The sequence data imported here are in the Casava 1.8 demultiplexed format, which is one of several forms that demultiplexed sequence data can be delivered in.
+For importing your own demultiplexed paired-end data, we generally recommend a fastq manifest file, which maps each sample identifier to the file paths of its forward and reverse reads.
+You can ask your sequencing center to provide a fastq manifest file for your sequencing data, which should be easy for them to generate based on the [file specification](https://docs.qiime2.org/en/latest/how-to-guides/how-to-import/#import-fastq-manifest); if they're not able to do this, you can use a tool like [fq-manifestor](https://forum.qiime2.org/t/fq-manifestor-a-web-app-for-generating-fastq-manifest-files/34114) to generate one.
+:::
 
 #### Importing
 
@@ -512,7 +516,8 @@ First, we'll remove samples that are not part of the autoFMT study from the feat
 We identify these samples using the metadata.
 Specifically, this step filters samples that do not contain a value in the autoFmtGroup column in the metadata.
 
-% CLAUDE: Mention the where clause and a brief description of it (1-2 sentences, geared toward a biologist, not an informatician). Link to the glossary.
+We do this with the `where` parameter, which selects the samples to keep by their values in the sample metadata, much like a search query (here, `autoFmtGroup IS NOT NULL`).
+This is a [where clause](xref:rachis-glossary-target#term-where-clause), and the same syntax lets you select samples by a range of values, as we'll do in the next filtering step, or by a list of categories.
 
 :::{describe-usage}
 autofmt_table, = use.action(
@@ -600,6 +605,8 @@ _, _, filtered_table_2_feature_frequencies = use.action(
 
 The final feature table resulting from this series of steps contains 406 samples and 2,458 features.
 Approximately 23,000,000 sequences are represented in this feature table.
+
+Be sure to run this command, as we'll use one of its outputs when we summarize the taxonomic annotations.
 ::::
 
 #### Filter features from sequence data to reduce runtime of feature annotation
@@ -686,8 +693,9 @@ taxonomy, = use.action(
 :::
 
 Finally, generate a human-readable summary of the taxonomic annotations.
-
-% CLAUDE: update this to use feature-table tabulate-seqs, mirroring how we do this in gut-to-soil. Include the relevant output artifact from feature-table summarize and label the taxonomy column header as we do in that tutorial.
+We'll do this by adding them to a `tabulate-seqs` summary of our sequences, like the one we generated for the full sequence data, together with each feature's frequency and the number of samples it was observed in, which come from the feature table summary in the solution to [](#q3) (so be sure you've run that command).
+In this command, we provide a label for the `taxonomy.qza` input, which labels the reference database in the resulting visualization's column header.
+This is possible because this input is defined as a Collection, so we could provide multiple `FeatureData[Taxonomy]` artifacts as input to this step (for example, to compare taxonomic annotations obtained with different classifiers).
 
 :::{describe-usage}
 filtered_table_2_feature_frequencies_md = use.view_as_metadata(
@@ -829,17 +837,28 @@ use.action(
 
 In this section we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
 
-% CLAUDE: draft the text for this section, pulling content from gut-to-soil. Also refer readers there to learn about relatedness-based diversity metrics, and other topics.
+We'll use the tree to compute phylogenetic diversity metrics, such as Faith's Phylogenetic Diversity and UniFrac, which take into account how closely related the features in our samples are to one another, rather than treating all features as equally distinct.
+These are relatedness-based diversity metrics, which the [gut-to-soil tutorial](xref:gut-to-soil-target#gut-to-soil-16s-tutorial) introduces together with the other categories of diversity metrics in its [alpha and beta diversity background](https://gut-to-soil-tutorial.readthedocs.io/en/latest/gut-to-soil-16s-tutorial/#alpha-and-beta-diversity-analysis-background).
+If you're new to microbiome analysis with QIIME 2, we recommend starting with the gut-to-soil tutorial, which covers these and other topics in more depth than this tutorial does.
 
-#### Aligning sequences and building a phylogenetic tree
+QIIME 2 offers a few ways to build phylogenetic trees, including *de novo* (i.e., reference-free) approaches in the [q2-phylogeny plugin](xref:rachis-library-target#q2-plugin-phylogeny) and a reference-based approach in the [q2-fragment-insertion plugin](xref:rachis-library-target#q2-plugin-fragment-insertion) [@10.1128/mSystems.00021-18], which we'll use here.
+The reference-based approach inserts the observed sequences into a pre-computed reference tree.
+It is generally considered to result in a higher-quality tree than *de novo* tree building, but you need to have a reference tree that you trust, and by default it is specific to 16S rRNA marker gene analysis.
+Both approaches are illustrated in [*How to infer phylogenies with `q2-phylogeny` and `q2-fragment-insertion`*](https://docs.qiime2.org/en/latest/how-to-guides/infer-phylogenies/).
 
+#### Inserting sequences into a reference phylogenetic tree
 
+First, download the reference database for fragment insertion, which contains a reference tree built from the Greengenes 13_8 99% OTU sequences and the alignment of those sequences.
 
 :::{describe-usage}
 sepp_refs_gg_13_8 = use.init_artifact_from_url(
     'sepp_refs_gg_13_8',
     'https://data.qiime2.org/classifiers/sepp-ref-dbs/sepp-refs-gg-13-8.qza')
 :::
+
+Next, insert our ASV sequences into the reference tree with the [`sepp` action](xref:rachis-library-target#q2-action-fragment-insertion-sepp), which aligns each sequence to the reference alignment and then places it in the reference tree.
+This is one of the slowest steps in this tutorial.
+The reference tree comes from Greengenes 13_8, while our taxonomic annotations came from GTDB; that's fine, because we use the tree only to measure how closely related our sequences are, not to name them.
 
 :::{describe-usage}
 sepp_tree, sepp_placements = use.action(
@@ -849,6 +868,10 @@ sepp_tree, sepp_placements = use.action(
     use.UsageOutputNames(tree='sepp_tree', placements='sepp_placements'),
 )
 :::
+
+Finally, remove any features that couldn't be placed in the tree from the feature table with the [`filter-features` action](xref:rachis-library-target#q2-action-fragment-insertion-filter-features).
+Phylogenetic diversity metrics need every feature in the feature table to be in the tree.
+The features that this step removes are written to a separate table, so you can check what was lost (in our test runs of this tutorial, it removed none).
 
 :::{describe-usage}
 filtered_table_5, sepp_removed_table = use.action(
@@ -926,7 +949,16 @@ use.action(
 :::
 ::::
 
-% CLAUDE: draft text for this section and prompt me to review. Pull from gut-to-soil, and as with all of the text you're drafting here, keep it concise and refer readers to gut-to-soil for the full discussion (we continue to recommend that as the starting point tutorial).
+Next we'll compute alpha and beta diversity metrics.
+Alpha diversity metrics describe the diversity within each sample (for example, the number of features observed in it), and beta diversity metrics describe how different each pair of samples is.
+We'll compute qualitative metrics, which consider only whether each feature is present in a sample, and quantitative metrics, which also consider each feature's abundance.
+We'll also compute both identity-based metrics, which treat all features as equally distinct, and relatedness-based (here, phylogenetic) metrics, which use the tree that we just built.
+The gut-to-soil tutorial's [alpha and beta diversity background](https://gut-to-soil-tutorial.readthedocs.io/en/latest/gut-to-soil-16s-tutorial/#alpha-and-beta-diversity-analysis-background) presents these categories, and illustrates the metrics that we'll compute here.
+
+Because diversity metrics are sensitive to differences in sequencing depth across samples, we compute them on feature tables in which every sample has been evenly sampled to the same depth (the even sampling depth discussed in the previous section).
+Resampling the table once (rarefying) makes the results depend on that one random subsample, and leaves out much of the data that was sequenced.
+We'll instead use rarefaction: the [q2-boots plugin](xref:rachis-library-target#q2-plugin-boots) [@10.12688/f1000research.156295.1] rarefies the feature table `n` times, computes each diversity metric on each of the rarefied tables, and then averages the `n` results for each metric (by default, using the median alpha diversity value of each sample and the medoid distance matrix).
+The gut-to-soil tutorial discusses rarefying and rarefaction in more detail in its [section on even sampling](https://gut-to-soil-tutorial.readthedocs.io/en/latest/gut-to-soil-16s-tutorial/#even-sampling), and choosing a sampling depth in its section on [selecting an even sampling depth](xref:gut-to-soil-target#gut-to-soil-tutorial:selecting-an-even-sampling-depth).
 
 #### Rarefaction-based diversity metrics
 
@@ -935,7 +967,9 @@ It additionally requires that you provide the sampling depth that this analysis 
 Determining what value to provide for this parameter is often one of the most confusing steps of an analysis for users, and we therefore have devoted time to discussing this in the lectures and in the previous section.
 In the interest of retaining as many of the samples as possible, we'll set our sampling depth to 10,000 for this analysis.
 
-% CLAUDE, note why we're using n=3 here and that in general we recommend 100 or 1000.
+We'll also set `n`, the number of times the feature table is rarefied, to 3, and sample without replacement (`replacement=False`), which is what makes this rarefaction rather than bootstrapping.
+We use `n=3` here only to keep this tutorial's run time and the size of its results small.
+In practice we recommend `n=100` or `n=1000`, keeping in mind that run time increases linearly with `n`.
 
 :::{describe-usage}
 core_metrics_results = use.action(
@@ -974,12 +1008,65 @@ As you can see, this command generates many outputs including both QIIME 2 artif
 Most of the outputs are data that we'll subsequently explore, but you can take a look at the visualizations that are generated now.
 These is a single scatterplot generated which contains all alpha and beta diversity metric values, with beta diversity distance matrices having been passed through PCoA ordination.
 
-% CLAUDE: draft text here to prompt comparing different beta diversity metrics by looking at their PCoA values, comparing across the different metrics. Also, plot PCoA by weeks since HCT and FMT (`week-relative-to-hct`, `week-relative-to-fmt` - what we cut from the Emperor section).
+Open `core-metrics-scatter-plot.qzv`.
+Its *xField* and *yField* drop-downs list the first three PCoA axes of each beta diversity metric (each labeled with the percentage of the variation in the distances that it explains), each alpha diversity metric, and the numeric columns of the sample metadata, and its *colorBy* drop-down lists the metadata columns that you can color the samples by.
+
+:::{exercise}
+:label: cit-compare-beta-metrics
+
+Compare the beta diversity metrics with one another by plotting one metric's PCoA axis against another's.
+For example, plot unweighted UniFrac Axis 1 against Jaccard Axis 1 (both qualitative metrics), and weighted UniFrac Axis 1 against Bray-Curtis Axis 1 and then against Bray-Curtis Axis 2 (all quantitative metrics).
+If two axes capture the same pattern in the data, the samples will fall close to a line (the sign of a PCoA axis is arbitrary, so the line can slope either way).
+Which metrics agree most closely?
+
+Then plot unweighted UniFrac Axis 1 against `faith_pd`.
+What do you notice?
+:::
+
+:::{solution} cit-compare-beta-metrics
+:class: dropdown
+
+Unweighted UniFrac Axis 1 and Jaccard Axis 1 agree very closely (in our test run of this tutorial, their Spearman correlation was 0.93): both are qualitative metrics, and their main axes capture the same pattern.
+The quantitative metrics agree less closely, and the pattern that one of them shows on its first axis can appear on another axis of a different metric: weighted UniFrac Axis 1 was more closely related to Bray-Curtis Axis 2 (0.78) than to Bray-Curtis Axis 1.
+
+Unweighted UniFrac Axis 1 is also very closely related to Faith's Phylogenetic Diversity (-0.92 in our test run): the main difference between these samples in unweighted UniFrac is how much phylogenetic diversity they contain.
+:::
+
+Next, add time to the plot.
+Plot `week-relative-to-hct` on the x-axis and unweighted UniFrac Axis 1 on the y-axis, and color the samples by `autoFmtGroup`.
+Then do the same with `week-relative-to-fmt` on the x-axis.
+
+:::{exercise}
+:label: cit-pcoa-over-time
+
+How do the samples move along unweighted UniFrac Axis 1 in the weeks before and after the transplant (HCT)?
+Is there a similar pattern in the weeks before and after the FMT?
+:::
+
+:::{solution} cit-pcoa-over-time
+:class: dropdown
+
+The samples collected before the HCT (weeks -2 and -1) lie toward one end of unweighted UniFrac Axis 1, and in the first three weeks after the HCT the samples move toward the other end, in both the control and the treatment groups.
+Because this axis is closely related to Faith's Phylogenetic Diversity (see [](#cit-compare-beta-metrics)), this suggests a loss of phylogenetic diversity following the transplant.
+In our test run, the treatment group's samples had moved further back toward their pre-transplant positions by weeks 5 and 6 than the control group's had, but a plot like this can't tell us whether that difference is meaningful; in the next section, we'll use a statistical model to test a related question about alpha diversity.
+
+Plotted against `week-relative-to-fmt`, there's no clear pattern: the HCT, rather than the FMT, appears to be the main event in these samples' time courses.
+:::
 
 ::::{admonition} How does phylogenetic diversity compare to other relatedness-based diversity assessments?
 :class: dropdown
 
-% CLAUDE: pull text from gut-to-soil on why this method is interesting as well. Also note that again we're using n=3 but recommend 100 or 1000 in practice.
+Phylogenetic trees aren't the only way to integrate the relatedness of features in diversity metrics.
+The [q2-kmerizer plugin](xref:rachis-library-target#q2-plugin-kmerizer) [@10.1128/msystems.01550-24] instead decomposes each ASV sequence into its constituent length-k words, or kmers, and uses those kmers as the features of the table, each counted as many times as the ASVs that contain it were observed.
+Sequences that are more closely related share more kmers, so diversity metrics computed on this kmer table integrate the relatedness of the features.
+
+These approaches achieve the same goal in different ways: phylogenetic relationships are inferred from the data using a series of models (here, for aligning our sequences to a reference and placing them in a reference tree), while kmer-based relatedness is a directly measured property of the sequences, with a single free parameter, k.
+The phylogenetic tree, when correct, carries more information, but each step carries assumptions and errors can propagate forward into the diversity metrics.
+In practice, kmer-based diversity metrics appear to perform no worse than phylogeny-based ones [@10.1128/msystems.01550-24].
+The gut-to-soil tutorial uses the kmer-based approach for its diversity analysis, and [describes it in more detail](xref:gut-to-soil-target#gut-to-soil:kmer-based-diversity-analysis).
+
+Here we'll compute kmer-based diversity metrics with the q2-boots plugin's [`kmer-diversity` pipeline](xref:rachis-library-target#q2-action-boots-kmer-diversity), using the same feature table, sampling depth and number of iterations as `core-metrics` above.
+As there, we use `n=3` only to keep the tutorial's run time and the size of its results small, and we recommend `n=100` or `n=1000` in practice.
 
 :::{describe-usage}
 kmer_diversity_results = use.action(
@@ -996,7 +1083,15 @@ kmer_diversity_results = use.action(
 )
 :::
 
-% CLAUDE: prompt the reader to compare this scatter plot to the one created above. Then, tell them we're going to quantify the similar with Mantel and add a question and solution focused on determining if the results are significantly similar to each other.
+Open `kmer-diversity-scatter-plot.qzv` and compare it with the `core-metrics` scatter plot that you explored above.
+For example, plot kmer Jaccard Axis 1 against Axis 2 in this plot and unweighted UniFrac Axis 1 against Axis 2 in the other, coloring the samples by the same metadata column in both, and then do the same with kmer Bray-Curtis and weighted UniFrac.
+(This plot's Jaccard and Bray-Curtis axes were computed from the kmer table, so they differ from the Jaccard and Bray-Curtis axes in the `core-metrics` scatter plot, which were computed from the ASV table.)
+Do the samples have similar arrangements in the two plots?
+
+Comparing ordination plots by eye is subjective, so next we'll quantify how similar the kmer-based and phylogenetic distance matrices are with Mantel tests.
+A Mantel test computes the correlation between the distances in two distance matrices computed for the same samples, and tests whether that correlation is stronger than expected by chance by repeatedly permuting the samples in one of the matrices.
+We'll compare kmer Jaccard distances with unweighted UniFrac distances (both qualitative metrics), and kmer Bray-Curtis distances with weighted UniFrac distances (both quantitative metrics).
+We took the UniFrac distance matrices out of the `core-metrics` results earlier, so first we'll take the kmer distance matrices out of the `kmer-diversity` results.
 
 :::{describe-usage}
 kmer_jaccard_distance_matrix = use.get_artifact_collection_member(
@@ -1023,6 +1118,22 @@ use.action(
                     label1='weighted UniFrac', label2='kmer Bray-Curtis'),
     use.UsageOutputNames(visualization='mantel_weighted_unifrac_kmer_braycurtis'),
 )
+:::
+
+:::{exercise}
+:label: cit-mantel-tests
+
+Open the two Mantel test results.
+Are the kmer-based and phylogenetic distance matrices significantly correlated?
+How strong are the correlations?
+:::
+
+:::{solution} cit-mantel-tests
+:class: dropdown
+
+Yes: both tests have a p-value of 0.001, the smallest p-value possible with 999 permutations, and both correlations are strong (in our test run of this tutorial, Spearman's rho was 0.85 for both pairs of metrics).
+The kmer-based and phylogenetic metrics therefore describe very similar relationships among these samples.
+With hundreds of samples, a Mantel test can find even a weak correlation significant, so here the strength of the correlation (rho) is more informative than the p-value.
 :::
 ::::
 
@@ -1216,15 +1327,13 @@ use.action(
 
 #### Integrating ordination values in taxonomy barplots
 
-% CLAUDE: link to the use.rachis.org artifacts as metadata in here, and rewrite this section to integrate Faith PD and unweighted unifrac axes as metadata in a taxonomy barplot. Then prompt the user to sort by that in the barplot. prompt me to review the text.
-
-A useful feature of QIIME 2 is that you can integrate data that is per-sample as "metadata" in other visualizations.
-For example, alpha diversity values such as Faith's Phylogenetic Diversity, are computed on a per-sample basis and thus can be viewed or used as QIIME 2 sample metadata.
+A useful feature of QIIME 2 is that many kinds of artifacts can be [viewed as metadata](https://use.rachis.org/en/latest/how-to-guides/artifacts-as-metadata/), which lets you integrate per-sample results in other visualizations.
+For example, alpha diversity values such as Faith's Phylogenetic Diversity are computed on a per-sample basis, and thus can be viewed or used as QIIME 2 sample metadata.
 Since beta diversity metrics such as UniFrac are computed on pairs of samples, they're not as useful to view or use as metadata.
-However ordination values computed from distance matrices, for example a sample's PCoA or umap axis 1 and axis 2 values, are computed per sample and so can be viewed or used as metadata.
+However, ordination values computed from distance matrices, for example a sample's PCoA Axis 1 and Axis 2 values, are computed per sample and so can be viewed or used as metadata.
 
-In the next few steps, we'll integrate our unweighted UniFrac umap axis 1 values, and our Faith PD, evenness, and Shannon diversity values, as metadata in visualizations.
-This will provide a few different ways of interpreting these values.
+In the next few steps, we'll integrate our Faith PD, evenness, and Shannon diversity values, and the first three PCoA axes of our unweighted UniFrac distance matrix, as metadata in a taxonomy barplot.
+The PCoA results from `core-metrics` contain one axis for each sample, so we'll first compute a PCoA of the unweighted UniFrac distance matrix with only three axes, which keeps the number of new metadata columns manageable.
 
 :::{describe-usage}
 faith_pd_as_metadata = use.view_as_metadata('faith_pd_as_metadata', faith_pd_vector)
@@ -1276,10 +1385,25 @@ We therefore don't illustrate the use of these visualizations on this data.
 :::
 ::::
 
-We'll start by integrating these values as metadata in our ordination plots.
-We'll also customize these plots in another way: in addition to plotting the ordination axes, we'll add an explicit time axis to these plots.
-This is often useful for visualization patterns in ordination plots in time series studies.
+Open `taxa-bar-plots-2.qzv`, set the taxonomic level to genus (Level 6), and sort the samples by `faith_pd`.
+Then sort them by `Axis 1`, the first PCoA axis of unweighted UniFrac.
 
+:::{exercise}
+:label: cit-barplot-sorting
+
+How does the taxonomic composition of the samples with the lowest Faith's Phylogenetic Diversity differ from that of the samples with the highest?
+How does the order of the samples change when you sort them by unweighted UniFrac Axis 1 instead?
+:::
+
+:::{solution} cit-barplot-sorting
+:class: dropdown
+
+Most of the samples with the lowest Faith's PD are dominated by a single taxon, most often a member of the Enterococcaceae (which our classifier didn't assign to a genus) or *Streptococcus*.
+In our test run of this tutorial, 79% of the quarter of samples with the lowest Faith's PD had more than half of their sequences assigned to a single genus, compared with 19% of the quarter with the highest Faith's PD.
+The samples with the highest Faith's PD contain many more taxa, including members of the Lachnospiraceae (such as *Blautia_A*), *Bifidobacterium*, and the Bacteroidota.
+
+Sorting by unweighted UniFrac Axis 1 gives nearly the same order of samples, or its reverse (the sign of a PCoA axis is arbitrary), because this axis is closely related to Faith's PD (see [](#cit-compare-beta-metrics)).
+:::
 
 (cit-longitudinal)=
 ### Longitudinal microbiome analysis
@@ -1421,23 +1545,22 @@ This likely isn't something you're going to remember off-hand, and for this reas
 To review a QIIME 2 Result's data proveance, you can load it in rachis-view and click the provenance tab.
 From there, you can work backwards through the provenance graph to see each individual step that you ran to get you to that result, beginning with data import into QIIME 2.
 
-Without referring back to the earlier sections of the tutorial, but rather using only the information from the results that you've generated, list each feature table filtering step that we applied in order to get to our core-metrics ordination plot (CLAUDE - link to the section where that was created).
+Without referring back to the earlier sections of the tutorial, but rather using only the information from the results that you've generated, list each feature table filtering step that we applied in order to get to our [core-metrics ordination plot](#cit-core-metrics).
 :::
-
-% CLAUDE - are the q1 - q6 exercise/solution labels still relevant? Let's delete them if not.
 
 :::{solution} q6
 :class: dropdown
 
-% CLAUDE, review provenance and confirm this solution.
-
-We ran the following filtering steps in this tutorial:
+We ran the following filtering steps on the way to the `core-metrics` ordination plot:
 1. `qiime feature-table filter-samples` was applied to remove samples that were not assigned to an `autoFmtGroup`.
 2. `qiime feature-table filter-samples` was applied to remove samples that were collected outside the range of -10 through +70 days, relative to the nearest HCT event.
 3. `qiime feature-table filter-features` was applied to remove features that were present in fewer than two samples.
-4. `qiime taxa filter-table` was applied to remove features that were not assigned to a named phylum and sequences with annotations that included the word `Chloroplast` or `Mitochondria`.
+4. `qiime taxa filter-table` was applied to remove features that were not assigned to a phylum.
 5. `qiime feature-table filter-samples` was applied to remove samples that had a total frequency of fewer than 10,000 sequences.
-6. `qiime feature-table filter-features-conditionally` was applied to remove features that were not present in at least 1% abundance in at least 10% of the samples.
+6. `qiime fragment-insertion filter-features` was applied to remove features that could not be inserted into the reference phylogenetic tree.
+
+`qiime boots core-metrics` then rarefied the resulting feature table to 10,000 sequences per sample three times, which would also have removed any samples with fewer than 10,000 sequences (none were left after step 5).
+The `qiime feature-table filter-features-conditionally` step from the longitudinal analysis isn't in this plot's provenance, because it was applied to the genus table, which wasn't used to create this plot.
 
 That's a lot of filtering!
 Thankfully `rachis`'s data provenance tracking system keeps track of it all for us in case we forget.

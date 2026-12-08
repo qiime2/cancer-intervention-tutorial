@@ -858,7 +858,8 @@ sepp_refs_gg_13_8 = use.init_artifact_from_url(
 
 Next, insert our ASV sequences into the reference tree with the [`sepp` action](xref:rachis-library-target#q2-action-fragment-insertion-sepp), which aligns each sequence to the reference alignment and then places it in the reference tree.
 This is one of the slowest steps in this tutorial.
-The reference tree comes from Greengenes 13_8, while our taxonomic annotations came from GTDB; that's fine, because we use the tree only to measure how closely related our sequences are, not to name them.
+The reference tree comes from Greengenes 13_8, while our taxonomic annotations came from GTDB; that's ok, because we use the tree only to measure how closely related our sequences are, not to name them, but in general it would be preferable to use the same reference artifacts for all steps.
+(In [](kmer-diversity-comparison), we'll discuss an alternative relatedness-based approach for computing diversity metrics, if you don't have a reference tree that you're happy with.)
 
 :::{describe-usage}
 sepp_tree, sepp_placements = use.action(
@@ -964,7 +965,7 @@ The gut-to-soil tutorial discusses rarefying and rarefaction in more detail in i
 
 `core-metrics` requires your feature table, your rooted phylogenetic tree, and your sample metadata as input.
 It additionally requires that you provide the sampling depth that this analysis will be performed at.
-Determining what value to provide for this parameter is often one of the most confusing steps of an analysis for users, and we therefore have devoted time to discussing this in the lectures and in the previous section.
+Determining what value to provide for this parameter is often one of the most confusing steps of an analysis for users, and we therefore have devoted time to discussing this in the videos and in the previous section.
 In the interest of retaining as many of the samples as possible, we'll set our sampling depth to 10,000 for this analysis.
 
 We'll also set `n`, the number of times the feature table is rarefied, to 3, and sample without replacement (`replacement=False`), which is what makes this rarefaction rather than bootstrapping.
@@ -1050,9 +1051,12 @@ The samples collected before the HCT (weeks -2 and -1) lie toward one end of unw
 Because this axis is closely related to Faith's Phylogenetic Diversity (see [](#cit-compare-beta-metrics)), this suggests a loss of phylogenetic diversity following the transplant.
 In our test run, the treatment group's samples had moved further back toward their pre-transplant positions by weeks 5 and 6 than the control group's had, but a plot like this can't tell us whether that difference is meaningful; in the next section, we'll use a statistical model to test a related question about alpha diversity.
 
-Plotted against `week-relative-to-fmt`, there's no clear pattern: the HCT, rather than the FMT, appears to be the main event in these samples' time courses.
+Plotted against `week-relative-to-fmt`, there's no clear pattern: the HCT, rather than the FMT, appears to be the main event in these samples' time courses, but more investigation is needed here.
+When tracking microbiomes across time in different subjects, it's important to integrate information on which subject each sample is derived from to identify patterns and avoid violating assumptions of indepence in statistical tests.
+The [q2-FMT plugin](CLAUDE add link and DOI) [] is designed specifically for tracking microbiome engraftment following FMT, and the [q2-longitudinal plugin](CLAUDE add link and DOI), which we'll use here shortly, helps us track change over time on a per-subject basis.
 :::
 
+(kmer-diversity-comparison)=
 ::::{admonition} How does phylogenetic diversity compare to other relatedness-based diversity assessments?
 :class: dropdown
 
@@ -1392,17 +1396,17 @@ Then sort them by `Axis 1`, the first PCoA axis of unweighted UniFrac.
 :label: cit-barplot-sorting
 
 How does the taxonomic composition of the samples with the lowest Faith's Phylogenetic Diversity differ from that of the samples with the highest?
-How does the order of the samples change when you sort them by unweighted UniFrac Axis 1 instead?
+When sorting by unweighted UniFrac Axis 2 (remember that [Axis 1 is strongly associated with Faith's Phylogenetic Diversity](#cit-compare-beta-metrics)), what genera seem to dominate for the lowest PCoA Axis 2 values?
+What genera dominate the highest PCoA values?
+This is one way to explore the taxonomic differences that drive your ordination results.
 :::
 
 :::{solution} cit-barplot-sorting
 :class: dropdown
 
 Most of the samples with the lowest Faith's PD are dominated by a single taxon, most often a member of the Enterococcaceae (which our classifier didn't assign to a genus) or *Streptococcus*.
-In our test run of this tutorial, 79% of the quarter of samples with the lowest Faith's PD had more than half of their sequences assigned to a single genus, compared with 19% of the quarter with the highest Faith's PD.
-The samples with the highest Faith's PD contain many more taxa, including members of the Lachnospiraceae (such as *Blautia_A*), *Bifidobacterium*, and the Bacteroidota.
 
-Sorting by unweighted UniFrac Axis 1 gives nearly the same order of samples, or its reverse (the sign of a PCoA axis is arbitrary), because this axis is closely related to Faith's PD (see [](#cit-compare-beta-metrics)).
+%CLAUDE - provide some text in response to my modified question here.
 :::
 
 (cit-longitudinal)=

@@ -40,6 +40,9 @@ make html
 `make preview` renders the usage examples without running them, and `make fast-preview` skips them entirely and is the quickest way to check the text.
 `make clean` removes the built site and the results of the usage examples.
 
+`make html` also runs `add_plausible.py` on the build output, before the data are copied in: it adds the snippet for the Plausible site `cancer-intervention-tutorial.readthedocs.io` at https://stats.rachis.org to every page, because the book theme's `analytics_plausible` option can't add the inline `plausible.init()` call that the tracker needs.
+The tracker ignores visits from `localhost`, so local builds record nothing; remove the script and its line in the `Makefile` once the theme can add the snippet itself.
+
 ### Serve the book locally
 
 ```shell

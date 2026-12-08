@@ -14,11 +14,11 @@
 
 The Cancer Intervention Tutorial (CIT) was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.
 It was subsequently released with [corresponding video content](https://youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt) on the [QIIME 2 YouTube channel](https://youtube.com/qiime2).
-The written content here has continued to evolve with our evolving understanding of best practices for data analysis, and presents use of the latest version of QIIME 2.
-The videos have not been regenerated, and therefore present the most recent version of QIIME 2 at the time of their recording, which was 2022.2.
+The written content here has continued to evolve with our evolving understanding of best practices for data analysis, and presents use of the latest version of [QIIME 2](https://qiime2.org).
+The videos have not been regenerated, and therefore present the most recent version of [QIIME 2](xref:rachis-glossary-target#term-qiime-2) at the time of their recording, which was 2022.2.
 This means that for some content, the video and written content may have diverged.
 We generally recommend use of the latest version of QIIME 2 as we're constantly working to improve it, so the written content here should take precedence over the video content.
-But, you'll find that in general there have not be a lot of breaking changes so the commands still align quite well between the two.
+But, you'll find that in general there have not be a lot of [breaking changes](xref:rachis-glossary-target#term-breaking-change) so the commands still align quite well between the two.
 
 This tutorial is intended to be read like a book, from beginning to end.
 
@@ -96,7 +96,7 @@ These are presented in priority order.
 #### Access the study metadata
 
 Here we'll begin our work with QIIME 2 and the tutorial data.
-We'll start by downloading the metadata, generating a summary of it, and exploring that summary.
+We'll start by downloading the [metadata](xref:rachis-glossary-target#term-metadata), generating a summary of it, and exploring that summary.
 
 First, download the metadata.
 
@@ -221,7 +221,7 @@ sample_metadata = use.init_metadata('sample_metadata', fmt_metadata_factory)
 
 Next, we'll get a view of the study metadata as QIIME 2 sees it.
 This will allow you to assess whether the metadata that QIIME 2 is using is as you expect.
-You can do this using the `tabulate` action in QIIME 2's `q2-metadata` plugin as follows.
+You can do this using the `tabulate` [action](xref:rachis-glossary-target#term-action) in QIIME 2's `q2-metadata` [plugin](xref:rachis-glossary-target#term-plugin) as follows.
 
 :::{describe-usage}
 use.action(
@@ -242,11 +242,11 @@ use.action(
 :::
 ::::
 
-In this section of the tutorial, we'll import raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 artifact.
+In this section of the tutorial, we'll [import](xref:rachis-glossary-target#term-import) raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 [artifact](xref:rachis-glossary-target#term-artifact).
 
 :::{tip}
 The sequence data imported here are in the Casava 1.8 demultiplexed format, which is one of several forms that demultiplexed sequence data can be delivered in.
-For importing your own demultiplexed paired-end data, we generally recommend a fastq manifest file, which maps each sample identifier to the file paths of its forward and reverse reads.
+For importing your own demultiplexed paired-end data, we generally recommend a fastq manifest file, which maps each [sample identifier](xref:rachis-glossary-target#term-sample-identifier) to the file paths of its forward and reverse reads.
 You can ask your sequencing center to provide a fastq manifest file for your sequencing data, which should be easy for them to generate based on the [file specification](https://docs.qiime2.org/en/latest/how-to-guides/how-to-import/#import-fastq-manifest); if they're not able to do this, you can use a tool like [fq-manifestor](https://forum.qiime2.org/t/fq-manifestor-a-web-app-for-generating-fastq-manifest-files/34114) to generate one.
 :::
 
@@ -375,7 +375,7 @@ use.action(
 
 #### Generating and reviewing summaries of the feature table and feature data
 
-The next two outputs of DADA2 will form the basis of the majority of the microbiome analyses that you'll run, in connection with your sample metadata.
+The next two outputs of DADA2 will form the basis of the majority of the microbiome analyses that you'll run, in connection with your [sample metadata](xref:rachis-glossary-target#term-sample-metadata).
 This is the feature table and feature data.
 The feature table describes which amplicon sequence variants (ASVs) were observed in which samples, and how many times each ASV was observed in each sample.
 The feature data in this case is the sequence that defines each ASV.
@@ -694,8 +694,8 @@ taxonomy, = use.action(
 
 Finally, generate a human-readable summary of the taxonomic annotations.
 We'll do this by adding them to a `tabulate-seqs` summary of our sequences, like the one we generated for the full sequence data, together with each feature's frequency and the number of samples it was observed in, which come from the feature table summary in the solution to [](#q3) (so be sure you've run that command).
-In this command, we provide a label for the `taxonomy.qza` input, which labels the reference database in the resulting visualization's column header.
-This is possible because this input is defined as a Collection, so we could provide multiple `FeatureData[Taxonomy]` artifacts as input to this step (for example, to compare taxonomic annotations obtained with different classifiers).
+In this command, we provide a label for the `taxonomy.qza` input, which labels the reference database in the resulting [visualization](xref:rachis-glossary-target#term-visualization)'s column header.
+This is possible because this input is defined as a [Collection](xref:rachis-glossary-target#term-collection), so we could provide multiple `FeatureData[Taxonomy]` artifacts as input to this step (for example, to compare taxonomic annotations obtained with different classifiers).
 
 :::{describe-usage}
 filtered_table_2_feature_frequencies_md = use.view_as_metadata(
@@ -892,7 +892,7 @@ filtered_table_5, sepp_removed_table = use.action(
 :::
 ::::
 
-As we begin performing more analyses of the samples in our feature table, an important parameter that needs to be define is the even sampling (i.e. rarefaction) depth that diversity metrics need to be computed at.
+As we begin performing more analyses of the samples in our feature table, an important parameter that needs to be define is the even sampling (i.e. [rarefaction](xref:rachis-glossary-target#term-rarefaction)) depth that diversity metrics need to be computed at.
 Because most diversity metrics are sensitive to different sampling depths across different samples, it is common to randomly subsample the counts from each sample to a specific value.
 For example, if you define your sampling depth as 500 sequences per sample, the counts in each sample will be subsampled without replacement so that each sample in the resulting table has a total count of 500.
 If the total count for any sample(s) are smaller than this value, those samples will be dropped from the downstream analyses.
@@ -916,7 +916,7 @@ use.action(
 
 #### Alpha rarefaction plots
 
-After choosing an even sampling depth, it's also helpful to see if your diversity metrics appear to have stabilizes at that depth of coverage.
+After choosing an [even sampling depth](xref:rachis-glossary-target#term-even-sampling-depth), it's also helpful to see if your diversity metrics appear to have stabilizes at that depth of coverage.
 You can do this for alpha diversity using an alpha rarefaction plot.
 
 :::{describe-usage}
@@ -955,7 +955,7 @@ We'll compute qualitative metrics, which consider only whether each feature is p
 We'll also compute both identity-based metrics, which treat all features as equally distinct, and relatedness-based (here, phylogenetic) metrics, which use the tree that we just built.
 The gut-to-soil tutorial's [alpha and beta diversity background](https://gut-to-soil-tutorial.readthedocs.io/en/latest/gut-to-soil-16s-tutorial/#alpha-and-beta-diversity-analysis-background) presents these categories, and illustrates the metrics that we'll compute here.
 
-Because diversity metrics are sensitive to differences in sequencing depth across samples, we compute them on feature tables in which every sample has been evenly sampled to the same depth (the even sampling depth discussed in the previous section).
+Because diversity metrics are sensitive to differences in [sequencing depth](xref:rachis-glossary-target#term-sequencing-depth) across samples, we compute them on feature tables in which every sample has been evenly sampled to the same depth (the even sampling depth discussed in the previous section).
 Resampling the table once (rarefying) makes the results depend on that one random subsample, and leaves out much of the data that was sequenced.
 We'll instead use rarefaction: the [q2-boots plugin](xref:rachis-library-target#q2-plugin-boots) [@10.12688/f1000research.156295.1] rarefies the feature table `n` times, computes each diversity metric on each of the rarefied tables, and then averages the `n` results for each metric (by default, using the median alpha diversity value of each sample and the medoid distance matrix).
 The gut-to-soil tutorial discusses rarefying and rarefaction in more detail in its [section on even sampling](https://gut-to-soil-tutorial.readthedocs.io/en/latest/gut-to-soil-16s-tutorial/#even-sampling), and choosing a sampling depth in its section on [selecting an even sampling depth](xref:gut-to-soil-target#gut-to-soil-tutorial:selecting-an-even-sampling-depth).
@@ -1496,7 +1496,7 @@ use.action(
 
 #### Feature volatility
 
-The last plots we'll generate in this section will come from a QIIME 2 pipeline called `feature-volatility`.
+The last plots we'll generate in this section will come from a QIIME 2 [pipeline](xref:rachis-glossary-target#term-pipeline) called `feature-volatility`.
 These use supervised regression to identify features that are most associated with changes over time, and add plotting of those features to a volatility control chart.
 
 Again, we'll generate the same plots but using two different time variables on the x-axes.
@@ -1540,9 +1540,9 @@ use.action(
 
 We're now getting close to the end of our analysis.
 Over the course of the tutorial we've applied multiple filtering steps to our feature table, and if we were writing this work up for publication it would be essential to accurately describe the filtering steps that we applied, the order in which we applied them, and the parameters that were used for each filter (among many other things).
-This likely isn't something you're going to remember off-hand, and for this reason QIIME 2 automatically documents all analysis steps through its data provenance tracking system.
+This likely isn't something you're going to remember off-hand, and for this reason QIIME 2 automatically documents all analysis steps through its [data provenance](xref:rachis-glossary-target#term-data-provenance) tracking system.
 
-To review a QIIME 2 Result's data proveance, you can load it in rachis-view and click the provenance tab.
+To review a QIIME 2 [Result](xref:rachis-glossary-target#term-result)'s data proveance, you can load it in [rachis-view](xref:rachis-glossary-target#term-rachis-view) and click the provenance tab.
 From there, you can work backwards through the provenance graph to see each individual step that you ran to get you to that result, beginning with data import into QIIME 2.
 
 Without referring back to the earlier sections of the tutorial, but rather using only the information from the results that you've generated, list each feature table filtering step that we applied in order to get to our [core-metrics ordination plot](#cit-core-metrics).
@@ -1563,7 +1563,7 @@ We ran the following filtering steps on the way to the `core-metrics` ordination
 The `qiime feature-table filter-features-conditionally` step from the longitudinal analysis isn't in this plot's provenance, because it was applied to the genus table, which wasn't used to create this plot.
 
 That's a lot of filtering!
-Thankfully `rachis`'s data provenance tracking system keeps track of it all for us in case we forget.
+Thankfully [`rachis`](https://rachis.org)'s data provenance tracking system keeps track of it all for us in case we forget.
 :::
 
 (cit-acknowledgments)=

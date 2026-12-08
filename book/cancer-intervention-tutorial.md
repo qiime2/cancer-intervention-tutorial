@@ -13,18 +13,21 @@
 ::::
 
 The Cancer Intervention Tutorial (CIT) was originally developed for the 2022 NIH Foundation for Advanced Education in the Sciences Microbiome Bioinformatics with QIIME 2 workshop, taught online January 31 - February 4, 2022.
-It is now being publicly released with [corresponding video content](https://youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt) on the [QIIME 2 YouTube channel](https://youtube.com/qiime2).
+It was subsequently released with [corresponding video content](https://youtube.com/playlist?list=PLbVDKwGpb3XmvnTrU40zHRT7NZWWVNUpt) on the [QIIME 2 YouTube channel](https://youtube.com/qiime2).
+The written content here has continued to evolve with our evolving understanding of best practices for data analysis, and presents use of the latest version of QIIME 2.
+The videos have not been regenerated, and therefore present the most recent version of QIIME 2 at the time of their recording, which was 2022.2.
+This means that for some content, the video and written content may have diverged.
+We generally recommend use of the latest version of QIIME 2 as we're constantly working to improve it, so the written content here should take precedence over the video content.
+But, you'll find that in general there have not be a lot of breaking changes so the commands still align quite well between the two.
 
 This tutorial is intended to be read like a book, from beginning to end.
-
-% TODO(@gregcaporaso): the videos show QIIME 2 2022.2 and the Galaxy interface, so a note that their commands and screens differ from the text may be wanted here.
 
 This tutorial assumes two things:
  * First, that you've read [Getting Started with QIIME 2](https://docs.qiime2.org/en/stable/explanations/getting-started/).
    This will help you understand some of the informatics-y jargon used here.
    Also, see [the project glossary](https://news.rachis.org/en/latest/glossary/) for help with our jargon.
  * And second, that you have a working installation of QIIME 2 (learn how to install QIIME 2 at https://install.qiime2.org).
-   If you'd rather not install QIIME 2 before reading this document, all outputs that will be generated are linked from this document - so, the QIIME 2 installation is optional, but the tutorial is written assuming that you're running each command (including those in the Exercises) as they are presented.
+   If you'd rather not install QIIME 2 before reading this document, all outputs that will be generated are linked from this document - so, the QIIME 2 installation is optional, but the tutorial is written assuming that you're running each command (including any in the Exercises) as they are presented.
 
 (cit-study-background)=
 :::::{dropdown} The data used in this tutorial
@@ -42,8 +45,7 @@ Our analyses will primarily focus on the samples collected for [_Reconstitution 
 
 :::{admonition} Jargon: feature table, feature data
 :class: jargon
-If terms like *feature table* and *feature data* aren't clear right now, don't worry!
-They will be clear by the end of the week.
+If terms like *feature table* and *feature data* aren't clear right now, the gut-to-soil tutorial may be a better initial entry point as those terms are defined there and illustrated with simplified figures.
 :::
 
 This tutorial is split into two parts:
@@ -52,12 +54,12 @@ This tutorial is split into two parts:
 2. **The downstream tutorial** begins with a feature table and feature data and constitutes the analysis and interpretation of that information.
    We'll spend the majority of the week on the **downstream** tutorial.
 
-The two parts of this tutorial are both dervived from the same data set {cite:t}`liao-data-2021`.
+The two parts of this tutorial are both derived from the same data set {cite:t}`liao-data-2021`.
 The **upstream** tutorial uses a relatively small number of samples (n=41) and is designed to allow us to work through the most computationally expensive steps of the analysis quickly, so you can get experience running these steps.
 By working with fewer samples, these steps can be run in just a few minutes.
 
 The **downstream** tutorial uses the complete feature table and feature data published in FigShare by {cite:t}`liao-data-2021`.
-Since that data set contains many more samples (n=12,546) and over 550,000,000 sequences, it would be possible very time-consumming to run the **upstream** steps on this data interactively.
+Since that data set contains many more samples (n=12,546) and over 550,000,000 sequences, it would be very time-consuming to run the **upstream** steps on this data interactively.
 We will show how to load that data in QIIME 2, and do some filtering of the full data to focus our work on specific samples of interest.
 In our case, we'll work with the {cite:t}`taur-autofmt-2018` samples.
 However, the full dataset will be available for you to filter in other ways, and to experiment with on your own.
@@ -73,10 +75,8 @@ These are presented in priority order.
 
 1. [_Reconstitution of the gut microbiota of antibiotic-treated patients by autologous fecal microbiota transplant_](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC6468978/) ({cite:t}`taur-autofmt-2018`)
 1. [_Compilation of longitudinal microbiota data and hospitalome from hematopoietic cell transplantation patients_](https://www.nature.com/articles/s41597-021-00860-8) ({cite:t}`liao-data-2021`)
-1. [_Reproducible, interactive, scalable and extensible microbiome data science using QIIME 2_](https://doi.org/10.1038/s41587-019-0209-9) ({cite:t}`bolyen-qiime2-2019`)
-1. [_q2-longitudinal: Longitudinal and Paired-Sample Analyses of Microbiome Data_](http://dx.doi.org/10.1128/mSystems.00219-18) ({cite:t}`bokulich-q2long-2018`)
 1. [Getting started with QIIME 2](https://docs.qiime2.org/en/stable/explanations/getting-started/)
-1. [_Experiences and lessons learned from two virtual, hands-on microbiome bioinformatics workshops_](https://doi.org/10.1371/journal.pcbi.1009056) ({cite:t}`dillon-workshops-2021`)
+1. [_q2-longitudinal: Longitudinal and Paired-Sample Analyses of Microbiome Data_](http://dx.doi.org/10.1128/mSystems.00219-18) ({cite:t}`bokulich-q2long-2018`)
 
 ::::
 
@@ -95,7 +95,7 @@ These are presented in priority order.
 
 #### Access the study metadata
 
-In this chapter we'll begin our work with QIIME 2 and the tutorial data.
+Here we'll begin our work with QIIME 2 and the tutorial data.
 We'll start by downloading the metadata, generating a summary of it, and exploring that summary.
 
 First, download the metadata.
@@ -243,6 +243,8 @@ use.action(
 ::::
 
 In this section of the tutorial, we'll import raw fastq data that is already demultiplexed (i.e., separated into per-sample fastq files) into a QIIME 2 artifact.
+
+% CLAUDE: add a tip admonition here pointing to fq-manifestor-web, with the same content as we have in the gut-to-soil tutorial on this.
 
 #### Importing
 
@@ -410,7 +412,7 @@ The samples that we worked with in this tutorial are a small subset of what we'l
 ::::
 
 We'll next obtain a much larger feature table representing all of the samples included in the ({cite}`liao-data-2021`) dataset.
-These would take too much time to denoise in this course, so we'll start with the feature table, sequences, and metadata provided by the authors and filter to samples that we'll use for our analyses.
+These would take too much time to denoise for a tutorial, so we'll start with the feature table, sequences, and metadata provided by the authors and filter to samples that we'll use for our analyses.
 If you'd like to perform other experiments with this feature table, you can do that using the full feature table or a subset that you define by filtering.
 
 #### Access the data
@@ -510,6 +512,8 @@ We'll now begin a series of filtering steps applied to both the feature table an
 First, we'll remove samples that are not part of the autoFMT study from the feature table.
 We identify these samples using the metadata.
 Specifically, this step filters samples that do not contain a value in the autoFmtGroup column in the metadata.
+
+% CLAUDE: Mention the where clause and a brief description of it (1-2 sentences, geared toward a biologist, not an informatician). Link to the glossary.
 
 :::{describe-usage}
 autofmt_table, = use.action(
@@ -624,16 +628,15 @@ filtered_sequences_1, = use.action(
 :::
 ::::
 
-In this chapter we'll perform annotation of the features that were observed in this study by performing taxonomic classification of the sequences.
+In this section we'll perform annotation of the features that were observed in this study by performing taxonomic classification of the sequences.
 This allows us to assess what organisms are represented by the ASV sequences that we observed in this study.
 
-#### Taxonomy assignment
+#### Taxonomic labeling of ASVs
 
-We'll start with taxonomic classification.
-% The classifier text from here through the paragraph on choosing a classifier for your own work is taken from the gut-to-soil tutorial, replacing this tutorial's pre-trained Greengenes 13-8 classifier (which won't load with the current scikit-learn) and the two margin tips about training your own classifiers and environment-aware classifiers.
-The taxonomic classifier used here is trained on reference sequences and taxonomy from GTDB version 202.0, which is an old version of the GTDB reference database [@10.1093/nar/gkab776].
+We'll start with taxonomic annotation of our ASV sequences.
+The classifier used here is trained on reference sequences and taxonomy from GTDB version 202.0, which is an old version of the GTDB reference database [@10.1093/nar/gkab776].
 We use it here because the reference data is relatively small, enabling classifier training and application to run on most modern computers.
-For comparison, GTDB version 202.0 contains 32,884 sequences (31,319 Bacteria + 1,565 Archaea) while GTDB version 232.0 (the most recent version, as of this writing on 2 October 2026) contains 93,770 sequences (88,481 Bacteria + 5,289 Archaea).
+For comparison, GTDB version 202.0 contains 32,884 sequences (31,319 Bacteria + 1,565 Archaea) while GTDB version 232.0 (the most recent version, as of this writing on 8 December 2026) contains 93,770 sequences (88,481 Bacteria + 5,289 Archaea).
 
 Training a taxonomy classifier can be a slow and memory-intensive step, and this is one of the slower steps in this tutorial.
 
@@ -675,7 +678,7 @@ You can discover pre-trained classifiers, including classifiers for the most rec
 If you don't find a classifier that will work for you there, you may be able to [find one on the Forum](https://forum.qiime2.org/tag/taxonomy) or you can [train your own](https://github.com/bokulich-lab/RESCRIPt).
 If you do plan to train your own, we recommend the use of environment-weighted classifiers {cite:p}`kaehler-clawback-2019`, also available from the [rachis-library](https://library.rachis.org).
 
-Next, use that classifier to assign taxonomic information to the ASV sequences.
+Next, use that classifier to assign taxonomic labels to the ASV sequences.
 
 :::{describe-usage}
 taxonomy, = use.action(
@@ -686,6 +689,8 @@ taxonomy, = use.action(
 :::
 
 Finally, generate a human-readable summary of the taxonomic annotations.
+
+% CLAUDE: update this to use feature-table tabulate-seqs, mirroring how we do this in gut-to-soil. Include the relevant output artifact from feature-table summarize and label the taxonomy column header as we do in that tutorial.
 
 :::{describe-usage}
 taxonomy_as_md = use.view_as_metadata('taxonomy_as_md', taxonomy)
@@ -702,7 +707,7 @@ use.action(
 ::::{margin}
 :::{note}
 If you need to filter human genome reads from your sequence data, for example before depositing sequences into a public repository, you should use a filter that specifically detects and removes human reads.
-This can be acheived in QIIME 2 using the [`q2-quality-control` plugin's `exclude-seqs` action](xref:rachis-library-target#q2-action-quality-control-exclude-seqs).
+This can be acheived in QIIME 2 using the [`q2-quality-control` plugin's `filter-reads-human-pangenome` action](xref:rachis-library-target#q2-action-quality-control-filter-reads-human-pangenome).
 :::
 
 :::{tip}
@@ -716,12 +721,10 @@ Taxonomic annotations provide useful information that can also be used in qualit
 A common step in 16S analysis is to remove sequences from an analysis that aren't assigned to a phylum.
 In a human microbiome study such as this, these may for example represent reads of human genome sequence that were unintentionally sequences.
 
-% TODO(@gregcaporaso): GTDB doesn't annotate chloroplasts or mitochondria (and doesn't use `p__;`), so since 2026-12-04 the filter only keeps features assigned to a phylum; the last sentence of the next paragraph still describes the organelle exclusion. Mention that, and link the forum tutorial "using multiple taxonomy classifiers, for comparison or in filtering workflows": https://forum.qiime2.org/t/using-multiple-taxonomy-classifiers-for-comparison-or-in-filtering-workflows/34349
-
 This filtering can be applied as follows by providing the feature table and the taxonomic annotations that were just created.
 The `include` parameter here specifies that an annotation must contain the text `p__`, which in the GTDB taxonomy is the prefix for all phylum-level taxonomy assignments.
 Taxonomic labels that don't contain `p__` therefore were maximally assigned to the domain (i.e., kingdom) level.
-This will also remove features that are annotated with `p__;` (which means that no named phylum was assigned to the feature), as well as annotations containing `Chloroplast` or `Mitochondria` (i.e., organelle 16S sequences).
+If you're interested in filtering `Chloroplast` or `Mitochondria` (i.e., organelle 16S sequences) from your data, see [this QIIME 2 Forum post](https://forum.qiime2.org/t/using-multiple-taxonomy-classifiers-for-comparison-or-in-filtering-workflows/34349).
 
 :::{describe-usage}
 filtered_table_3, = use.action(
@@ -799,14 +802,6 @@ use.action(
 
 #### Generate taxonomic composition barplots
 
-% TODO(@gregcaporaso): q2-krona is not on library.rachis.org (the old library link is 404); its source is https://github.com/kaanb93/q2-krona, last updated 2024-03.
-::::{margin}
-:::{tip}
-A third party plugin, [available on the QIIME 2 Library](https://library.qiime2.org/plugins/q2-krona/39/), allows users to generated multi-taxonomic-level Krona plots {cite:p}`ondov-krona-2011` using QIIME 2.
-These are very useful for generating interactive microbiome composition summaries on a per-sample basis.
-:::
-::::
-
 We'll now get one of our first views of our microbiome sample compositions using a taxonomic barplot.
 This can be generated with the following command.
 
@@ -829,27 +824,13 @@ use.action(
 :::
 ::::
 
-% TODO(@gregcaporaso): the text in this section describes de novo tree building with align-to-tree-mafft-fasttree (and its heading says "Aligning sequences"); since 2026-12-04 the commands insert the sequences into a reference tree with SEPP (fragment-insertion sepp against sepp-refs-gg-13-8), then remove any features SEPP couldn't place (fragment-insertion filter-features, which removed none in the test builds).
-% gut-to-soil's paragraph on the ways to build trees ("QIIME 2 offers a few ways to build phylogenetic trees ...") covers the reference-based approach.
+In this section we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
 
-In this chapter we'll continue our efforts to annotate the features we observed in this study, this time by building a phylogenetic tree from the seqeunces.
-This will provide information that we'll use later to approximately quantify the evolutionary relationships between the feature sequences that we observed.
+% CLAUDE: draft the text for this section, pulling content from gut-to-soil. Also refer readers there to learn about relatedness-based diversity metrics, and other topics.
 
 #### Aligning sequences and building a phylogenetic tree
 
-We'll build a phylogenetic tree from our ASV sequences using the `q2-phylogeny` plugin's `align_to_tree_mafft_fasttree` action.
-This action is a pipeline in QIIME 2, which means that it strings together multiple simpler operations that are often performed together to reduce the number of steps that users have to take.
-Pipelines are used in the same way as other actions.
 
-This particular pipeline performs four distinct steps steps:
-
-1. perform a multiple sequence alignment using mafft
-2. filter highly variable positions from the alignment (these positions tend to introduce noise into the phylogenetic tree)
-3. build an unrooted phylogenetic tree
-4. add a root to the unrooted tree
-
-The final unrooted phylogenetic tree will be used for analyses that we perform next - specifically for computing phylogenetically aware diversity metrics.
-While output artifacts will be available for each of these steps, we'll only use the rooted phylogenetic tree later.
 
 :::{describe-usage}
 sepp_refs_gg_13_8 = use.init_artifact_from_url(
@@ -942,19 +923,16 @@ use.action(
 :::
 ::::
 
-% TODO(@gregcaporaso): this section's text describes q2-diversity's core-metrics-phylogenetic on one rarefied table; since 2026-12-04 the command is q2-boots' core-metrics, which rarefies the table n=3 times and averages the results (median alpha diversity, medoid distance matrices), on the table filter-features returned. Its outputs are collections: the next block takes the members later sections use, and the PCoA plots the last paragraph mentions are the emperor_plots collection.
-% The Identifying an even sampling depth section's text describes rarefying once; gut-to-soil's text on rarefying and rarefaction covers the difference.
+% CLAUDE: draft text for this section and prompt me to review. Pull from gut-to-soil, and as with all of the text you're drafting here, keep it concise and refer readers to gut-to-soil for the full discussion (we continue to recommend that as the starting point tutorial).
 
-The next step that we'll work through is computing a series of common diversity metrics on our feature table.
-We'll do this using the `q2-diversity` plugin's `core-metrics-phylogenetic` action.
-This action is another QIIME 2 pipeline, this time combining over ten different actions into a single action.
+#### Rarefaction-based diversity metrics
 
-#### Core phylogenetic diversity metrics
-
-`core-metrics-phylogenetic` requires your feature table, your rooted phylogenetic tree, and your sample metadata as input.
+`core-metrics` requires your feature table, your rooted phylogenetic tree, and your sample metadata as input.
 It additionally requires that you provide the sampling depth that this analysis will be performed at.
-Determining what value to provide for this parameter is often one of the most confusing steps of an analysis for users, and we therefore have devoted time to discussing this in the lectures and in the previous chapter.
+Determining what value to provide for this parameter is often one of the most confusing steps of an analysis for users, and we therefore have devoted time to discussing this in the lectures and in the previous section.
 In the interest of retaining as many of the samples as possible, we'll set our sampling depth to 10,000 for this analysis.
+
+% CLAUDE, note why we're using n=3 here and that in general we recommend 100 or 1000.
 
 :::{describe-usage}
 core_metrics_results = use.action(
@@ -991,14 +969,14 @@ weighted_unifrac_pcoa_results = use.get_artifact_collection_member(
 
 As you can see, this command generates many outputs including both QIIME 2 artifacts and visualizations.
 Most of the outputs are data that we'll subsequently explore, but you can take a look at the visualizations that are generated now.
-These are PCoA plots generated for four diversity metrics: Jaccard, Bray-Curtis, unweighted UniFrac, and weighted UniFrac.
-Take a quick look, but we're next going to apply a few steps to make these plots more useful soon.
+These is a single scatterplot generated which contains all alpha and beta diversity metric values, with beta diversity distance matrices having been passed through PCoA ordination.
+
+% CLAUDE: draft text here to prompt comparing different beta diversity metrics by looking at their PCoA values, comparing across the different metrics. Also, plot PCoA by weeks since HCT and FMT (`week-relative-to-hct`, `week-relative-to-fmt` - what we cut from the Emperor section).
 
 ::::{admonition} How does phylogenetic diversity compare to other relatedness-based diversity assessments?
 :class: dropdown
 
-% TODO(@gregcaporaso): text for this box. It runs q2-boots' kmer-diversity (no tree; k=16, its defaults) on the same table, sampling depth and number of iterations as core-metrics above, then Mantel tests (Spearman, 999 permutations) of kmer Jaccard against unweighted UniFrac and of kmer Bray-Curtis against weighted UniFrac.
-% In the measured run (cmi-tree-comparison/README.md in the rachis-docs-rebrand project, with n=10) r was 0.857 and 0.848, close to the agreement between the SEPP and de novo trees' UniFrac (0.877, 0.903).
+% CLAUDE: pull text from gut-to-soil on why this method is interesting as well. Also note that again we're using n=3 but recommend 100 or 1000 in practice.
 
 :::{describe-usage}
 kmer_diversity_results = use.action(
@@ -1014,6 +992,8 @@ kmer_diversity_results = use.action(
                          scatter_plot='kmer_diversity_scatter_plot'),
 )
 :::
+
+% CLAUDE: prompt the reader to compare this scatter plot to the one created above. Then, tell them we're going to quantify the similar with Mantel and add a question and solution focused on determining if the results are significantly similar to each other.
 
 :::{describe-usage}
 unweighted_unifrac_distance_matrix = use.get_artifact_collection_member(
@@ -1080,7 +1060,7 @@ The centers and spreads of the individual distributions are likely to obscure ot
 Additionally, we have repeated measures of each individual, so we are violating independence assumptions when looking at other categories.
 (Kruskal-Wallis is a non-parameteric test, but like most tests, still requires samples to be independent.)
 
-Keeping in mind that other categories are probably inconclusive, we notice that there are (amusingly, and somewhat reassuringly) differences in stool consistency (solid vs non-solid).
+Keeping in mind that other categories are probably inconclusive, we notice that there are differences in stool consistency (solid vs non-solid).
 
 Because these data were derived from a study in which participants recieved auto-fecal microbiota transplant, we may also be interested in whether there was a difference in richness between the control group and the auto-FMT goup.
 
@@ -1238,9 +1218,9 @@ use.action(
 :::
 ::::
 
-#### Generating and exploring ordination plots
+#### Integrating ordination values in taxonomy barplots
 
-% TODO(@gregcaporaso): the UMAP steps were dropped on 2026-12-04; two sentences in the next two paragraphs still mention umap axis values ("a sample's PCoA or umap axis 1 and axis 2 values" and "our unweighted UniFrac umap axis 1 values"), and no ordination values are merged into the metadata now.
+% CLAUDE: link to the use.rachis.org artifacts as metadata in here, and rewrite this section to integrate Faith PD and unweighted unifrac axes as metadata in a taxonomy barplot. Then prompt the user to sort by that in the barplot. prompt me to review the text.
 
 A useful feature of QIIME 2 is that you can integrate data that is per-sample as "metadata" in other visualizations.
 For example, alpha diversity values such as Faith's Phylogenetic Diversity, are computed on a per-sample basis and thus can be viewed or used as QIIME 2 sample metadata.
@@ -1286,38 +1266,14 @@ use.action(
 :::{tip}
 QIIME 2's [q2-diversity](xref:rachis-library-target#q2-plugin-diversity) plugin provides visualizations for assessing whether microbiome composition [differs across groups of independent samples](xref:rachis-library-target#q2-action-diversity-beta-group-significance) (for example, individuals with a certain disease state and healthy controls) and for assessing whether [differences in microbiome composition are correlated with differences in a continuous variable](xref:rachis-library-target#q2-action-diversity-beta-correlation) (for example, subjects' body mass index).
 These tools assume that all samples are independent of one another, and therefore aren't applicable to the data used in this tutorial where multiple samples are obtained from the same individual.
-We therefore don't illustrate the use of these visualizations on this data, but you can learn about these approaches and view examples in the [_Moving Pictures_ tutorial](https://docs.qiime2.org/en/latest/tutorials/moving-pictures/).
-The Moving Pictures tutorial contains example data and commands, like this tutorial does, so you can experiment with generating these visualizations on your own.
+We therefore don't illustrate the use of these visualizations on this data.
 :::
 ::::
 
 We'll start by integrating these values as metadata in our ordination plots.
 We'll also customize these plots in another way: in addition to plotting the ordination axes, we'll add an explicit time axis to these plots.
 This is often useful for visualization patterns in ordination plots in time series studies.
-We'll add an axis for `week-relative-to-hct`.
 
-:::{describe-usage}
-use.action(
-    use.UsageAction(plugin_id='emperor', action_id='plot'),
-    use.UsageInputs(pcoa=unweighted_unifrac_pcoa_results,
-                    metadata=expanded_sample_metadata,
-                    custom_axes=['week-relative-to-hct']),
-    use.UsageOutputNames(visualization='uu_pcoa_emperor_w_time')
-)
-
-use.action(
-    use.UsageAction(plugin_id='emperor', action_id='plot'),
-    use.UsageInputs(pcoa=weighted_unifrac_pcoa_results,
-                    metadata=expanded_sample_metadata,
-                    custom_axes=['week-relative-to-hct']),
-    use.UsageOutputNames(visualization='wu_pcoa_emperor_w_time')
-)
-:::
-
-% TODO(@gregcaporaso): with UMAP gone, the plots are the two PCoA ones (weighted and unweighted UniFrac), so the next sentence's "two different ordination techniques (PCoA and umap)" is stale.
-
-You have now generated ordination plots all combinations of two different diversity metrics (weighted and unweighted UniFrac) and two different ordination techniques (PCoA and umap).
-View these plots and consider what is similar and different about each.
 
 (cit-longitudinal)=
 ### Longitudinal microbiome analysis
@@ -1447,25 +1403,28 @@ use.action(
 (cit-provenance)=
 ### Provenance in QIIME 2
 
-#### Wrapping up: what did you do five days ago?
+#### Wrapping up: documenting your analysis for reproducibility
 
 :::{exercise}
 :label: q6
 
 We're now getting close to the end of our analysis.
-Over the course of the tutorial we've applied multiple filtering steps to our feature table, and if we were writing this work up for publication it would be essential to accurately describe the filtering steps that we applied, the order in which we applied them, and the parameters that were used for each filter.
+Over the course of the tutorial we've applied multiple filtering steps to our feature table, and if we were writing this work up for publication it would be essential to accurately describe the filtering steps that we applied, the order in which we applied them, and the parameters that were used for each filter (among many other things).
+This likely isn't something you're going to remember off-hand, and for this reason QIIME 2 automatically documents all analysis steps through its data provenance tracking system.
 
-Without referring back to the earlier sections of the tutorial, but rather using your memory or information from the results that you've generated, describe all filtering steps that were applied to the feature table in the order that we applied them.
+To review a QIIME 2 Result's data proveance, you can load it in rachis-view and click the provenance tab.
+From there, you can work backwards through the provenance graph to see each individual step that you ran to get you to that result, beginning with data import into QIIME 2.
+
+Without referring back to the earlier sections of the tutorial, but rather using only the information from the results that you've generated, list each feature table filtering step that we applied in order to get to our core-metrics ordination plot (CLAUDE - link to the section where that was created).
 :::
+
+% CLAUDE - are the q1 - q6 exercise/solution labels still relevant? Let's delete them if not.
 
 :::{solution} q6
 :label: q6-solution
 :class: dropdown
 
-This information is contained in the provenance of the artifacts (`.qza` files) and visualizations (`.qzv` files) that were generated in this tutorial.
-To get a comprehensive view of the analyses that we ran, you can load one of the most recent visualizations that were created (e.g., a volatility or feature volatility plot from the last section of the tutorial) with rachis-view, and then click the Provenance tab in rachis-view to review the steps that led to that particular visualization.
-
-% TODO(@gregcaporaso): item 4 below still mentions the Chloroplast and Mitochondria exclusion, removed on 2026-12-04; and since 2026-12-04 there is one more filtering step, fragment-insertion filter-features after SEPP (it removes features that couldn't be placed in the tree; none in the test builds).
+% CLAUDE, review provenance and confirm this solution.
 
 We ran the following filtering steps in this tutorial:
 1. `qiime feature-table filter-samples` was applied to remove samples that were not assigned to an `autoFmtGroup`.
@@ -1547,17 +1506,17 @@ We thank the many instructors who were involved in preparing this content, inclu
 
 #### Thank you to our funders
 
-The QIIME 2 project is funded in part by:
+The QIIME 2 project has been funded by:
 * The National Cancer Institute:
-  * [Informatics Technology for Cancer Research](https://itcr.cancer.gov/) (1U24CA248454-01) to JGC
-  * [The Partnership for Native American Cancer Prevention](https://in.nau.edu/nacp/) (U54CA143925 and U54CA143924) to JGC
-* Chan-Zuckerberg Initiative Essential Open Source Software for Science to JGC
+  * [Informatics Technology for Cancer Research](https://itcr.cancer.gov/) (1U24CA248454-01)
+  * [The Partnership for Native American Cancer Prevention](https://in.nau.edu/nacp/) (U54CA143925 and U54CA143924)
+* Chan-Zuckerberg Initiative Essential Open Source Software for Science
 
 [Jupyter Book](https://jupyterbook.org) is funded by the Alfred P. Sloan Foundation.
 
 The preparation and dissemination of the data used in this tutorial was funded in part by the National Institutes of Health (NIH) grants U01 AI124275, R01 AI137269 and U54 CA209975 to Joao B. Xavier.
 
-QIIME 2 was initially developed with support from the National Science Foundation ([1565100](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1565100)) to JGC.
+QIIME 2 was initially developed with support from the National Science Foundation ([1565100](https://www.nsf.gov/awardsearch/showAward?AWD_ID=1565100)).
 
 ::::
 

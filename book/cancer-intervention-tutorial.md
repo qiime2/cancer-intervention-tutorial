@@ -859,7 +859,7 @@ sepp_refs_gg_13_8 = use.init_artifact_from_url(
 Next, insert our ASV sequences into the reference tree with the [`sepp` action](xref:rachis-library-target#q2-action-fragment-insertion-sepp), which aligns each sequence to the reference alignment and then places it in the reference tree.
 This is one of the slowest steps in this tutorial.
 The reference tree comes from Greengenes 13_8, while our taxonomic annotations came from GTDB; that's ok, because we use the tree only to measure how closely related our sequences are, not to name them, but in general it would be preferable to use the same reference artifacts for all steps.
-(In [](#kmer-diversity-comparison), we'll discuss an alternative relatedness-based approach for computing diversity metrics, if you don't have a reference tree that you're happy with.)
+([Later in this tutorial](#kmer-diversity-comparison) we'll discuss an alternative relatedness-based approach for computing diversity metrics, if you don't have a reference tree that you're happy with.)
 
 :::{describe-usage}
 sepp_tree, sepp_placements = use.action(
@@ -1406,7 +1406,7 @@ This is one way to explore the taxonomic differences that drive your ordination 
 
 Most of the samples with the lowest Faith's PD are dominated by a single taxon, most often a member of the Enterococcaceae (which our classifier didn't assign to a genus) or *Streptococcus*.
 
-In our test runs of this tutorial, the samples with the lowest values on unweighted UniFrac Axis 2 were most often dominated by *Streptococcus*, which was the most abundant genus in about half of the quarter of samples with the lowest values, followed by *Staphylococcus*, *Lactococcus*, and *Veillonella*.
+In our test runs of this tutorial, the samples with the lowest values on unweighted UniFrac Axis 2 were most often dominated by *Streptococcus*, followed by *Staphylococcus*, *Lactococcus*, and *Veillonella*.
 The samples with the highest values were most often dominated by members of the Lachnospiraceae (*Blautia_A*, or Lachnospiraceae that our classifier didn't assign to a genus) or of the Enterococcaceae.
 The sign of a PCoA axis is arbitrary, so in your run these groups of samples may be at opposite ends of the axis.
 :::

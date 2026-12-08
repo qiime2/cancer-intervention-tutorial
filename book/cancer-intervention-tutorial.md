@@ -859,7 +859,7 @@ sepp_refs_gg_13_8 = use.init_artifact_from_url(
 Next, insert our ASV sequences into the reference tree with the [`sepp` action](xref:rachis-library-target#q2-action-fragment-insertion-sepp), which aligns each sequence to the reference alignment and then places it in the reference tree.
 This is one of the slowest steps in this tutorial.
 The reference tree comes from Greengenes 13_8, while our taxonomic annotations came from GTDB; that's ok, because we use the tree only to measure how closely related our sequences are, not to name them, but in general it would be preferable to use the same reference artifacts for all steps.
-(In [](kmer-diversity-comparison), we'll discuss an alternative relatedness-based approach for computing diversity metrics, if you don't have a reference tree that you're happy with.)
+(In [](#kmer-diversity-comparison), we'll discuss an alternative relatedness-based approach for computing diversity metrics, if you don't have a reference tree that you're happy with.)
 
 :::{describe-usage}
 sepp_tree, sepp_placements = use.action(
@@ -1052,7 +1052,7 @@ Because this axis is closely related to Faith's Phylogenetic Diversity (see [](#
 In our test run, the treatment group's samples had moved further back toward their pre-transplant positions by weeks 5 and 6 than the control group's had, but a plot like this can't tell us whether that difference is meaningful; in the next section, we'll use a statistical model to test a related question about alpha diversity.
 
 Plotted against `week-relative-to-fmt`, there's no clear pattern: the HCT, rather than the FMT, appears to be the main event in these samples' time courses, but more investigation is needed here.
-When tracking microbiomes across time in different subjects, it's important to integrate information on which subject each sample is derived from to identify patterns and avoid violating assumptions of indepence in statistical tests.
+When tracking microbiomes across time in different subjects, it's important to integrate information on which subject each sample is derived from to identify patterns and avoid violating assumptions of independence in statistical tests.
 The [q2-FMT plugin](https://library.rachis.org/plugins/qiime2/q2-fmt) [@10.1371/journal.pcbi.1013299] is designed specifically for tracking microbiome engraftment following FMT, and the [q2-longitudinal plugin](xref:rachis-library-target#q2-plugin-longitudinal) {cite:p}`bokulich-q2long-2018`, which we'll use here shortly, helps us track change over time on a per-subject basis.
 :::
 

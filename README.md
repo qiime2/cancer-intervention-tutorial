@@ -19,6 +19,15 @@ That version is in this repository's history (its last commit is 7445d86) and in
 The build configuration (`Makefile`, `.readthedocs.yaml`, `environment-files/readthedocs.yml` and `.github/workflows/build-docs.yaml`) follows the [gut-to-soil tutorial](https://github.com/qiime2/gut-to-soil-tutorial)'s.
 The workflow builds the book on every pull request and push, and uploads it to Read the Docs (`main` as `latest`, release branches as their release, pull requests from branches of this repository as previews).
 
+## The AWS "Get to Know a Dataset" notebook
+
+`get-to-know-a-dataset-qiime2.ipynb` is a short tour of the `qiime2-data` S3 bucket, which hosts this tutorial's data, for the bucket's entry in the [Registry of Open Data on AWS](https://registry.opendata.aws/qiime2).
+It follows AWS's [Get to Know a Dataset](https://github.com/awslabs/open-data-docs/tree/main/get-to-know-a-dataset) template, and the registry links it here on GitHub, which renders it.
+It isn't part of the book, so it sits outside `book/`, and only `main`'s copy matters.
+Its screenshots of the visualizations it makes, and of a BLAST result, are in `get-to-know-a-dataset-images/`.
+It needs the QIIME 2 2026.10 distribution with JupyterLab added to its environment (the notebook says how), downloads about 9 MB, and runs in about a minute.
+Its outputs are cleared, as AWS asks: clear them again before committing a change (`jupyter nbconvert --clear-output --inplace get-to-know-a-dataset-qiime2.ipynb`).
+
 ## Development instructions
 
 ### Create the development environment
